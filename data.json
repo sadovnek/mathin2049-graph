@@ -1,0 +1,2747 @@
+{
+ "meta": {
+  "title": "Граф каналов @mathin2049",
+  "subtitle": "54 уверенных канала + 4 личных аккаунта + 31 спорный канал с утверждениями",
+  "generated": "2026-12-24",
+  "github": "https://github.com/sadovnek/mathin2049-graph",
+  "counts": {
+   "nodes": 85,
+   "accounts": 4,
+   "sure": 50,
+   "uncertain": 31,
+   "edges": 238
+  },
+  "isolated": [
+   "math271",
+   "mathin2058",
+   "mathin2059"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "math2049",
+   "handle": "math2049",
+   "title": "Mathin — личный аккаунт",
+   "category": "account",
+   "status": "account",
+   "premium": false,
+   "evidence": "Личный аккаунт Mathin: через него записываются на курсы и занятия («Купить можно по адресу @math2049», math2047/1149; «приобрести курс… на @math2049», math2047/2153).",
+   "evidence_links": [
+    "https://t.me/math2047/1149"
+   ],
+   "subs": "",
+   "created": "",
+   "posts": 0,
+   "bio": "",
+   "url": "https://t.me/math2049",
+   "x": 0.0529,
+   "y": -0.3641
+  },
+  {
+   "id": "i2048",
+   "handle": "i2048",
+   "title": "SCENARISTE GOIVOIS — личный аккаунт Mathin",
+   "category": "account",
+   "status": "account",
+   "premium": true,
+   "evidence": "Главный личный аккаунт: «Сам Mathin, кстати, находится по адресу @i2048» (math2047/2037). ★ Предполагаемый аккаунт с Telegram Premium (публично статус не виден).",
+   "evidence_links": [
+    "https://t.me/math2047/2037"
+   ],
+   "subs": "",
+   "created": "",
+   "posts": 0,
+   "bio": "",
+   "url": "https://t.me/i2048",
+   "x": 0.3782,
+   "y": 0.0265
+  },
+  {
+   "id": "t6190",
+   "handle": "T6190",
+   "title": "Ar — личный аккаунт / псевдоним автора",
+   "category": "account",
+   "status": "account",
+   "premium": false,
+   "evidence": "Псевдоним автора в GTA RP: «you may also know me at… @E8192 @T6190 @casinoMATH» (E8192/2687).",
+   "evidence_links": [
+    "https://t.me/E8192/2687"
+   ],
+   "subs": "",
+   "created": "",
+   "posts": 0,
+   "bio": "",
+   "url": "https://t.me/T6190",
+   "x": 0.2984,
+   "y": -0.0336
+  },
+  {
+   "id": "i4095",
+   "handle": "i4095",
+   "title": "гаджи — личный аккаунт («pro-good anti-bad»)",
+   "category": "account",
+   "status": "account",
+   "premium": false,
+   "evidence": "Упомянут в списке личных адресов автора вместе с @math2049, @i2048, @E8192: «…@math2049, @i2048, @W2047, @W2048, @L2049, @i4095, @E8192, @yi1403 его опередили» (math2047/2156).",
+   "evidence_links": [
+    "https://t.me/math2047/2156"
+   ],
+   "subs": "",
+   "created": "",
+   "posts": 0,
+   "bio": "",
+   "url": "https://t.me/i4095",
+   "x": -0.2858,
+   "y": 0.0658
+  },
+  {
+   "id": "math2047",
+   "handle": "math2047",
+   "title": "Mathin2049 | Математика",
+   "category": "main",
+   "status": "sure",
+   "premium": false,
+   "subs": "4.72K",
+   "created": "2023-07-20T20:03:30+00:00",
+   "posts": 1723,
+   "evidence": "Главный канал; указан в YouTube-био @mathin2049. Полная выгрузка 1..2397 (1719 постов).",
+   "evidence_links": [
+    "https://t.me/math2047"
+   ],
+   "url": "https://t.me/math2047",
+   "x": -0.0478,
+   "y": -0.1207
+  },
+  {
+   "id": "mathin2049",
+   "handle": "mathin2049",
+   "title": "Mathin",
+   "category": "main",
+   "status": "sure",
+   "premium": false,
+   "subs": "1.48K",
+   "created": "2025-08-14T07:55:24+00:00",
+   "posts": 20,
+   "evidence": "Официальный инфо-канал; YouTube-био/описания. Полная выгрузка 1..60.",
+   "evidence_links": [
+    "https://t.me/mathin2049"
+   ],
+   "url": "https://t.me/mathin2049",
+   "x": -0.2507,
+   "y": -0.529
+  },
+  {
+   "id": "e8192",
+   "handle": "E8192",
+   "title": "mc2049 им. oLуи Abele vLone",
+   "category": "main",
+   "status": "sure",
+   "premium": false,
+   "subs": "151",
+   "created": "2026-06-09T15:04:44+00:00",
+   "posts": 7323,
+   "evidence": "«Личный канал» в био math2047 и E8192; «просто реклама моего второго канала с мемами» (math2047/2046–2047); 7 323 поста (ID 1..7672).",
+   "evidence_links": [
+    "https://t.me/math2047/2046",
+    "https://t.me/math2047/2047",
+    "https://t.me/E8192"
+   ],
+   "url": "https://t.me/E8192",
+   "x": 0.32,
+   "y": 0.1629
+  },
+  {
+   "id": "some4rt",
+   "handle": "some4rt",
+   "title": "мемы каната",
+   "category": "main",
+   "status": "sure",
+   "premium": false,
+   "subs": "324",
+   "created": "2023-07-14T20:46:40+00:00",
+   "posts": 13179,
+   "evidence": "«Личный канал Mathin с мемами» (math2047/1819); 13 179 постов (ID 1..14069).",
+   "evidence_links": [
+    "https://t.me/math2047/1819"
+   ],
+   "url": "https://t.me/some4rt",
+   "x": -0.0565,
+   "y": -0.3183
+  },
+  {
+   "id": "learnmyname",
+   "handle": "learnmyname",
+   "title": "learn my name",
+   "category": "main",
+   "status": "sure",
+   "premium": false,
+   "subs": "28",
+   "created": "2025-08-25T16:09:03+00:00",
+   "posts": 288,
+   "evidence": "YouTube-био/описания; math2047/2002; био содержит список 24 хендлов «матклуба». 288 постов (1..319).",
+   "evidence_links": [
+    "https://t.me/math2047/2002",
+    "https://t.me/learnmyname"
+   ],
+   "url": "https://t.me/learnmyname",
+   "x": -0.1125,
+   "y": 0.3623
+  },
+  {
+   "id": "geniusofgeniusesofgeniuses",
+   "handle": "geniusOFgeniusesOFgeniuses",
+   "title": "Evariste Galois",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "46",
+   "created": "2026-07-11T23:58:06+00:00",
+   "posts": 1756,
+   "evidence": "Био math2047; форварды math2047/2271–2289 (начиная с поста 645); 1 756 постов (1..1922).",
+   "evidence_links": [
+    "https://t.me/math2047/2271",
+    "https://t.me/geniusOFgeniusesOFgeniuses"
+   ],
+   "url": "https://t.me/geniusOFgeniusesOFgeniuses",
+   "x": 0.0652,
+   "y": 0.2631
+  },
+  {
+   "id": "geniusofgeniuses",
+   "handle": "geniusOFgeniuses",
+   "title": "Dourov, Nikolai Valer'evich",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "10",
+   "created": "2026-07-11T23:31:24+00:00",
+   "posts": 46,
+   "evidence": "Био math2047/YT; «Dourov, Nikolai Valer'evich». 46 постов.",
+   "evidence_links": [
+    "https://t.me/geniusOFgeniuses"
+   ],
+   "url": "https://t.me/geniusOFgeniuses",
+   "x": 0.1324,
+   "y": 0.1683
+  },
+  {
+   "id": "dourovn",
+   "handle": "dourovn",
+   "title": "Alisher Tagirovich Morgenshtern",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "29",
+   "created": "2025-09-16T20:32:56+00:00",
+   "posts": 393,
+   "evidence": "Ссылка math2047/2053; био learnmyname. 393 поста (1..482).",
+   "evidence_links": [
+    "https://t.me/math2047/2053",
+    "https://t.me/dourovn"
+   ],
+   "url": "https://t.me/dourovn",
+   "x": 0.0523,
+   "y": 0.1074
+  },
+  {
+   "id": "dourov2049",
+   "handle": "dourov2049",
+   "title": "Nikolay Durov (100% real)",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "4",
+   "created": "2026-10-23T22:03:32+00:00",
+   "posts": 10,
+   "evidence": "Ссылка math2047/2148; создан 2026-10-23 и упомянут E8192 в тот же день.",
+   "evidence_links": [
+    "https://t.me/math2047/2148",
+    "https://t.me/dourov2049"
+   ],
+   "url": "https://t.me/dourov2049",
+   "x": 0.1745,
+   "y": -0.0136
+  },
+  {
+   "id": "mathin2047",
+   "handle": "mathin2047",
+   "title": "67",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-08-25T20:21:57+00:00",
+   "posts": 1,
+   "evidence": "Хендл-семейство mathin*; исторический адрес math2047 (math2047/1080); сейчас пустой канал «67» (1 пост).",
+   "evidence_links": [
+    "https://t.me/math2047/1080",
+    "https://t.me/mathin2047/1"
+   ],
+   "url": "https://t.me/mathin2047",
+   "base_category": "mathin-family",
+   "x": -0.4553,
+   "y": -0.3289
+  },
+  {
+   "id": "mathin2048",
+   "handle": "mathin2048",
+   "title": "ананистгуляша",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2026-10-13T15:32:08+00:00",
+   "posts": 244,
+   "evidence": "«Создатель — @mathin2048» (mathin2057/4); пост «эйоу! меня зовут мафин 2048» (mathin2048/230).",
+   "evidence_links": [
+    "https://t.me/mathin2057/4",
+    "https://t.me/mathin2048/230"
+   ],
+   "url": "https://t.me/mathin2048",
+   "x": 0.1805,
+   "y": -0.3456
+  },
+  {
+   "id": "mathin2050",
+   "handle": "mathin2050",
+   "title": "Mathin",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "22",
+   "created": "2026-05-19T23:14:24+00:00",
+   "posts": 1,
+   "evidence": "В списке «мафинов» (mathin2057/8, mathin2051/2); упомянут math2047/87 как контакт для записи.",
+   "evidence_links": [
+    "https://t.me/mathin2051/2",
+    "https://t.me/mathin2057/8",
+    "https://t.me/math2047/87"
+   ],
+   "url": "https://t.me/mathin2050",
+   "x": -0.3332,
+   "y": -0.5432
+  },
+  {
+   "id": "mathin2051",
+   "handle": "mathin2051",
+   "title": "Mathin",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "27",
+   "created": "2025-08-12T14:58:10+00:00",
+   "posts": 11,
+   "evidence": "Форварды math2047/982 (mathin2051/9 «единственный настоящий канал Мафина»); «ЗАХВАЧЕНО @mathin2051» (mathin3090/2).",
+   "evidence_links": [
+    "https://t.me/math2047/982",
+    "https://t.me/mathin2051/9",
+    "https://t.me/mathin3090/2"
+   ],
+   "url": "https://t.me/mathin2051",
+   "x": -0.4168,
+   "y": -0.446
+  },
+  {
+   "id": "mathin2052",
+   "handle": "mathin2052",
+   "title": "Trumafin",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "13",
+   "created": "2025-08-12T18:05:56+00:00",
+   "posts": 17,
+   "evidence": "Форварды math2047/983, 1570 (посты mathin2052/7 и /4); создан 2025-08-12 18:05.",
+   "evidence_links": [
+    "https://t.me/math2047/983",
+    "https://t.me/math2047/1570"
+   ],
+   "url": "https://t.me/mathin2052",
+   "x": -0.1999,
+   "y": -0.3296
+  },
+  {
+   "id": "mathin2056",
+   "handle": "mathin2056",
+   "title": "@mathin2049",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-08-13T16:06:04+00:00",
+   "posts": 3,
+   "evidence": "Создан 2025-08-13 16:06:04 в одном пакете с mathin2057–2059; 3 поста.",
+   "evidence_links": [
+    "https://t.me/mathin2056/1"
+   ],
+   "url": "https://t.me/mathin2056",
+   "x": -0.3398,
+   "y": -0.8091
+  },
+  {
+   "id": "mathin2057",
+   "handle": "mathin2057",
+   "title": "mathin2049",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-08-13T16:06:59+00:00",
+   "posts": 116,
+   "evidence": "Форвард math2047/1035 (mathin2057/2); 116 постов; создан 2025-08-13 16:06:59.",
+   "evidence_links": [
+    "https://t.me/math2047/1035",
+    "https://t.me/mathin2057/8"
+   ],
+   "url": "https://t.me/mathin2057",
+   "x": -0.1789,
+   "y": -0.6029
+  },
+  {
+   "id": "mathin2058",
+   "handle": "mathin2058",
+   "title": "mathin2049",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-08-13T16:07:35+00:00",
+   "posts": 1,
+   "evidence": "Создан 2025-08-13 16:07:35 (через 36 с после mathin2057); 1 пост «Channel created», внешних ссылок нет — изолированная компонента.",
+   "evidence_links": [
+    "https://t.me/mathin2058/1"
+   ],
+   "url": "https://t.me/mathin2058",
+   "x": 0.92,
+   "y": -0.31
+  },
+  {
+   "id": "mathin2059",
+   "handle": "mathin2059",
+   "title": "mathin2049",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-08-13T16:07:48+00:00",
+   "posts": 2,
+   "evidence": "Создан 2025-08-13 16:07:48 (через 13 с после mathin2058); 2 поста, внешних ссылок нет — изолированная компонента.",
+   "evidence_links": [
+    "https://t.me/mathin2059/1"
+   ],
+   "url": "https://t.me/mathin2059",
+   "x": 0.92,
+   "y": -0.07
+  },
+  {
+   "id": "mathin2069",
+   "handle": "mathin2069",
+   "title": "Mathin | Математика",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "13",
+   "created": "2025-07-10T21:53:32+00:00",
+   "posts": 9,
+   "evidence": "Создан 2025-07-10; био ведёт на mathin2bot и mathin2070; «остальные — фейки» (mathin2069/4), перечень «мафинов» (mathin2057/8).",
+   "evidence_links": [
+    "https://t.me/mathin2069/4",
+    "https://t.me/mathin2069/7",
+    "https://t.me/mathin2057/8"
+   ],
+   "url": "https://t.me/mathin2069",
+   "x": -0.4635,
+   "y": -0.8247
+  },
+  {
+   "id": "mathin3090",
+   "handle": "mathin3090",
+   "title": "Mathin",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "4",
+   "created": "2025-08-13T15:54:18+00:00",
+   "posts": 2,
+   "evidence": "Создан 2025-08-13 15:54:18; пост «ЗАХВАЧЕНО @mathin2051 (оригинальным Мафином)».",
+   "evidence_links": [
+    "https://t.me/mathin3090/2"
+   ],
+   "url": "https://t.me/mathin3090",
+   "x": -0.7103,
+   "y": -0.8672
+  },
+  {
+   "id": "mathin4090",
+   "handle": "mathin4090",
+   "title": "Mathin",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-08-13T15:55:11+00:00",
+   "posts": 2,
+   "evidence": "Создан 2025-08-13 15:55:11; тот же пост «ЗАХВАЧЕНО @mathin2051».",
+   "evidence_links": [
+    "https://t.me/mathin4090/2"
+   ],
+   "url": "https://t.me/mathin4090",
+   "x": -0.7957,
+   "y": -0.78
+  },
+  {
+   "id": "mathin5090",
+   "handle": "mathin5090",
+   "title": "Mathin",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-08-13T15:55:33+00:00",
+   "posts": 2,
+   "evidence": "Создан 2025-08-13 15:55:33; тот же пост «ЗАХВАЧЕНО @mathin2051».",
+   "evidence_links": [
+    "https://t.me/mathin5090/2"
+   ],
+   "url": "https://t.me/mathin5090",
+   "x": -0.837,
+   "y": -0.6615
+  },
+  {
+   "id": "l2049",
+   "handle": "L2049",
+   "title": "d",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "9",
+   "created": "2025-09-14T21:13:43+00:00",
+   "posts": 78,
+   "evidence": "Био learnmyname; math2047/2092 «математический клуб»; pinned-список богов (L2049/50); 78 постов.",
+   "evidence_links": [
+    "https://t.me/math2047/2092",
+    "https://t.me/L2049/50"
+   ],
+   "url": "https://t.me/L2049",
+   "x": 0.1756,
+   "y": 0.2989
+  },
+  {
+   "id": "w2047",
+   "handle": "W2047",
+   "title": "E444kX77Rus",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "6",
+   "created": "2025-09-06T11:11:59+00:00",
+   "posts": 9,
+   "evidence": "Био learnmyname; math2047/2037 (резервный формат БУКВА+2047), 2156; «E444kX77Rus».",
+   "evidence_links": [
+    "https://t.me/math2047/2037",
+    "https://t.me/math2047/2156"
+   ],
+   "url": "https://t.me/W2047",
+   "x": 0.2509,
+   "y": 0.2382
+  },
+  {
+   "id": "r4096",
+   "handle": "R4096",
+   "title": "Q",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2026-06-25T07:43:33+00:00",
+   "posts": 5,
+   "evidence": "Био learnmyname; звено цепочки «С новым годом!» (learnmyname/279 → R4096/5 → N2041/5); создан 2026-06-25 07:43.",
+   "evidence_links": [
+    "https://t.me/learnmyname/279",
+    "https://t.me/R4096/5"
+   ],
+   "url": "https://t.me/R4096",
+   "x": -0.1742,
+   "y": 0.512
+  },
+  {
+   "id": "n2041",
+   "handle": "N2041",
+   "title": "n2041",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2026-06-25T07:42:54+00:00",
+   "posts": 4,
+   "evidence": "Создан 2026-06-25 07:42:54 (за 40 с до R4096); звено цепочки «С новым годом!» (N2041/5 → u2169).",
+   "evidence_links": [
+    "https://t.me/R4096/5",
+    "https://t.me/N2041/5"
+   ],
+   "url": "https://t.me/N2041",
+   "x": -0.5885,
+   "y": 0.7941
+  },
+  {
+   "id": "u2089",
+   "handle": "U2089",
+   "title": "Клуб взрослых любителей \"Барни\" в Махачкале (только мужики)",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2026-05-16T18:50:24+00:00",
+   "posts": 2,
+   "evidence": "Био learnmyname; звено цепочки u2169/14 → U2089; пост U2089/2 → @U2169; создан 2026-05-16.",
+   "evidence_links": [
+    "https://t.me/u2169/14",
+    "https://t.me/f3025/3",
+    "https://t.me/U2089/2"
+   ],
+   "url": "https://t.me/U2089",
+   "x": -0.5265,
+   "y": 0.6611
+  },
+  {
+   "id": "u2169",
+   "handle": "u2169",
+   "title": "ur if and only if god etc",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-09-09T08:06:33+00:00",
+   "posts": 14,
+   "evidence": "Био learnmyname; 14 постов; «С новым годом!» (u2169/14 → U2089); создан 2025-09-09 08:06 (через 5 мин после q2169).",
+   "evidence_links": [
+    "https://t.me/u2169/14",
+    "https://t.me/N2041/5"
+   ],
+   "url": "https://t.me/u2169",
+   "x": -0.2867,
+   "y": 0.5035
+  },
+  {
+   "id": "q2169",
+   "handle": "q2169",
+   "title": "s",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-09-09T08:01:07+00:00",
+   "posts": 1,
+   "evidence": "Био learnmyname; создан 2025-09-09 08:01 (за 5 мин до u2169); 1 пост.",
+   "evidence_links": [
+    "https://t.me/learnmyname",
+    "https://t.me/q2169/1"
+   ],
+   "url": "https://t.me/q2169",
+   "x": -0.3761,
+   "y": 0.9357
+  },
+  {
+   "id": "f3025",
+   "handle": "f3025",
+   "title": "ff",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2026-08-13T18:44:50+00:00",
+   "posts": 4,
+   "evidence": "Био learnmyname; «F_3025 — поле Галуа» (f3025/2); пост f3025/3 → U2089; создан 2026-08-13.",
+   "evidence_links": [
+    "https://t.me/f3025/2",
+    "https://t.me/f3025/3"
+   ],
+   "url": "https://t.me/f3025",
+   "x": -0.4947,
+   "y": 0.8221
+  },
+  {
+   "id": "math239",
+   "handle": "math239",
+   "title": "Math 239",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-09-01T14:26:26+00:00",
+   "posts": 2,
+   "evidence": "Био learnmyname; «Math 239» (он же MATH239); E8192/2988.",
+   "evidence_links": [
+    "https://t.me/learnmyname",
+    "https://t.me/math239/1"
+   ],
+   "url": "https://t.me/math239",
+   "x": -0.1103,
+   "y": 0.0283
+  },
+  {
+   "id": "math289",
+   "handle": "math289",
+   "title": "math",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-08-19T11:54:37+00:00",
+   "posts": 1,
+   "evidence": "Био learnmyname; создан 2025-08-19; 1 пост («Channel created»).",
+   "evidence_links": [
+    "https://t.me/learnmyname",
+    "https://t.me/math289/1"
+   ],
+   "url": "https://t.me/math289",
+   "x": -0.6948,
+   "y": 0.5602
+  },
+  {
+   "id": "g2049",
+   "handle": "g2049",
+   "title": "g2049 [apename]",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "9",
+   "created": "2025-08-25T14:53:05+00:00",
+   "posts": 59,
+   "evidence": "Создан 2025-08-25 14:53 (за 4 мин до v2049); «топ-менеджмент матклуба» (E8192/4855); «С новым годом!» (geniusOFOF/1426 → G2049).",
+   "evidence_links": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1426",
+    "https://t.me/E8192/4855",
+    "https://t.me/g2049/355"
+   ],
+   "url": "https://t.me/g2049",
+   "x": 0.1259,
+   "y": 0.6487
+  },
+  {
+   "id": "v2049",
+   "handle": "v2049",
+   "title": "v2049",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-08-25T14:57:13+00:00",
+   "posts": 3,
+   "evidence": "Создан 2025-08-25 14:57 (через 4 мин после g2049); E8192/4855, E8192/7369; упомянут g2049/355.",
+   "evidence_links": [
+    "https://t.me/E8192/4855",
+    "https://t.me/g2049/355"
+   ],
+   "url": "https://t.me/v2049",
+   "x": 0.3558,
+   "y": 0.8154
+  },
+  {
+   "id": "j2057",
+   "handle": "J2057",
+   "title": "Оооо",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2026-12-18T19:19:52+00:00",
+   "posts": 1,
+   "evidence": "Создан 2026-12-18 19:19; geniusOFOF/1776 «найденного свободного @J2057»; 1 пост.",
+   "evidence_links": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1776"
+   ],
+   "url": "https://t.me/J2057",
+   "x": -0.0936,
+   "y": 0.8952
+  },
+  {
+   "id": "mathcasino",
+   "handle": "mathcasino",
+   "title": "Если я сегодня умру",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-08-25T18:45:38+00:00",
+   "posts": 3,
+   "evidence": "Био learnmyname; R4096/2; создан 2025-08-25 18:45.",
+   "evidence_links": [
+    "https://t.me/R4096/2",
+    "https://t.me/learnmyname"
+   ],
+   "url": "https://t.me/mathcasino",
+   "x": -0.041,
+   "y": 0.6498
+  },
+  {
+   "id": "casinofair",
+   "handle": "casinofair",
+   "title": "Exaynts Jamious",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "14",
+   "created": "2025-08-17T12:02:26+00:00",
+   "posts": 5,
+   "evidence": "Био learnmyname; math2047/1576–1578, 2302; E8192/7541.",
+   "evidence_links": [
+    "https://t.me/math2047/1576",
+    "https://t.me/math2047/2302",
+    "https://t.me/R4096/2"
+   ],
+   "url": "https://t.me/casinofair",
+   "x": -0.1566,
+   "y": 0.1352
+  },
+  {
+   "id": "urcasino",
+   "handle": "urcasino",
+   "title": "oN thE housE by mR.evaristE",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "17",
+   "created": "2025-08-17T12:04:14+00:00",
+   "posts": 12,
+   "evidence": "Био learnmyname; math2047/1576, 2302; E8192/7616.",
+   "evidence_links": [
+    "https://t.me/math2047/1576",
+    "https://t.me/math2047/2302",
+    "https://t.me/E8192/7616"
+   ],
+   "url": "https://t.me/urcasino",
+   "x": -0.1176,
+   "y": 0.2565
+  },
+  {
+   "id": "pisnotnp",
+   "handle": "pISNOTnp",
+   "title": "p is not np",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "5",
+   "created": "2025-08-14T13:42:21+00:00",
+   "posts": 5,
+   "evidence": "Био learnmyname; math2047/2141; E8192/3465; создан 2025-08-14 13:42:21.",
+   "evidence_links": [
+    "https://t.me/math2047/2141",
+    "https://t.me/E8192/3465"
+   ],
+   "url": "https://t.me/pISNOTnp",
+   "x": -0.0217,
+   "y": 0.0927
+  },
+  {
+   "id": "pisequaltonp",
+   "handle": "pISEQUALTOnp",
+   "title": "p=np",
+   "category": "club",
+   "status": "sure",
+   "premium": false,
+   "subs": "8",
+   "created": "2025-08-14T13:42:48+00:00",
+   "posts": 3,
+   "evidence": "Био learnmyname; math2047/2141; E8192/2535; создан 2025-08-14 13:42:48 (через 27 с после pISNOTnp).",
+   "evidence_links": [
+    "https://t.me/math2047/2141",
+    "https://t.me/E8192/2535"
+   ],
+   "url": "https://t.me/pISEQUALTOnp",
+   "x": -0.0737,
+   "y": 0.1725
+  },
+  {
+   "id": "inveritywetrust",
+   "handle": "inveritywetrust",
+   "title": "only white",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2026-07-12T02:08:58+00:00",
+   "posts": 6,
+   "evidence": "Био learnmyname; создан 2026-07-12 (через 2 ч после geniusOFOF); «С новым годом!» (inveritywetrust/6 → L2049).",
+   "evidence_links": [
+    "https://t.me/learnmyname",
+    "https://t.me/inveritywetrust/6"
+   ],
+   "url": "https://t.me/inveritywetrust",
+   "x": 0.1868,
+   "y": 0.5648
+  },
+  {
+   "id": "riemanntrue",
+   "handle": "riemanntrue",
+   "title": "RIEMANNTRUE",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "4",
+   "created": "2025-10-21T16:39:27+00:00",
+   "posts": 3,
+   "evidence": "Био learnmyname; E8192/3525; создан 2025-10-21 16:39:27.",
+   "evidence_links": [
+    "https://t.me/learnmyname",
+    "https://t.me/E8192/3525"
+   ],
+   "url": "https://t.me/riemanntrue",
+   "x": 0.081,
+   "y": 0.5165
+  },
+  {
+   "id": "riemannfalse",
+   "handle": "riemannfalse",
+   "title": "Riemann=False",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "4",
+   "created": "2025-10-21T16:40:47+00:00",
+   "posts": 3,
+   "evidence": "Био learnmyname; E8192/3525; создан 2025-10-21 16:40:47 (через 80 с после riemanntrue).",
+   "evidence_links": [
+    "https://t.me/learnmyname",
+    "https://t.me/E8192/3525"
+   ],
+   "url": "https://t.me/riemannfalse",
+   "x": 0.0225,
+   "y": 0.4289
+  },
+  {
+   "id": "theorybuilder",
+   "handle": "theorybuilder",
+   "title": "hextorGratenDick",
+   "category": "persona",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2026-08-09T13:36:16+00:00",
+   "posts": 57,
+   "evidence": "Форварды E8192/325, 363 и geniusOFOF/1312–1339; ссылки на learnmyname/i2048/pisnotnp (theorybuilder/2–3).",
+   "evidence_links": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1319",
+    "https://t.me/E8192/363",
+    "https://t.me/theorybuilder/2"
+   ],
+   "url": "https://t.me/theorybuilder",
+   "x": 0.106,
+   "y": 0.3384
+  },
+  {
+   "id": "mathfuck",
+   "handle": "mathfuck",
+   "title": "T",
+   "category": "alias",
+   "status": "sure",
+   "premium": false,
+   "subs": "4",
+   "created": "2024-11-28T12:13:57+00:00",
+   "posts": 1,
+   "evidence": "E8192/3516 и L2049/50: «@i2048 aka @whynot aka @learnmyname aka @mathfuck aka @mathrockstar aka @moggstar».",
+   "evidence_links": [
+    "https://t.me/E8192/3516",
+    "https://t.me/L2049/50"
+   ],
+   "url": "https://t.me/mathfuck",
+   "x": 0.2063,
+   "y": -0.1399
+  },
+  {
+   "id": "mathrockstar",
+   "handle": "mathrockstar",
+   "title": "выы",
+   "category": "alias",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-09-03T02:54:47+00:00",
+   "posts": 1,
+   "evidence": "E8192/3516 и L2049/50: aka-цепочка @i2048.",
+   "evidence_links": [
+    "https://t.me/E8192/3516",
+    "https://t.me/L2049/50"
+   ],
+   "url": "https://t.me/mathrockstar",
+   "x": 0.4745,
+   "y": 0.5893
+  },
+  {
+   "id": "w4097",
+   "handle": "W4097",
+   "title": "dc",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2025-09-07T09:26:21+00:00",
+   "posts": 1,
+   "evidence": "E8192/3541 «@W4097 к сожалению тоже он»; L2049/66; создан 2025-09-07.",
+   "evidence_links": [
+    "https://t.me/E8192/3541",
+    "https://t.me/L2049/66"
+   ],
+   "url": "https://t.me/W4097",
+   "base_category": "alias",
+   "x": 0.4018,
+   "y": 0.6546
+  },
+  {
+   "id": "xykay",
+   "handle": "XYKAY",
+   "title": "xykay",
+   "category": "alias",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2026-10-21T18:52:09+00:00",
+   "posts": 1,
+   "evidence": "E8192/2971 «OFFICIAL CHANNEL OF GALOIS RAP CAREER @xyKay» (создан за 24 с до поста).",
+   "evidence_links": [
+    "https://t.me/E8192/2971"
+   ],
+   "url": "https://t.me/XYKAY",
+   "x": 0.0701,
+   "y": -0.0614
+  },
+  {
+   "id": "necessaryandsufficient",
+   "handle": "necessaryandsufficient",
+   "title": "if and only if",
+   "category": "alias",
+   "status": "sure",
+   "premium": false,
+   "subs": "6",
+   "created": "2026-12-06T21:19:47+00:00",
+   "posts": 3,
+   "evidence": "math2047/2339 «С новым годом!» → @necessaryandsufficient; создан 2026-12-06 21:19; пост necessaryandsufficient/2 → @i2048.",
+   "evidence_links": [
+    "https://t.me/math2047/2339",
+    "https://t.me/necessaryandsufficient/2"
+   ],
+   "url": "https://t.me/necessaryandsufficient",
+   "x": 0.333,
+   "y": -0.2388
+  },
+  {
+   "id": "ai4097",
+   "handle": "AI4097",
+   "title": "Ai2047",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-12T01:44:46+00:00",
+   "posts": 3,
+   "evidence": "E8192/1668 и geniusOFOF/182 форвардят AI4097/3; создан 2026-10-12 01:44; пост AI4097/2 → @i2048.",
+   "evidence_links": [
+    "https://t.me/E8192/1668",
+    "https://t.me/geniusOFgeniusesOFgeniuses/182",
+    "https://t.me/AI4097/2"
+   ],
+   "url": "https://t.me/AI4097",
+   "base_category": "alias",
+   "x": 0.4648,
+   "y": 0.3065
+  },
+  {
+   "id": "n2048",
+   "handle": "n2048",
+   "title": "sell",
+   "category": "alias",
+   "status": "sure",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-12-30T11:28:01+00:00",
+   "posts": 1,
+   "evidence": "Био learnmyname; math2047/1666 «@i2048, @n2048» как примеры; создан 2025-12-30.",
+   "evidence_links": [
+    "https://t.me/math2047/1666",
+    "https://t.me/learnmyname"
+   ],
+   "url": "https://t.me/n2048",
+   "x": -0.1517,
+   "y": -0.1501
+  },
+  {
+   "id": "wp2049",
+   "handle": "wp2049",
+   "title": "dsse",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2025-09-12T16:34:38+00:00",
+   "posts": 2,
+   "evidence": "E8192/3034 «я гомоперетипировался в @wp2049»; создан 2025-09-12.",
+   "evidence_links": [
+    "https://t.me/E8192/3034"
+   ],
+   "url": "https://t.me/wp2049",
+   "base_category": "alias",
+   "x": 0.9741,
+   "y": -0.0565
+  },
+  {
+   "id": "math271",
+   "handle": "Math271",
+   "title": "MathFuck",
+   "category": "isolated",
+   "status": "sure",
+   "premium": false,
+   "subs": "21",
+   "created": "2020-12-18T10:54:33+00:00",
+   "posts": 280,
+   "evidence": "«MathFuck», 21 подписчик, 280 постов, создан 18.12.2020; рус. мат-мемы/задачи; подтверждён пользователем; прямых ссылок на кластер в постах нет — изолированная компонента.",
+   "evidence_links": [
+    "https://t.me/Math271"
+   ],
+   "url": "https://t.me/Math271",
+   "x": 0.92,
+   "y": -0.55
+  },
+  {
+   "id": "math474",
+   "handle": "Math474",
+   "title": "Mathin",
+   "category": "mathin-family",
+   "status": "sure",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-08-15T03:22:58+00:00",
+   "posts": 2,
+   "evidence": "«Mathin», создан 15.08.2025 (в августовском окне mathin*-пакета); пост «записаться на курсы: @mathin2051 3.199€» (Math474/3).",
+   "evidence_links": [
+    "https://t.me/Math474/3"
+   ],
+   "url": "https://t.me/Math474",
+   "x": -1.0,
+   "y": -0.6225
+  },
+  {
+   "id": "evaristeai",
+   "handle": "evaristeAI",
+   "title": "evaristeai",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "2",
+   "created": "2026-10-01T05:55:29+00:00",
+   "posts": 2,
+   "evidence": "канал создан 2026-10-01 05:55, за 7 минут ДО анонса E8192/891 (06:02) — возможен alt Mathin; но пост «wait for revolution @i2048».",
+   "evidence_links": [],
+   "url": "https://t.me/evaristeAI",
+   "x": 0.6468,
+   "y": -0.1444
+  },
+  {
+   "id": "geniuslyai",
+   "handle": "geniuslyAI",
+   "title": "Ооро",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:49:10+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:49 за 13 мин до E8192/891; title «Ооро» — возможный массовый alt.",
+   "evidence_links": [],
+   "url": "https://t.me/geniuslyAI",
+   "x": 0.6851,
+   "y": 0.059
+  },
+  {
+   "id": "galoisai",
+   "handle": "galoisAI",
+   "title": "Yyyy",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:49:39+00:00",
+   "posts": 3,
+   "evidence": "создан 2026-10-01 05:49; title «Yyyy».",
+   "evidence_links": [],
+   "url": "https://t.me/galoisAI",
+   "x": 0.2808,
+   "y": 0.6374
+  },
+  {
+   "id": "brainandai",
+   "handle": "brainandAI",
+   "title": "Hhhh",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:49:57+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:49; title «Hhhh».",
+   "evidence_links": [],
+   "url": "https://t.me/brainandAI",
+   "x": 0.6304,
+   "y": 0.4139
+  },
+  {
+   "id": "bestbrainai",
+   "handle": "bestbrainAI",
+   "title": "Bbb",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:50:40+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:50; title «Bbb».",
+   "evidence_links": [],
+   "url": "https://t.me/bestbrainAI",
+   "x": 0.7429,
+   "y": -0.0718
+  },
+  {
+   "id": "gpuagi",
+   "handle": "GPUAGI",
+   "title": "Njio",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:51:13+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:51; title «Njio».",
+   "evidence_links": [],
+   "url": "https://t.me/GPUAGI",
+   "x": 0.5306,
+   "y": 0.508
+  },
+  {
+   "id": "gpusagi",
+   "handle": "GPUsAGI",
+   "title": "Noppo",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:51:52+00:00",
+   "posts": 3,
+   "evidence": "создан 2026-10-01 05:51; title «Noppo».",
+   "evidence_links": [],
+   "url": "https://t.me/GPUsAGI",
+   "x": 0.8847,
+   "y": 0.4733
+  },
+  {
+   "id": "galoisagi",
+   "handle": "galoisAGI",
+   "title": "Mmmmm",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:53:15+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:53; title «Mmmmm».",
+   "evidence_links": [],
+   "url": "https://t.me/galoisAGI",
+   "x": 0.7695,
+   "y": 0.1475
+  },
+  {
+   "id": "geniusasi",
+   "handle": "geniusASI",
+   "title": "geniuASI",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:57:09+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:57; title «geniuASI».",
+   "evidence_links": [],
+   "url": "https://t.me/geniusASI",
+   "x": 0.7522,
+   "y": -0.182
+  },
+  {
+   "id": "brilliantagi",
+   "handle": "brilliantAGI",
+   "title": "brilliantAGI",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:58:23+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:58; title «brilliantAGI».",
+   "evidence_links": [],
+   "url": "https://t.me/brilliantAGI",
+   "x": 0.7084,
+   "y": 0.2411
+  },
+  {
+   "id": "brilliantasi",
+   "handle": "brilliantASI",
+   "title": "brilliantASI",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-01T05:59:45+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-10-01 05:59; title «brilliantASI».",
+   "evidence_links": [],
+   "url": "https://t.me/brilliantASI",
+   "x": 0.7535,
+   "y": 0.6668
+  },
+  {
+   "id": "truthprince",
+   "handle": "truthprince",
+   "title": "oh fuck",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-09-23T20:42:10+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-09-23 20:42; пост «@truthprince by @geniusBTW — someone new or the @i2048 again?» — вероятно фанат.",
+   "evidence_links": [],
+   "url": "https://t.me/truthprince",
+   "x": 0.6443,
+   "y": -0.2631
+  },
+  {
+   "id": "morearty89",
+   "handle": "morearty89",
+   "title": "d",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-09-23T20:50:38+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-09-23 20:50; пост «не только моргенштерн? @i2048» — возможно alt ChatGPT-канала.",
+   "evidence_links": [],
+   "url": "https://t.me/morearty89",
+   "x": 0.796,
+   "y": 0.0194
+  },
+  {
+   "id": "galoisevariste",
+   "handle": "GaloisEvariste",
+   "title": "Эварист Галуа",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "7",
+   "created": "2026-09-05T21:38:22+00:00",
+   "posts": 15,
+   "evidence": "создан 2026-09-05; 15 постов, форварды E8192/math2047; вероятно фанат/клон.",
+   "evidence_links": [],
+   "url": "https://t.me/GaloisEvariste",
+   "x": 0.4144,
+   "y": -0.191
+  },
+  {
+   "id": "catcauchy",
+   "handle": "catcauchy",
+   "title": "Cat Cauchy",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-10-24T00:05:14+00:00",
+   "posts": 1,
+   "evidence": "создан 2026-10-24; пустой; упомянут E8192/3816 — неясно.",
+   "evidence_links": [],
+   "url": "https://t.me/catcauchy",
+   "x": 0.9807,
+   "y": 0.2614
+  },
+  {
+   "id": "zombiecomputer",
+   "handle": "zombiecomputer",
+   "title": "твоя мамка",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-11-21T05:50:37+00:00",
+   "posts": 1,
+   "evidence": "создан 2026-11-21; пустой; упомянут some4rt/11329 (2025-08-31) — неясно.",
+   "evidence_links": [],
+   "url": "https://t.me/zombiecomputer",
+   "x": 0.2991,
+   "y": -0.4363
+  },
+  {
+   "id": "xpuctocnpoctut",
+   "handle": "xpuctocnpoctut",
+   "title": "user",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "2",
+   "created": "2026-08-12T03:18:51+00:00",
+   "posts": 2,
+   "evidence": "создан 2026-08-12; пост «@insanenametags» — вероятно посторонний.",
+   "evidence_links": [],
+   "url": "https://t.me/xpuctocnpoctut",
+   "x": 1.0,
+   "y": 0.1225
+  },
+  {
+   "id": "prikoluxi18",
+   "handle": "prikoluxi18",
+   "title": "prikoluxi18",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "4",
+   "created": "2026-10-02T19:32:13+00:00",
+   "posts": 12,
+   "evidence": "создан 2026-10-02; ссылка some4rt/11344 «Приколюхи.Подписаться» — вероятно сторонний.",
+   "evidence_links": [],
+   "url": "https://t.me/prikoluxi18",
+   "x": 0.0569,
+   "y": -0.9199
+  },
+  {
+   "id": "kindarthas",
+   "handle": "kindArthas",
+   "title": "xx",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-09-07T19:09:18+00:00",
+   "posts": 2,
+   "evidence": "создан 2025-09-07 19:09; some4rt/12159 «TODAY PAPICH OFFICIALNO STAL @kindArthas & @failRake».",
+   "evidence_links": [],
+   "url": "https://t.me/kindArthas",
+   "x": -0.0634,
+   "y": -0.9357
+  },
+  {
+   "id": "tonbankrussia",
+   "handle": "tonbankrussia",
+   "title": "t",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "2",
+   "created": "2025-08-18T09:26:59+00:00",
+   "posts": 1,
+   "evidence": "создан 2025-08-18 09:26:59; some4rt/11396 спрашивает «кому нужны ники @tonbank*».",
+   "evidence_links": [],
+   "url": "https://t.me/tonbankrussia",
+   "x": -0.1907,
+   "y": -0.9296
+  },
+  {
+   "id": "tonbankeurope",
+   "handle": "tonbankeurope",
+   "title": "tonbankeurope",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-08-18T09:27:15+00:00",
+   "posts": 1,
+   "evidence": "создан 2025-08-18 09:27:15; та же серия tonbank*.",
+   "evidence_links": [],
+   "url": "https://t.me/tonbankeurope",
+   "x": 0.1824,
+   "y": -0.8802
+  },
+  {
+   "id": "tonbankna",
+   "handle": "tonbankna",
+   "title": "t",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "3",
+   "created": "2025-08-25T16:06:44+00:00",
+   "posts": 1,
+   "evidence": "создан 2025-08-25 16:06; та же серия tonbank*.",
+   "evidence_links": [],
+   "url": "https://t.me/tonbankna",
+   "x": 0.3937,
+   "y": -0.4029
+  },
+  {
+   "id": "mayorzov",
+   "handle": "mayorZOV",
+   "title": "Ааа",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "7",
+   "created": "2024-06-26T13:53:08+00:00",
+   "posts": 3,
+   "evidence": "создан 2024-06-26; «продам юзернейм за 5000 звезд» — сквоттер.",
+   "evidence_links": [],
+   "url": "https://t.me/mayorZOV",
+   "x": -0.6441,
+   "y": -0.4642
+  },
+  {
+   "id": "elitefuck",
+   "handle": "elitefuck",
+   "title": "хуй",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "2",
+   "created": "2021-01-22T08:29:13+00:00",
+   "posts": 114,
+   "evidence": "создан 2021-01-22; 114 постов; E8192/6370 «моя база @elitefuck» — возможно старый канал.",
+   "evidence_links": [],
+   "url": "https://t.me/elitefuck",
+   "x": 0.6427,
+   "y": 0.7582
+  },
+  {
+   "id": "geniusofgenius",
+   "handle": "geniusOfgenius",
+   "title": "推荐的片",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "2",
+   "created": "2024-05-02T07:15:23+00:00",
+   "posts": 22,
+   "evidence": "создан 2024-05-02; китайский канал «推荐的片» — совпадение имени, исключить.",
+   "evidence_links": [],
+   "url": "https://t.me/geniusOfgenius",
+   "x": 0.9559,
+   "y": 0.3823
+  },
+  {
+   "id": "x2047y",
+   "handle": "X2047Y",
+   "title": "хлебобулочное братство",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "2",
+   "created": "2026-08-25T20:53:52+00:00",
+   "posts": 7,
+   "evidence": "создан 2026-08-25 20:53; хендл — пример из math2047/2037; публикует список «мафинов»; вероятнее фанат/сквоттер, исключён из 54.",
+   "evidence_links": [],
+   "url": "https://t.me/X2047Y",
+   "x": -0.4979,
+   "y": -0.5915
+  },
+  {
+   "id": "web2049",
+   "handle": "web2049",
+   "title": "XYU",
+   "category": "uncertain",
+   "status": "uncertain",
+   "premium": false,
+   "subs": "1",
+   "created": "2026-11-04T00:40:39+00:00",
+   "posts": 1,
+   "evidence": "создан 2026-11-04 00:40:39 — через 81 с после шуточного поста E8192/3826 «Кому-нибудь нужен адрес @web2049?»; пустой; исключён из 54.",
+   "evidence_links": [],
+   "url": "https://t.me/web2049",
+   "x": 0.8446,
+   "y": 0.5825
+  }
+ ],
+ "edges": [
+  {
+   "a": "e8192",
+   "b": "i2048",
+   "weight": 317
+  },
+  {
+   "a": "e8192",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 121
+  },
+  {
+   "a": "math2047",
+   "b": "math2049",
+   "weight": 119
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "i2048",
+   "weight": 84
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "learnmyname",
+   "weight": 71
+  },
+  {
+   "a": "e8192",
+   "b": "l2049",
+   "weight": 64
+  },
+  {
+   "a": "e8192",
+   "b": "learnmyname",
+   "weight": 55
+  },
+  {
+   "a": "math2047",
+   "b": "some4rt",
+   "weight": 52
+  },
+  {
+   "a": "e8192",
+   "b": "math2047",
+   "weight": 47
+  },
+  {
+   "a": "dourovn",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 43
+  },
+  {
+   "a": "e8192",
+   "b": "some4rt",
+   "weight": 41
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2049",
+   "weight": 38
+  },
+  {
+   "a": "dourovn",
+   "b": "e8192",
+   "weight": 32
+  },
+  {
+   "a": "dourovn",
+   "b": "i2048",
+   "weight": 32
+  },
+  {
+   "a": "e8192",
+   "b": "g2049",
+   "weight": 24
+  },
+  {
+   "a": "i2048",
+   "b": "learnmyname",
+   "weight": 19
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2050",
+   "weight": 16
+  },
+  {
+   "a": "math2049",
+   "b": "mathin2049",
+   "weight": 16
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "math2047",
+   "weight": 14
+  },
+  {
+   "a": "e8192",
+   "b": "urcasino",
+   "weight": 14
+  },
+  {
+   "a": "dourovn",
+   "b": "learnmyname",
+   "weight": 14
+  },
+  {
+   "a": "i2048",
+   "b": "math2047",
+   "weight": 12
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 12
+  },
+  {
+   "a": "e8192",
+   "b": "w2047",
+   "weight": 11
+  },
+  {
+   "a": "e8192",
+   "b": "pisequaltonp",
+   "weight": 11
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "theorybuilder",
+   "weight": 11
+  },
+  {
+   "a": "i2048",
+   "b": "l2049",
+   "weight": 11
+  },
+  {
+   "a": "e8192",
+   "b": "geniusofgeniuses",
+   "weight": 10
+  },
+  {
+   "a": "e8192",
+   "b": "galoisevariste",
+   "weight": 9
+  },
+  {
+   "a": "e8192",
+   "b": "pisnotnp",
+   "weight": 8
+  },
+  {
+   "a": "casinofair",
+   "b": "e8192",
+   "weight": 6
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2057",
+   "weight": 5
+  },
+  {
+   "a": "e8192",
+   "b": "v2049",
+   "weight": 5
+  },
+  {
+   "a": "e8192",
+   "b": "riemannfalse",
+   "weight": 5
+  },
+  {
+   "a": "e8192",
+   "b": "mathrockstar",
+   "weight": 5
+  },
+  {
+   "a": "i2048",
+   "b": "some4rt",
+   "weight": 5
+  },
+  {
+   "a": "dourovn",
+   "b": "some4rt",
+   "weight": 5
+  },
+  {
+   "a": "learnmyname",
+   "b": "pisequaltonp",
+   "weight": 5
+  },
+  {
+   "a": "l2049",
+   "b": "learnmyname",
+   "weight": 5
+  },
+  {
+   "a": "casinofair",
+   "b": "learnmyname",
+   "weight": 5
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "urcasino",
+   "weight": 5
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "l2049",
+   "weight": 5
+  },
+  {
+   "a": "dourovn",
+   "b": "geniusofgeniuses",
+   "weight": 5
+  },
+  {
+   "a": "casinofair",
+   "b": "math2047",
+   "weight": 4
+  },
+  {
+   "a": "learnmyname",
+   "b": "math2047",
+   "weight": 4
+  },
+  {
+   "a": "e8192",
+   "b": "math2049",
+   "weight": 4
+  },
+  {
+   "a": "e8192",
+   "b": "mathfuck",
+   "weight": 4
+  },
+  {
+   "a": "learnmyname",
+   "b": "riemannfalse",
+   "weight": 4
+  },
+  {
+   "a": "learnmyname",
+   "b": "pisnotnp",
+   "weight": 4
+  },
+  {
+   "a": "learnmyname",
+   "b": "urcasino",
+   "weight": 4
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "w2047",
+   "weight": 4
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "pisnotnp",
+   "weight": 4
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "some4rt",
+   "weight": 4
+  },
+  {
+   "a": "i2048",
+   "b": "mathin2048",
+   "weight": 4
+  },
+  {
+   "a": "l2049",
+   "b": "math2047",
+   "weight": 3
+  },
+  {
+   "a": "dourovn",
+   "b": "math2047",
+   "weight": 3
+  },
+  {
+   "a": "e8192",
+   "b": "n2048",
+   "weight": 3
+  },
+  {
+   "a": "e8192",
+   "b": "riemanntrue",
+   "weight": 3
+  },
+  {
+   "a": "e8192",
+   "b": "i4095",
+   "weight": 3
+  },
+  {
+   "a": "e8192",
+   "b": "mathin2048",
+   "weight": 3
+  },
+  {
+   "a": "n2048",
+   "b": "some4rt",
+   "weight": 3
+  },
+  {
+   "a": "mathin2049",
+   "b": "some4rt",
+   "weight": 3
+  },
+  {
+   "a": "mathin2052",
+   "b": "some4rt",
+   "weight": 3
+  },
+  {
+   "a": "inveritywetrust",
+   "b": "learnmyname",
+   "weight": 3
+  },
+  {
+   "a": "learnmyname",
+   "b": "r4096",
+   "weight": 3
+  },
+  {
+   "a": "learnmyname",
+   "b": "math239",
+   "weight": 3
+  },
+  {
+   "a": "casinofair",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 3
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "pisequaltonp",
+   "weight": 3
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "riemannfalse",
+   "weight": 3
+  },
+  {
+   "a": "mathin2050",
+   "b": "mathin2057",
+   "weight": 3
+  },
+  {
+   "a": "l2049",
+   "b": "mathfuck",
+   "weight": 3
+  },
+  {
+   "a": "l2049",
+   "b": "mathrockstar",
+   "weight": 3
+  },
+  {
+   "a": "pisequaltonp",
+   "b": "pisnotnp",
+   "weight": 3
+  },
+  {
+   "a": "mathin2047",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin2069",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin4090",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin5090",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin2049",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin2056",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin3090",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin2050",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin2051",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "mathin2052",
+   "b": "x2047y",
+   "weight": 3
+  },
+  {
+   "a": "math2047",
+   "b": "pisequaltonp",
+   "weight": 2
+  },
+  {
+   "a": "math2047",
+   "b": "urcasino",
+   "weight": 2
+  },
+  {
+   "a": "math2047",
+   "b": "pisnotnp",
+   "weight": 2
+  },
+  {
+   "a": "math2047",
+   "b": "w2047",
+   "weight": 2
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2052",
+   "weight": 2
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2051",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "necessaryandsufficient",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "morearty89",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "truthprince",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "evaristeai",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "w4097",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "r4096",
+   "weight": 2
+  },
+  {
+   "a": "dourov2049",
+   "b": "e8192",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "xykay",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "math239",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "some4rt",
+   "weight": 2
+  },
+  {
+   "a": "math239",
+   "b": "some4rt",
+   "weight": 2
+  },
+  {
+   "a": "mathin2051",
+   "b": "some4rt",
+   "weight": 2
+  },
+  {
+   "a": "mayorzov",
+   "b": "some4rt",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "u2169",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "q2169",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "riemanntrue",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "w2047",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "mathcasino",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "u2089",
+   "weight": 2
+  },
+  {
+   "a": "learnmyname",
+   "b": "math289",
+   "weight": 2
+  },
+  {
+   "a": "f3025",
+   "b": "learnmyname",
+   "weight": 2
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "learnmyname",
+   "weight": 2
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "riemanntrue",
+   "weight": 2
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "math239",
+   "weight": 2
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "math2047",
+   "weight": 2
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "theorybuilder",
+   "weight": 2
+  },
+  {
+   "a": "dourovn",
+   "b": "l2049",
+   "weight": 2
+  },
+  {
+   "a": "mathin2051",
+   "b": "mathin2052",
+   "weight": 2
+  },
+  {
+   "a": "l2049",
+   "b": "r4096",
+   "weight": 2
+  },
+  {
+   "a": "l2049",
+   "b": "riemannfalse",
+   "weight": 2
+  },
+  {
+   "a": "n2041",
+   "b": "r4096",
+   "weight": 2
+  },
+  {
+   "a": "u2089",
+   "b": "u2169",
+   "weight": 2
+  },
+  {
+   "a": "e8192",
+   "b": "theorybuilder",
+   "weight": 2
+  },
+  {
+   "a": "math2047",
+   "b": "necessaryandsufficient",
+   "weight": 1
+  },
+  {
+   "a": "dourov2049",
+   "b": "math2047",
+   "weight": 1
+  },
+  {
+   "a": "i4095",
+   "b": "math2047",
+   "weight": 1
+  },
+  {
+   "a": "math2047",
+   "b": "t6190",
+   "weight": 1
+  },
+  {
+   "a": "math2047",
+   "b": "xykay",
+   "weight": 1
+  },
+  {
+   "a": "math2047",
+   "b": "math239",
+   "weight": 1
+  },
+  {
+   "a": "math2047",
+   "b": "x2047y",
+   "weight": 1
+  },
+  {
+   "a": "math2047",
+   "b": "n2048",
+   "weight": 1
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2047",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "mathin2051",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "mathin2052",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "xpuctocnpoctut",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "elitefuck",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "mathcasino",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "zombiecomputer",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "geniusofgenius",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "web2049",
+   "weight": 1
+  },
+  {
+   "a": "catcauchy",
+   "b": "e8192",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "tonbankna",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "wp2049",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "t6190",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "inveritywetrust",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "u2169",
+   "weight": 1
+  },
+  {
+   "a": "ai4097",
+   "b": "e8192",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "geniuslyai",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "gpusagi",
+   "weight": 1
+  },
+  {
+   "a": "brainandai",
+   "b": "e8192",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "galoisai",
+   "weight": 1
+  },
+  {
+   "a": "brilliantagi",
+   "b": "e8192",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "galoisagi",
+   "weight": 1
+  },
+  {
+   "a": "brilliantasi",
+   "b": "e8192",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "geniusasi",
+   "weight": 1
+  },
+  {
+   "a": "bestbrainai",
+   "b": "e8192",
+   "weight": 1
+  },
+  {
+   "a": "e8192",
+   "b": "gpuagi",
+   "weight": 1
+  },
+  {
+   "a": "math2049",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "pisequaltonp",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "pisnotnp",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "casinofair",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "mathfuck",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "kindarthas",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "some4rt",
+   "b": "tonbankna",
+   "weight": 1
+  },
+  {
+   "a": "some4rt",
+   "b": "tonbankeurope",
+   "weight": 1
+  },
+  {
+   "a": "some4rt",
+   "b": "tonbankrussia",
+   "weight": 1
+  },
+  {
+   "a": "some4rt",
+   "b": "zombiecomputer",
+   "weight": 1
+  },
+  {
+   "a": "prikoluxi18",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "mathin2047",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "mathin2056",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "mathin2048",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "mathin2050",
+   "b": "some4rt",
+   "weight": 1
+  },
+  {
+   "a": "g2049",
+   "b": "learnmyname",
+   "weight": 1
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "j2057",
+   "weight": 1
+  },
+  {
+   "a": "g2049",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 1
+  },
+  {
+   "a": "dourov2049",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 1
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "xykay",
+   "weight": 1
+  },
+  {
+   "a": "ai4097",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 1
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "l2049",
+   "weight": 1
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "dourovn",
+   "b": "math239",
+   "weight": 1
+  },
+  {
+   "a": "casinofair",
+   "b": "dourovn",
+   "weight": 1
+  },
+  {
+   "a": "dourovn",
+   "b": "pisequaltonp",
+   "weight": 1
+  },
+  {
+   "a": "dourovn",
+   "b": "riemannfalse",
+   "weight": 1
+  },
+  {
+   "a": "dourovn",
+   "b": "pisnotnp",
+   "weight": 1
+  },
+  {
+   "a": "dourovn",
+   "b": "w2047",
+   "weight": 1
+  },
+  {
+   "a": "mathin2049",
+   "b": "mathin2051",
+   "weight": 1
+  },
+  {
+   "a": "mathin2050",
+   "b": "mathin2051",
+   "weight": 1
+  },
+  {
+   "a": "mathin2049",
+   "b": "mathin2052",
+   "weight": 1
+  },
+  {
+   "a": "mathin2050",
+   "b": "mathin2052",
+   "weight": 1
+  },
+  {
+   "a": "mathin2048",
+   "b": "mathin2057",
+   "weight": 1
+  },
+  {
+   "a": "mathin2057",
+   "b": "mathin2069",
+   "weight": 1
+  },
+  {
+   "a": "mathin2049",
+   "b": "mathin2057",
+   "weight": 1
+  },
+  {
+   "a": "mathin2051",
+   "b": "mathin2057",
+   "weight": 1
+  },
+  {
+   "a": "mathin2049",
+   "b": "mathin2069",
+   "weight": 1
+  },
+  {
+   "a": "mathin2050",
+   "b": "mathin2069",
+   "weight": 1
+  },
+  {
+   "a": "mathin2051",
+   "b": "mathin3090",
+   "weight": 1
+  },
+  {
+   "a": "mathin2051",
+   "b": "mathin4090",
+   "weight": 1
+  },
+  {
+   "a": "mathin2051",
+   "b": "mathin5090",
+   "weight": 1
+  },
+  {
+   "a": "l2049",
+   "b": "w4097",
+   "weight": 1
+  },
+  {
+   "a": "l2049",
+   "b": "pisequaltonp",
+   "weight": 1
+  },
+  {
+   "a": "l2049",
+   "b": "w2047",
+   "weight": 1
+  },
+  {
+   "a": "l2049",
+   "b": "riemanntrue",
+   "weight": 1
+  },
+  {
+   "a": "l2049",
+   "b": "pisnotnp",
+   "weight": 1
+  },
+  {
+   "a": "l2049",
+   "b": "urcasino",
+   "weight": 1
+  },
+  {
+   "a": "l2049",
+   "b": "t6190",
+   "weight": 1
+  },
+  {
+   "a": "i2048",
+   "b": "w2047",
+   "weight": 1
+  },
+  {
+   "a": "mathcasino",
+   "b": "r4096",
+   "weight": 1
+  },
+  {
+   "a": "casinofair",
+   "b": "r4096",
+   "weight": 1
+  },
+  {
+   "a": "f3025",
+   "b": "n2041",
+   "weight": 1
+  },
+  {
+   "a": "n2041",
+   "b": "u2169",
+   "weight": 1
+  },
+  {
+   "a": "r4096",
+   "b": "u2169",
+   "weight": 1
+  },
+  {
+   "a": "pisequaltonp",
+   "b": "u2169",
+   "weight": 1
+  },
+  {
+   "a": "f3025",
+   "b": "u2089",
+   "weight": 1
+  },
+  {
+   "a": "g2049",
+   "b": "v2049",
+   "weight": 1
+  },
+  {
+   "a": "casinofair",
+   "b": "urcasino",
+   "weight": 1
+  },
+  {
+   "a": "inveritywetrust",
+   "b": "l2049",
+   "weight": 1
+  },
+  {
+   "a": "learnmyname",
+   "b": "theorybuilder",
+   "weight": 1
+  },
+  {
+   "a": "i2048",
+   "b": "theorybuilder",
+   "weight": 1
+  },
+  {
+   "a": "pisequaltonp",
+   "b": "theorybuilder",
+   "weight": 1
+  },
+  {
+   "a": "riemannfalse",
+   "b": "theorybuilder",
+   "weight": 1
+  },
+  {
+   "a": "riemanntrue",
+   "b": "theorybuilder",
+   "weight": 1
+  },
+  {
+   "a": "pisnotnp",
+   "b": "theorybuilder",
+   "weight": 1
+  },
+  {
+   "a": "i2048",
+   "b": "necessaryandsufficient",
+   "weight": 1
+  },
+  {
+   "a": "math474",
+   "b": "mathin2051",
+   "weight": 1
+  },
+  {
+   "a": "evaristeai",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "geniuslyai",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "galoisai",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 1
+  },
+  {
+   "a": "brainandai",
+   "b": "w2047",
+   "weight": 1
+  },
+  {
+   "a": "bestbrainai",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "gpuagi",
+   "b": "l2049",
+   "weight": 1
+  },
+  {
+   "a": "galoisagi",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "geniusasi",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "brilliantagi",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "i2048",
+   "b": "truthprince",
+   "weight": 1
+  },
+  {
+   "a": "i2048",
+   "b": "morearty89",
+   "weight": 1
+  },
+  {
+   "a": "galoisevariste",
+   "b": "i2048",
+   "weight": 1
+  },
+  {
+   "a": "galoisevariste",
+   "b": "math2047",
+   "weight": 1
+  },
+  {
+   "a": "ai4097",
+   "b": "i2048",
+   "weight": 1
+  }
+ ]
+}
