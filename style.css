@@ -233,3 +233,9 @@ button { font-family: inherit; }
 .tooltip a { display: block; color: #cfc3ff; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 1px 0; }
 .tooltip a:hover { color: #fff; }
 .tooltip .tt-more { color: var(--muted); font-size: 10.5px; margin-top: 2px; }
+
+/* sidebar collapse (desktop) */
+@media (min-width: 921px) {
+  #sidebar { transition: margin-left .22s ease; }
+  #app.sidebar-collapsed #sidebar { margin-left: -360px; }
+}

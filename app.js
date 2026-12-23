@@ -483,9 +483,27 @@
   };
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { selectNode(null); selectCluster(null); } });
   window.addEventListener('resize', () => resize());
-  $('#mobileMenu').onclick = () => { $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); };
-  $('#sidebarClose').onclick = () => { $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); };
-  $('#backdrop').onclick = () => { $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); };
+  function isMobile() { return window.innerWidth <= 920; }
+  function closeMobileSidebar() { $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
+  function toggleSidebar() {
+    if (isMobile()) {
+      const open = $('#sidebar').classList.toggle('open');
+      $('#backdrop').classList.toggle('show', open);
+    } else {
+      const app = $('#app');
+      app.classList.toggle('sidebar-collapsed');
+      try { localStorage.setItem('m2049_sidebar_hidden', app.classList.contains('sidebar-collapsed') ? '1' : '0'); } catch (_) {}
+      setTimeout(() => resize(), 260);
+    }
+  }
+  $('#btnSidebar').onclick = toggleSidebar;
+  $('#sidebarClose').onclick = () => { if (isMobile()) closeMobileSidebar(); else toggleSidebar(); };
+  $('#backdrop').onclick = closeMobileSidebar;
+  const sbEl = $('#sidebar');
+  if (sbEl) sbEl.addEventListener('transitionend', (e) => { if (e.propertyName === 'margin-left') resize(); });
+  if (!isMobile()) {
+    try { if (localStorage.getItem('m2049_sidebar_hidden') === '1') $('#app').classList.add('sidebar-collapsed'); } catch (_) {}
+  }
 
   function initUI() {
     const m = DATA.meta;
