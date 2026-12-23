@@ -9,7 +9,8 @@
    "accounts": 4,
    "sure": 54,
    "uncertain": 27,
-   "edges": 238
+   "edges": 238,
+   "clusters": 16
   },
   "components": [
    82,
@@ -21,6 +22,12 @@
    "math271",
    "mathin2058",
    "mathin2059"
+  ],
+  "bounds": [
+   -526.0,
+   579.0,
+   -521.0,
+   418.0
   ]
  },
  "nodes": [
@@ -31,17 +38,17 @@
    "category": "account",
    "status": "account",
    "premium": false,
-   "evidence": "Личный аккаунт Mathin: через него записываются на курсы и занятия («Купить можно по адресу @math2049», math2047/1149; «приобрести курс… на @math2049», math2047/2153).",
+   "evidence": "Личный аккаунт Mathin: запись на курсы/занятия («Купить можно по адресу @math2049», math2047/1149).",
    "evidence_links": [
     "https://t.me/math2047/1149"
    ],
    "subs": "",
    "created": "",
    "posts": 0,
-   "bio": "",
    "url": "https://t.me/math2049",
-   "x": -0.2802,
-   "y": -0.166
+   "x": 272.6,
+   "y": -325.0,
+   "cluster": "c0"
   },
   {
    "id": "i2048",
@@ -50,17 +57,17 @@
    "category": "account",
    "status": "account",
    "premium": true,
-   "evidence": "Главный личный аккаунт: «Сам Mathin, кстати, находится по адресу @i2048» (math2047/2037). ★ Предполагаемый аккаунт с Telegram Premium (публично статус не виден).",
+   "evidence": "Главный личный аккаунт: «Сам Mathin, кстати, находится по адресу @i2048» (math2047/2037). ★ Предполагаемый аккаунт с Telegram Premium.",
    "evidence_links": [
     "https://t.me/math2047/2037"
    ],
    "subs": "",
    "created": "",
    "posts": 0,
-   "bio": "",
    "url": "https://t.me/i2048",
-   "x": -0.4924,
-   "y": 0.2239
+   "x": 235.2,
+   "y": -251.8,
+   "cluster": "c0"
   },
   {
    "id": "t6190",
@@ -76,10 +83,10 @@
    "subs": "",
    "created": "",
    "posts": 0,
-   "bio": "",
    "url": "https://t.me/T6190",
-   "x": -0.4515,
-   "y": 0.1614
+   "x": 161.4,
+   "y": -290.3,
+   "cluster": "c0"
   },
   {
    "id": "i4095",
@@ -88,17 +95,17 @@
    "category": "account",
    "status": "account",
    "premium": false,
-   "evidence": "Упомянут в списке личных адресов автора вместе с @math2049, @i2048, @E8192: «…@math2049, @i2048, @W2047, @W2048, @L2049, @i4095, @E8192, @yi1403 его опередили» (math2047/2156).",
+   "evidence": "Упомянут в списке личных адресов автора (math2047/2156): «…@math2049, @i2048, @W2047, @W2048, @L2049, @i4095, @E8192, @yi1403…».",
    "evidence_links": [
     "https://t.me/math2047/2156"
    ],
    "subs": "",
    "created": "",
    "posts": 0,
-   "bio": "",
    "url": "https://t.me/i4095",
-   "x": -0.1636,
-   "y": -0.0808
+   "x": 200.1,
+   "y": -364.1,
+   "cluster": "c0"
   },
   {
    "id": "math2047",
@@ -115,8 +122,9 @@
     "https://t.me/math2047"
    ],
    "url": "https://t.me/math2047",
-   "x": -0.2978,
-   "y": -0.0286
+   "x": -148.4,
+   "y": 222.9,
+   "cluster": "c1"
   },
   {
    "id": "mathin2049",
@@ -133,8 +141,9 @@
     "https://t.me/mathin2049"
    ],
    "url": "https://t.me/mathin2049",
-   "x": -0.3609,
-   "y": -0.3767
+   "x": -144.9,
+   "y": 289.9,
+   "cluster": "c1"
   },
   {
    "id": "e8192",
@@ -153,8 +162,9 @@
     "https://t.me/E8192"
    ],
    "url": "https://t.me/E8192",
-   "x": -0.3441,
-   "y": 0.2933
+   "x": -213.1,
+   "y": 190.2,
+   "cluster": "c1"
   },
   {
    "id": "some4rt",
@@ -171,8 +181,9 @@
     "https://t.me/math2047/1819"
    ],
    "url": "https://t.me/some4rt",
-   "x": -0.0895,
-   "y": -0.1544
+   "x": -189.8,
+   "y": 240.0,
+   "cluster": "c1"
   },
   {
    "id": "learnmyname",
@@ -190,8 +201,9 @@
     "https://t.me/learnmyname"
    ],
    "url": "https://t.me/learnmyname",
-   "x": 0.0142,
-   "y": 0.3562
+   "x": -167.2,
+   "y": 171.1,
+   "cluster": "c1"
   },
   {
    "id": "geniusofgeniusesofgeniuses",
@@ -209,8 +221,9 @@
     "https://t.me/geniusOFgeniusesOFgeniuses"
    ],
    "url": "https://t.me/geniusOFgeniusesOFgeniuses",
-   "x": -0.2329,
-   "y": 0.3024
+   "x": -234.7,
+   "y": 37.2,
+   "cluster": "c2"
   },
   {
    "id": "geniusofgeniuses",
@@ -227,8 +240,9 @@
     "https://t.me/geniusOFgeniuses"
    ],
    "url": "https://t.me/geniusOFgeniuses",
-   "x": -0.2896,
-   "y": 0.2249
+   "x": -230.1,
+   "y": 32.4,
+   "cluster": "c2"
   },
   {
    "id": "dourovn",
@@ -246,8 +260,9 @@
     "https://t.me/dourovn"
    ],
    "url": "https://t.me/dourovn",
-   "x": -0.1882,
-   "y": 0.1661
+   "x": -231.8,
+   "y": 26.0,
+   "cluster": "c2"
   },
   {
    "id": "dourov2049",
@@ -265,8 +280,9 @@
     "https://t.me/dourov2049"
    ],
    "url": "https://t.me/dourov2049",
-   "x": -0.453,
-   "y": 0.065
+   "x": -227.7,
+   "y": 47.3,
+   "cluster": "c2"
   },
   {
    "id": "mathin2047",
@@ -284,8 +300,9 @@
     "https://t.me/mathin2047/1"
    ],
    "url": "https://t.me/mathin2047",
-   "x": -0.1523,
-   "y": -0.4136
+   "x": 346.9,
+   "y": 115.3,
+   "cluster": "c5"
   },
   {
    "id": "mathin2048",
@@ -303,8 +320,9 @@
     "https://t.me/mathin2048/230"
    ],
    "url": "https://t.me/mathin2048",
-   "x": -0.4899,
-   "y": -0.0979
+   "x": 61.0,
+   "y": 370.1,
+   "cluster": "c4"
   },
   {
    "id": "mathin2050",
@@ -323,8 +341,9 @@
     "https://t.me/math2047/87"
    ],
    "url": "https://t.me/mathin2050",
-   "x": -0.3257,
-   "y": -0.4285
+   "x": 173.4,
+   "y": 358.5,
+   "cluster": "c4"
   },
   {
    "id": "mathin2051",
@@ -343,8 +362,9 @@
     "https://t.me/mathin3090/2"
    ],
    "url": "https://t.me/mathin2051",
-   "x": -0.457,
-   "y": -0.4222
+   "x": -75.7,
+   "y": -266.0,
+   "cluster": "c3"
   },
   {
    "id": "mathin2052",
@@ -362,8 +382,9 @@
     "https://t.me/math2047/1570"
    ],
    "url": "https://t.me/mathin2052",
-   "x": -0.3537,
-   "y": -0.2468
+   "x": 274.9,
+   "y": 100.9,
+   "cluster": "c5"
   },
   {
    "id": "mathin2056",
@@ -380,8 +401,9 @@
     "https://t.me/mathin2056/1"
    ],
    "url": "https://t.me/mathin2056",
-   "x": -0.0946,
-   "y": -0.6106
+   "x": 358.3,
+   "y": 188.0,
+   "cluster": "c5"
   },
   {
    "id": "mathin2057",
@@ -399,8 +421,9 @@
     "https://t.me/mathin2057/8"
    ],
    "url": "https://t.me/mathin2057",
-   "x": -0.5446,
-   "y": -0.3827
+   "x": 118.9,
+   "y": 351.7,
+   "cluster": "c4"
   },
   {
    "id": "mathin2058",
@@ -417,8 +440,9 @@
     "https://t.me/mathin2058/1"
    ],
    "url": "https://t.me/mathin2058",
-   "x": 0.96,
-   "y": 0.0
+   "x": 291.4,
+   "y": 219.7,
+   "cluster": "c5"
   },
   {
    "id": "mathin2059",
@@ -435,8 +459,9 @@
     "https://t.me/mathin2059/1"
    ],
    "url": "https://t.me/mathin2059",
-   "x": 0.96,
-   "y": 0.42
+   "x": 239.7,
+   "y": 166.6,
+   "cluster": "c5"
   },
   {
    "id": "mathin2069",
@@ -455,8 +480,9 @@
     "https://t.me/mathin2057/8"
    ],
    "url": "https://t.me/mathin2069",
-   "x": -0.5134,
-   "y": -0.6281
+   "x": 159.4,
+   "y": 314.6,
+   "cluster": "c4"
   },
   {
    "id": "mathin3090",
@@ -473,8 +499,9 @@
     "https://t.me/mathin3090/2"
    ],
    "url": "https://t.me/mathin3090",
-   "x": -0.5155,
-   "y": -0.8145
+   "x": -16.3,
+   "y": -216.5,
+   "cluster": "c3"
   },
   {
    "id": "mathin4090",
@@ -491,8 +518,9 @@
     "https://t.me/mathin4090/2"
    ],
    "url": "https://t.me/mathin4090",
-   "x": -0.6156,
-   "y": -0.7649
+   "x": -125.2,
+   "y": -206.5,
+   "cluster": "c3"
   },
   {
    "id": "mathin5090",
@@ -509,8 +537,9 @@
     "https://t.me/mathin5090/2"
    ],
    "url": "https://t.me/mathin5090",
-   "x": -0.4025,
-   "y": -0.82
+   "x": -135.1,
+   "y": -315.4,
+   "cluster": "c3"
   },
   {
    "id": "l2049",
@@ -528,8 +557,9 @@
     "https://t.me/L2049/50"
    ],
    "url": "https://t.me/L2049",
-   "x": -0.2545,
-   "y": 0.3707
+   "x": -309.9,
+   "y": -313.3,
+   "cluster": "c6"
   },
   {
    "id": "w2047",
@@ -547,8 +577,9 @@
     "https://t.me/math2047/2156"
    ],
    "url": "https://t.me/W2047",
-   "x": -0.1783,
-   "y": 0.2385
+   "x": -264.7,
+   "y": -261.1,
+   "cluster": "c6"
   },
   {
    "id": "r4096",
@@ -566,8 +597,9 @@
     "https://t.me/R4096/5"
    ],
    "url": "https://t.me/R4096",
-   "x": 0.0695,
-   "y": 0.4957
+   "x": -437.8,
+   "y": 262.9,
+   "cluster": "c8"
   },
   {
    "id": "n2041",
@@ -585,8 +617,9 @@
     "https://t.me/N2041/5"
    ],
    "url": "https://t.me/N2041",
-   "x": 0.441,
-   "y": 0.7243
+   "x": 54.4,
+   "y": -424.7,
+   "cluster": "c9"
   },
   {
    "id": "u2089",
@@ -605,8 +638,9 @@
     "https://t.me/U2089/2"
    ],
    "url": "https://t.me/U2089",
-   "x": 0.4313,
-   "y": 0.5644
+   "x": 382.1,
+   "y": 322.1,
+   "cluster": "c10"
   },
   {
    "id": "u2169",
@@ -624,8 +658,9 @@
     "https://t.me/N2041/5"
    ],
    "url": "https://t.me/u2169",
-   "x": 0.1571,
-   "y": 0.5164
+   "x": 420.7,
+   "y": 418.4,
+   "cluster": "c10"
   },
   {
    "id": "q2169",
@@ -643,8 +678,9 @@
     "https://t.me/q2169/1"
    ],
    "url": "https://t.me/q2169",
-   "x": 0.58,
-   "y": 0.3995
+   "x": 541.3,
+   "y": 130.0,
+   "cluster": "c12"
   },
   {
    "id": "f3025",
@@ -662,8 +698,9 @@
     "https://t.me/f3025/3"
    ],
    "url": "https://t.me/f3025",
-   "x": 0.5297,
-   "y": 0.6009
+   "x": 15.8,
+   "y": -521.0,
+   "cluster": "c9"
   },
   {
    "id": "math239",
@@ -681,8 +718,9 @@
     "https://t.me/math239/1"
    ],
    "url": "https://t.me/math239",
-   "x": -0.0719,
-   "y": 0.0738
+   "x": 467.5,
+   "y": 91.4,
+   "cluster": "c12"
   },
   {
    "id": "math289",
@@ -700,8 +738,9 @@
     "https://t.me/math289/1"
    ],
    "url": "https://t.me/math289",
-   "x": 0.3305,
-   "y": 0.7799
+   "x": 578.6,
+   "y": 56.7,
+   "cluster": "c12"
   },
   {
    "id": "g2049",
@@ -720,8 +759,9 @@
     "https://t.me/g2049/355"
    ],
    "url": "https://t.me/g2049",
-   "x": -0.1982,
-   "y": 0.6111
+   "x": -526.0,
+   "y": -51.9,
+   "cluster": "c7"
   },
   {
    "id": "v2049",
@@ -739,8 +779,9 @@
     "https://t.me/g2049/355"
    ],
    "url": "https://t.me/v2049",
-   "x": -0.3081,
-   "y": 0.8037
+   "x": -487.3,
+   "y": 44.4,
+   "cluster": "c7"
   },
   {
    "id": "j2057",
@@ -757,8 +798,9 @@
     "https://t.me/geniusOFgeniusesOFgeniuses/1776"
    ],
    "url": "https://t.me/J2057",
-   "x": -0.0725,
-   "y": 0.82
+   "x": 506.1,
+   "y": 17.6,
+   "cluster": "c12"
   },
   {
    "id": "mathcasino",
@@ -776,8 +818,9 @@
     "https://t.me/learnmyname"
    ],
    "url": "https://t.me/mathcasino",
-   "x": 0.015,
-   "y": 0.6288
+   "x": -476.5,
+   "y": 166.6,
+   "cluster": "c8"
   },
   {
    "id": "casinofair",
@@ -796,8 +839,9 @@
     "https://t.me/R4096/2"
    ],
    "url": "https://t.me/casinofair",
-   "x": -0.0122,
-   "y": 0.1608
+   "x": 553.7,
+   "y": -226.6,
+   "cluster": "c11"
   },
   {
    "id": "urcasino",
@@ -816,8 +860,9 @@
     "https://t.me/E8192/7616"
    ],
    "url": "https://t.me/urcasino",
-   "x": -0.0885,
-   "y": 0.2671
+   "x": 515.0,
+   "y": -322.9,
+   "cluster": "c11"
   },
   {
    "id": "pisnotnp",
@@ -835,8 +880,9 @@
     "https://t.me/E8192/3465"
    ],
    "url": "https://t.me/pISNOTnp",
-   "x": -0.12,
-   "y": 0.1469
+   "x": -366.9,
+   "y": -339.1,
+   "cluster": "c6"
   },
   {
    "id": "pisequaltonp",
@@ -854,8 +900,9 @@
     "https://t.me/E8192/2535"
    ],
    "url": "https://t.me/pISEQUALTOnp",
-   "x": -0.0509,
-   "y": 0.2144
+   "x": -327.2,
+   "y": -373.4,
+   "cluster": "c6"
   },
   {
    "id": "inveritywetrust",
@@ -873,8 +920,9 @@
     "https://t.me/inveritywetrust/6"
    ],
    "url": "https://t.me/inveritywetrust",
-   "x": -0.0959,
-   "y": 0.593
+   "x": -350.7,
+   "y": -87.7,
+   "cluster": "c2"
   },
   {
    "id": "riemanntrue",
@@ -892,8 +940,9 @@
     "https://t.me/E8192/3525"
    ],
    "url": "https://t.me/riemanntrue",
-   "x": -0.1845,
-   "y": 0.5121
+   "x": -243.8,
+   "y": 42.8,
+   "cluster": "c2"
   },
   {
    "id": "riemannfalse",
@@ -911,8 +960,9 @@
     "https://t.me/E8192/3525"
    ],
    "url": "https://t.me/riemannfalse",
-   "x": -0.102,
-   "y": 0.432
+   "x": -239.6,
+   "y": 27.4,
+   "cluster": "c2"
   },
   {
    "id": "theorybuilder",
@@ -931,8 +981,9 @@
     "https://t.me/theorybuilder/2"
    ],
    "url": "https://t.me/theorybuilder",
-   "x": -0.1779,
-   "y": 0.3659
+   "x": -240.8,
+   "y": 34.9,
+   "cluster": "c2"
   },
   {
    "id": "mathfuck",
@@ -950,8 +1001,9 @@
     "https://t.me/L2049/50"
    ],
    "url": "https://t.me/mathfuck",
-   "x": -0.2159,
-   "y": 0.0495
+   "x": 399.7,
+   "y": -65.9,
+   "cluster": "c13"
   },
   {
    "id": "mathrockstar",
@@ -969,8 +1021,9 @@
     "https://t.me/L2049/50"
    ],
    "url": "https://t.me/mathrockstar",
-   "x": -0.5259,
-   "y": 0.6064
+   "x": 387.8,
+   "y": -117.2,
+   "cluster": "c13"
   },
   {
    "id": "w4097",
@@ -988,8 +1041,9 @@
     "https://t.me/L2049/66"
    ],
    "url": "https://t.me/W4097",
-   "x": -0.4233,
-   "y": 0.6708
+   "x": 264.8,
+   "y": -89.6,
+   "cluster": "c13"
   },
   {
    "id": "xykay",
@@ -1006,8 +1060,9 @@
     "https://t.me/E8192/2971"
    ],
    "url": "https://t.me/XYKAY",
-   "x": -0.5452,
-   "y": 0.1338
+   "x": 292.8,
+   "y": -133.9,
+   "cluster": "c13"
   },
   {
    "id": "necessaryandsufficient",
@@ -1025,8 +1080,9 @@
     "https://t.me/necessaryandsufficient/2"
    ],
    "url": "https://t.me/necessaryandsufficient",
-   "x": -0.6184,
-   "y": -0.0026
+   "x": 320.3,
+   "y": -10.9,
+   "cluster": "c13"
   },
   {
    "id": "ai4097",
@@ -1045,8 +1101,9 @@
     "https://t.me/AI4097/2"
    ],
    "url": "https://t.me/AI4097",
-   "x": -0.5353,
-   "y": 0.4253
+   "x": 371.3,
+   "y": -21.6,
+   "cluster": "c13"
   },
   {
    "id": "n2048",
@@ -1064,8 +1121,9 @@
     "https://t.me/learnmyname"
    ],
    "url": "https://t.me/n2048",
-   "x": -0.3773,
-   "y": -0.1077
+   "x": 276.3,
+   "y": -38.6,
+   "cluster": "c13"
   },
   {
    "id": "wp2049",
@@ -1082,8 +1140,9 @@
     "https://t.me/E8192/3034"
    ],
    "url": "https://t.me/wp2049",
-   "x": -0.6464,
-   "y": 0.7598
+   "x": 343.5,
+   "y": -143.7,
+   "cluster": "c13"
   },
   {
    "id": "math271",
@@ -1100,8 +1159,9 @@
     "https://t.me/Math271"
    ],
    "url": "https://t.me/Math271",
-   "x": 0.96,
-   "y": -0.42
+   "x": 570.0,
+   "y": -180.0,
+   "cluster": "c14"
   },
   {
    "id": "math474",
@@ -1118,8 +1178,9 @@
     "https://t.me/Math474/3"
    ],
    "url": "https://t.me/Math474",
-   "x": -0.7986,
-   "y": -0.7854
+   "x": -26.2,
+   "y": -325.3,
+   "cluster": "c3"
   },
   {
    "id": "evaristeai",
@@ -1134,8 +1195,9 @@
    "evidence": "канал создан 2026-10-01 05:55, за 7 минут ДО анонса E8192/891 (06:02) — возможен alt Mathin; но пост «wait for revolution @i2048».",
    "evidence_links": [],
    "url": "https://t.me/evaristeAI",
-   "x": -0.8522,
-   "y": 0.1892
+   "x": 147.2,
+   "y": -21.3,
+   "cluster": "c15"
   },
   {
    "id": "geniuslyai",
@@ -1150,8 +1212,9 @@
    "evidence": "создан 2026-10-01 05:49 за 13 мин до E8192/891; title «Ооро» — возможный массовый alt.",
    "evidence_links": [],
    "url": "https://t.me/geniuslyAI",
-   "x": -0.8308,
-   "y": 0.3704
+   "x": 140.4,
+   "y": -43.7,
+   "cluster": "c15"
   },
   {
    "id": "galoisai",
@@ -1166,8 +1229,9 @@
    "evidence": "создан 2026-10-01 05:49; title «Yyyy».",
    "evidence_links": [],
    "url": "https://t.me/galoisAI",
-   "x": -0.4149,
-   "y": 0.5645
+   "x": 68.5,
+   "y": -97.3,
+   "cluster": "c15"
   },
   {
    "id": "brainandai",
@@ -1182,8 +1246,9 @@
    "evidence": "создан 2026-10-01 05:49; title «Hhhh».",
    "evidence_links": [],
    "url": "https://t.me/brainandAI",
-   "x": 0.1224,
-   "y": 0.2786
+   "x": -18.2,
+   "y": -74.3,
+   "cluster": "c15"
   },
   {
    "id": "bestbrainai",
@@ -1198,8 +1263,9 @@
    "evidence": "создан 2026-10-01 05:50; title «Bbb».",
    "evidence_links": [],
    "url": "https://t.me/bestbrainAI",
-   "x": -0.8011,
-   "y": 0.1131
+   "x": 19.0,
+   "y": 96.0,
+   "cluster": "c15"
   },
   {
    "id": "gpuagi",
@@ -1214,8 +1280,9 @@
    "evidence": "создан 2026-10-01 05:51; title «Njio».",
    "evidence_links": [],
    "url": "https://t.me/GPUAGI",
-   "x": -0.3123,
-   "y": 0.6838
+   "x": 87.9,
+   "y": 93.6,
+   "cluster": "c15"
   },
   {
    "id": "gpusagi",
@@ -1230,8 +1297,9 @@
    "evidence": "создан 2026-10-01 05:51; title «Noppo».",
    "evidence_links": [],
    "url": "https://t.me/GPUsAGI",
-   "x": 0.2298,
-   "y": 0.3785
+   "x": 148.5,
+   "y": 1.8,
+   "cluster": "c15"
   },
   {
    "id": "galoisagi",
@@ -1246,8 +1314,9 @@
    "evidence": "создан 2026-10-01 05:53; title «Mmmmm».",
    "evidence_links": [],
    "url": "https://t.me/galoisAGI",
-   "x": -0.7542,
-   "y": 0.4389
+   "x": -20.7,
+   "y": 72.0,
+   "cluster": "c15"
   },
   {
    "id": "geniusasi",
@@ -1262,8 +1331,9 @@
    "evidence": "создан 2026-10-01 05:57; title «geniuASI».",
    "evidence_links": [],
    "url": "https://t.me/geniusASI",
-   "x": -0.7336,
-   "y": 0.3431
+   "x": 139.2,
+   "y": 47.0,
+   "cluster": "c15"
   },
   {
    "id": "brilliantagi",
@@ -1278,8 +1348,9 @@
    "evidence": "создан 2026-10-01 05:58; title «brilliantAGI».",
    "evidence_links": [],
    "url": "https://t.me/brilliantAGI",
-   "x": -0.7671,
-   "y": 0.2349
+   "x": 126.7,
+   "y": -62.6,
+   "cluster": "c15"
   },
   {
    "id": "brilliantasi",
@@ -1294,8 +1365,9 @@
    "evidence": "создан 2026-10-01 05:59; title «brilliantASI».",
    "evidence_links": [],
    "url": "https://t.me/brilliantASI",
-   "x": -0.7429,
-   "y": 0.6948
+   "x": -34.8,
+   "y": 53.5,
+   "cluster": "c15"
   },
   {
    "id": "truthprince",
@@ -1310,8 +1382,9 @@
    "evidence": "создан 2026-09-23 20:42; пост «@truthprince by @geniusBTW — someone new or the @i2048 again?» — вероятно фанат.",
    "evidence_links": [],
    "url": "https://t.me/truthprince",
-   "x": -0.679,
-   "y": 0.4938
+   "x": 22.4,
+   "y": -97.1,
+   "cluster": "c15"
   },
   {
    "id": "morearty89",
@@ -1326,8 +1399,9 @@
    "evidence": "создан 2026-09-23 20:50; пост «не только моргенштерн? @i2048» — возможно alt ChatGPT-канала.",
    "evidence_links": [],
    "url": "https://t.me/morearty89",
-   "x": -0.8572,
-   "y": 0.2851
+   "x": 146.3,
+   "y": 24.8,
+   "cluster": "c15"
   },
   {
    "id": "galoisevariste",
@@ -1342,8 +1416,9 @@
    "evidence": "создан 2026-09-05; 15 постов, форварды E8192/math2047; вероятно фанат/клон.",
    "evidence_links": [],
    "url": "https://t.me/GaloisEvariste",
-   "x": -0.6544,
-   "y": 0.0636
+   "x": -34.1,
+   "y": -57.1,
+   "cluster": "c15"
   },
   {
    "id": "catcauchy",
@@ -1358,8 +1433,9 @@
    "evidence": "создан 2026-10-24; пустой; упомянут E8192/3816 — неясно.",
    "evidence_links": [],
    "url": "https://t.me/catcauchy",
-   "x": -0.5226,
-   "y": 0.8142
+   "x": 110.8,
+   "y": -79.5,
+   "cluster": "c15"
   },
   {
    "id": "zombiecomputer",
@@ -1374,8 +1450,9 @@
    "evidence": "создан 2026-11-21; пустой; упомянут some4rt/11329 (2025-08-31) — неясно.",
    "evidence_links": [],
    "url": "https://t.me/zombiecomputer",
-   "x": 0.0454,
-   "y": -0.0612
+   "x": 41.9,
+   "y": 99.9,
+   "cluster": "c15"
   },
   {
    "id": "xpuctocnpoctut",
@@ -1390,8 +1467,9 @@
    "evidence": "создан 2026-08-12; пост «@insanenametags» — вероятно посторонний.",
    "evidence_links": [],
    "url": "https://t.me/xpuctocnpoctut",
-   "x": 0.2486,
-   "y": 0.2134
+   "x": 108.3,
+   "y": 82.0,
+   "cluster": "c15"
   },
   {
    "id": "prikoluxi18",
@@ -1406,8 +1484,9 @@
    "evidence": "создан 2026-10-02; ссылка some4rt/11344 «Приколюхи.Подписаться» — вероятно сторонний.",
    "evidence_links": [],
    "url": "https://t.me/prikoluxi18",
-   "x": 0.2005,
-   "y": -0.5301
+   "x": 45.5,
+   "y": -99.9,
+   "cluster": "c15"
   },
   {
    "id": "kindarthas",
@@ -1422,8 +1501,9 @@
    "evidence": "создан 2025-09-07 19:09; some4rt/12159 «TODAY PAPICH OFFICIALNO STAL @kindArthas & @failRake».",
    "evidence_links": [],
    "url": "https://t.me/kindArthas",
-   "x": 0.1199,
-   "y": -0.602
+   "x": -2.4,
+   "y": 86.5,
+   "cluster": "c15"
   },
   {
    "id": "tonbankrussia",
@@ -1438,8 +1518,9 @@
    "evidence": "создан 2025-08-18 09:26:59; some4rt/11396 спрашивает «кому нужны ники @tonbank*».",
    "evidence_links": [],
    "url": "https://t.me/tonbankrussia",
-   "x": 0.3063,
-   "y": -0.5099
+   "x": -45.6,
+   "y": 32.9,
+   "cluster": "c15"
   },
   {
    "id": "tonbankeurope",
@@ -1454,8 +1535,9 @@
    "evidence": "создан 2025-08-18 09:27:15; та же серия tonbank*.",
    "evidence_links": [],
    "url": "https://t.me/tonbankeurope",
-   "x": 0.3388,
-   "y": -0.4166
+   "x": -44.6,
+   "y": -36.0,
+   "cluster": "c15"
   },
   {
    "id": "tonbankna",
@@ -1470,8 +1552,9 @@
    "evidence": "создан 2025-08-25 16:06; та же серия tonbank*.",
    "evidence_links": [],
    "url": "https://t.me/tonbankna",
-   "x": 0.1174,
-   "y": 0.0065
+   "x": 90.0,
+   "y": -89.4,
+   "cluster": "c15"
   },
   {
    "id": "mayorzov",
@@ -1486,8 +1569,9 @@
    "evidence": "создан 2024-06-26; «продам юзернейм за 5000 звезд» — сквоттер.",
    "evidence_links": [],
    "url": "https://t.me/mayorZOV",
-   "x": 0.4089,
-   "y": -0.3331
+   "x": 0.6,
+   "y": -88.3,
+   "cluster": "c15"
   },
   {
    "id": "elitefuck",
@@ -1502,8 +1586,9 @@
    "evidence": "создан 2021-01-22; 114 постов; E8192/6370 «моя база @elitefuck» — возможно старый канал.",
    "evidence_links": [],
    "url": "https://t.me/elitefuck",
-   "x": -0.8322,
-   "y": 0.6198
+   "x": -50.3,
+   "y": -13.3,
+   "cluster": "c15"
   },
   {
    "id": "geniusofgenius",
@@ -1518,8 +1603,9 @@
    "evidence": "создан 2024-05-02; китайский канал «推荐的片» — совпадение имени, исключить.",
    "evidence_links": [],
    "url": "https://t.me/geniusOfgenius",
-   "x": -0.92,
-   "y": 0.5121
+   "x": -51.0,
+   "y": 10.1,
+   "cluster": "c15"
   },
   {
    "id": "x2047y",
@@ -1534,8 +1620,9 @@
    "evidence": "создан 2026-08-25 20:53; хендл — пример из math2047/2037; публикует список «мафинов»; вероятнее фанат/сквоттер, исключён из 54.",
    "evidence_links": [],
    "url": "https://t.me/X2047Y",
-   "x": -0.3743,
-   "y": -0.5534
+   "x": 65.3,
+   "y": 99.9,
+   "cluster": "c15"
   },
   {
    "id": "web2049",
@@ -1550,1200 +1637,2956 @@
    "evidence": "создан 2026-11-04 00:40:39 — через 81 с после шуточного поста E8192/3826 «Кому-нибудь нужен адрес @web2049?»; пустой; исключён из 54.",
    "evidence_links": [],
    "url": "https://t.me/web2049",
-   "x": 0.2154,
-   "y": 0.5106
+   "x": 126.0,
+   "y": 66.5,
+   "cluster": "c15"
   }
  ],
  "edges": [
   {
-   "a": "e8192",
-   "b": "i2048",
-   "weight": 317
-  },
-  {
-   "a": "e8192",
-   "b": "geniusofgeniusesofgeniuses",
-   "weight": 121
-  },
-  {
    "a": "math2047",
    "b": "math2049",
-   "weight": 119
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "i2048",
-   "weight": 84
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "learnmyname",
-   "weight": 71
-  },
-  {
-   "a": "e8192",
-   "b": "l2049",
-   "weight": 64
-  },
-  {
-   "a": "e8192",
-   "b": "learnmyname",
-   "weight": 55
-  },
-  {
-   "a": "math2047",
-   "b": "some4rt",
-   "weight": 52
-  },
-  {
-   "a": "e8192",
-   "b": "math2047",
-   "weight": 47
-  },
-  {
-   "a": "dourovn",
-   "b": "geniusofgeniusesofgeniuses",
-   "weight": 43
-  },
-  {
-   "a": "e8192",
-   "b": "some4rt",
-   "weight": 41
+   "weight": 258,
+   "evidence": [
+    "https://t.me/math2047",
+    "https://t.me/math2047/2375",
+    "https://t.me/math2047/2376",
+    "https://t.me/math2047/2377",
+    "https://t.me/math2047/2381",
+    "https://t.me/math2047/2383",
+    "https://t.me/math2047/2387",
+    "https://t.me/math2047/2395",
+    "https://t.me/math2047/2401",
+    "https://t.me/math2047/2335",
+    "https://t.me/math2047/2338",
+    "https://t.me/math2047/2344",
+    "https://t.me/math2047/2346",
+    "https://t.me/math2047/2348",
+    "https://t.me/math2047/2373",
+    "https://t.me/math2047/2333",
+    "https://t.me/math2047/2334",
+    "https://t.me/math2047/2295",
+    "https://t.me/math2047/2297",
+    "https://t.me/math2047/2302",
+    "https://t.me/math2047/2308",
+    "https://t.me/math2047/2273",
+    "https://t.me/math2047/2280",
+    "https://t.me/math2047/2282",
+    "https://t.me/math2047/2287",
+    "https://t.me/math2047/2288",
+    "https://t.me/math2047/2264",
+    "https://t.me/math2047/2266",
+    "https://t.me/math2047/2229",
+    "https://t.me/math2047/2211"
+   ]
   },
   {
    "a": "math2047",
    "b": "mathin2049",
-   "weight": 38
-  },
-  {
-   "a": "dourovn",
-   "b": "e8192",
-   "weight": 32
-  },
-  {
-   "a": "dourovn",
-   "b": "i2048",
-   "weight": 32
+   "weight": 77,
+   "evidence": [
+    "https://t.me/math2047",
+    "https://t.me/math2047/2208",
+    "https://t.me/math2047/2175",
+    "https://t.me/math2047/2177",
+    "https://t.me/math2047/2043",
+    "https://t.me/math2047/1983",
+    "https://t.me/math2047/1984",
+    "https://t.me/math2047/1986",
+    "https://t.me/math2047/1988",
+    "https://t.me/math2047/1999",
+    "https://t.me/math2047/1964",
+    "https://t.me/math2047/1889",
+    "https://t.me/math2047/1895",
+    "https://t.me/math2047/1857",
+    "https://t.me/math2047/1862",
+    "https://t.me/math2047/1868",
+    "https://t.me/math2047/1875",
+    "https://t.me/math2047/1879",
+    "https://t.me/math2047/1883",
+    "https://t.me/math2047/1845",
+    "https://t.me/math2047/1846",
+    "https://t.me/math2047/1834",
+    "https://t.me/math2047/1796",
+    "https://t.me/math2047/1808",
+    "https://t.me/math2047/1781",
+    "https://t.me/math2047/1785",
+    "https://t.me/math2047/1787",
+    "https://t.me/math2047/1753",
+    "https://t.me/math2047/1755",
+    "https://t.me/math2047/1756"
+   ]
   },
   {
    "a": "e8192",
-   "b": "g2049",
-   "weight": 24
-  },
-  {
-   "a": "i2048",
-   "b": "learnmyname",
-   "weight": 19
-  },
-  {
-   "a": "math2047",
-   "b": "mathin2050",
-   "weight": 16
-  },
-  {
-   "a": "math2049",
-   "b": "mathin2049",
-   "weight": 16
+   "b": "math2047",
+   "weight": 52,
+   "evidence": [
+    "https://t.me/math2047",
+    "https://t.me/math2047/2378",
+    "https://t.me/math2047/2388",
+    "https://t.me/math2047/2389",
+    "https://t.me/math2047/2396",
+    "https://t.me/math2047/2338",
+    "https://t.me/math2047/2373",
+    "https://t.me/math2047/2308",
+    "https://t.me/math2047/2311",
+    "https://t.me/math2047/2210",
+    "https://t.me/math2047/2171",
+    "https://t.me/math2047/2173",
+    "https://t.me/math2047/2156",
+    "https://t.me/math2047/2163",
+    "https://t.me/math2047/2122",
+    "https://t.me/math2047/2131",
+    "https://t.me/math2047/2134",
+    "https://t.me/math2047/2098",
+    "https://t.me/math2047/2100",
+    "https://t.me/math2047/2102",
+    "https://t.me/math2047/2108",
+    "https://t.me/math2047/2089",
+    "https://t.me/math2047/2046",
+    "https://t.me/math2047/2047",
+    "https://t.me/math2047/2063",
+    "https://t.me/E8192",
+    "https://t.me/E8192/6748",
+    "https://t.me/E8192/6584",
+    "https://t.me/E8192/5198",
+    "https://t.me/E8192/4434"
+   ]
   },
   {
    "a": "geniusofgeniusesofgeniuses",
    "b": "math2047",
-   "weight": 14
-  },
-  {
-   "a": "e8192",
-   "b": "urcasino",
-   "weight": 14
-  },
-  {
-   "a": "dourovn",
-   "b": "learnmyname",
-   "weight": 14
-  },
-  {
-   "a": "i2048",
-   "b": "math2047",
-   "weight": 12
-  },
-  {
-   "a": "geniusofgeniuses",
-   "b": "geniusofgeniusesofgeniuses",
-   "weight": 12
-  },
-  {
-   "a": "e8192",
-   "b": "w2047",
-   "weight": 11
-  },
-  {
-   "a": "e8192",
-   "b": "pisequaltonp",
-   "weight": 11
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "theorybuilder",
-   "weight": 11
-  },
-  {
-   "a": "i2048",
-   "b": "l2049",
-   "weight": 11
-  },
-  {
-   "a": "e8192",
-   "b": "geniusofgeniuses",
-   "weight": 10
-  },
-  {
-   "a": "e8192",
-   "b": "galoisevariste",
-   "weight": 9
-  },
-  {
-   "a": "e8192",
-   "b": "pisnotnp",
-   "weight": 8
-  },
-  {
-   "a": "casinofair",
-   "b": "e8192",
-   "weight": 6
-  },
-  {
-   "a": "math2047",
-   "b": "mathin2057",
-   "weight": 5
-  },
-  {
-   "a": "e8192",
-   "b": "v2049",
-   "weight": 5
-  },
-  {
-   "a": "e8192",
-   "b": "riemannfalse",
-   "weight": 5
-  },
-  {
-   "a": "e8192",
-   "b": "mathrockstar",
-   "weight": 5
-  },
-  {
-   "a": "i2048",
-   "b": "some4rt",
-   "weight": 5
-  },
-  {
-   "a": "dourovn",
-   "b": "some4rt",
-   "weight": 5
-  },
-  {
-   "a": "learnmyname",
-   "b": "pisequaltonp",
-   "weight": 5
-  },
-  {
-   "a": "l2049",
-   "b": "learnmyname",
-   "weight": 5
-  },
-  {
-   "a": "casinofair",
-   "b": "learnmyname",
-   "weight": 5
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "urcasino",
-   "weight": 5
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "l2049",
-   "weight": 5
-  },
-  {
-   "a": "dourovn",
-   "b": "geniusofgeniuses",
-   "weight": 5
-  },
-  {
-   "a": "casinofair",
-   "b": "math2047",
-   "weight": 4
-  },
-  {
-   "a": "learnmyname",
-   "b": "math2047",
-   "weight": 4
-  },
-  {
-   "a": "e8192",
-   "b": "math2049",
-   "weight": 4
-  },
-  {
-   "a": "e8192",
-   "b": "mathfuck",
-   "weight": 4
-  },
-  {
-   "a": "learnmyname",
-   "b": "riemannfalse",
-   "weight": 4
-  },
-  {
-   "a": "learnmyname",
-   "b": "pisnotnp",
-   "weight": 4
-  },
-  {
-   "a": "learnmyname",
-   "b": "urcasino",
-   "weight": 4
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "w2047",
-   "weight": 4
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "pisnotnp",
-   "weight": 4
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "some4rt",
-   "weight": 4
-  },
-  {
-   "a": "i2048",
-   "b": "mathin2048",
-   "weight": 4
-  },
-  {
-   "a": "l2049",
-   "b": "math2047",
-   "weight": 3
-  },
-  {
-   "a": "dourovn",
-   "b": "math2047",
-   "weight": 3
-  },
-  {
-   "a": "e8192",
-   "b": "n2048",
-   "weight": 3
-  },
-  {
-   "a": "e8192",
-   "b": "riemanntrue",
-   "weight": 3
-  },
-  {
-   "a": "e8192",
-   "b": "i4095",
-   "weight": 3
-  },
-  {
-   "a": "e8192",
-   "b": "mathin2048",
-   "weight": 3
-  },
-  {
-   "a": "n2048",
-   "b": "some4rt",
-   "weight": 3
-  },
-  {
-   "a": "mathin2049",
-   "b": "some4rt",
-   "weight": 3
-  },
-  {
-   "a": "mathin2052",
-   "b": "some4rt",
-   "weight": 3
-  },
-  {
-   "a": "inveritywetrust",
-   "b": "learnmyname",
-   "weight": 3
-  },
-  {
-   "a": "learnmyname",
-   "b": "r4096",
-   "weight": 3
-  },
-  {
-   "a": "learnmyname",
-   "b": "math239",
-   "weight": 3
-  },
-  {
-   "a": "casinofair",
-   "b": "geniusofgeniusesofgeniuses",
-   "weight": 3
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "pisequaltonp",
-   "weight": 3
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "riemannfalse",
-   "weight": 3
-  },
-  {
-   "a": "mathin2050",
-   "b": "mathin2057",
-   "weight": 3
-  },
-  {
-   "a": "l2049",
-   "b": "mathfuck",
-   "weight": 3
-  },
-  {
-   "a": "l2049",
-   "b": "mathrockstar",
-   "weight": 3
-  },
-  {
-   "a": "pisequaltonp",
-   "b": "pisnotnp",
-   "weight": 3
-  },
-  {
-   "a": "mathin2047",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin2069",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin4090",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin5090",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin2049",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin2056",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin3090",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin2050",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin2051",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "mathin2052",
-   "b": "x2047y",
-   "weight": 3
-  },
-  {
-   "a": "math2047",
-   "b": "pisequaltonp",
-   "weight": 2
-  },
-  {
-   "a": "math2047",
-   "b": "urcasino",
-   "weight": 2
-  },
-  {
-   "a": "math2047",
-   "b": "pisnotnp",
-   "weight": 2
-  },
-  {
-   "a": "math2047",
-   "b": "w2047",
-   "weight": 2
-  },
-  {
-   "a": "math2047",
-   "b": "mathin2052",
-   "weight": 2
-  },
-  {
-   "a": "math2047",
-   "b": "mathin2051",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "necessaryandsufficient",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "morearty89",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "truthprince",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "evaristeai",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "w4097",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "r4096",
-   "weight": 2
-  },
-  {
-   "a": "dourov2049",
-   "b": "e8192",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "xykay",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "math239",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "some4rt",
-   "weight": 2
-  },
-  {
-   "a": "math239",
-   "b": "some4rt",
-   "weight": 2
-  },
-  {
-   "a": "mathin2051",
-   "b": "some4rt",
-   "weight": 2
-  },
-  {
-   "a": "mayorzov",
-   "b": "some4rt",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "u2169",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "q2169",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "riemanntrue",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "w2047",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "mathcasino",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "u2089",
-   "weight": 2
-  },
-  {
-   "a": "learnmyname",
-   "b": "math289",
-   "weight": 2
-  },
-  {
-   "a": "f3025",
-   "b": "learnmyname",
-   "weight": 2
-  },
-  {
-   "a": "geniusofgeniuses",
-   "b": "learnmyname",
-   "weight": 2
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "riemanntrue",
-   "weight": 2
-  },
-  {
-   "a": "geniusofgeniusesofgeniuses",
-   "b": "math239",
-   "weight": 2
-  },
-  {
-   "a": "geniusofgeniuses",
-   "b": "math2047",
-   "weight": 2
-  },
-  {
-   "a": "geniusofgeniuses",
-   "b": "theorybuilder",
-   "weight": 2
-  },
-  {
-   "a": "dourovn",
-   "b": "l2049",
-   "weight": 2
-  },
-  {
-   "a": "mathin2051",
-   "b": "mathin2052",
-   "weight": 2
-  },
-  {
-   "a": "l2049",
-   "b": "r4096",
-   "weight": 2
-  },
-  {
-   "a": "l2049",
-   "b": "riemannfalse",
-   "weight": 2
-  },
-  {
-   "a": "n2041",
-   "b": "r4096",
-   "weight": 2
-  },
-  {
-   "a": "u2089",
-   "b": "u2169",
-   "weight": 2
-  },
-  {
-   "a": "e8192",
-   "b": "theorybuilder",
-   "weight": 2
+   "weight": 15,
+   "evidence": [
+    "https://t.me/math2047",
+    "https://t.me/math2047/2338",
+    "https://t.me/math2047/2373",
+    "https://t.me/math2047/2271",
+    "https://t.me/math2047/2281",
+    "https://t.me/math2047/2284",
+    "https://t.me/math2047/2289",
+    "https://t.me/math2047/2053",
+    "https://t.me/math2047/2057",
+    "https://t.me/geniusOFgeniusesOFgeniuses/608",
+    "https://t.me/geniusOFgeniusesOFgeniuses/306",
+    "https://t.me/geniusOFgeniusesOFgeniuses/258",
+    "https://t.me/geniusOFgeniusesOFgeniuses/268"
+   ]
   },
   {
    "a": "math2047",
    "b": "necessaryandsufficient",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/math2047/2339"
+   ]
+  },
+  {
+   "a": "i2048",
+   "b": "math2047",
+   "weight": 27,
+   "evidence": [
+    "https://t.me/math2047/2342",
+    "https://t.me/math2047/2228",
+    "https://t.me/math2047/2187",
+    "https://t.me/math2047/2172",
+    "https://t.me/math2047/2156",
+    "https://t.me/math2047/2100",
+    "https://t.me/math2047/2066",
+    "https://t.me/math2047/2067",
+    "https://t.me/math2047/2068",
+    "https://t.me/math2047/2037",
+    "https://t.me/math2047/1666",
+    "https://t.me/math2047/1652"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "pisequaltonp",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/math2047/2295",
+    "https://t.me/math2047/2141"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "urcasino",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/math2047/2302",
+    "https://t.me/math2047/1576"
+   ]
+  },
+  {
+   "a": "casinofair",
+   "b": "math2047",
+   "weight": 8,
+   "evidence": [
+    "https://t.me/math2047/2302",
+    "https://t.me/math2047/1576",
+    "https://t.me/math2047/1577",
+    "https://t.me/math2047/1578"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "pisnotnp",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/math2047/2240",
+    "https://t.me/math2047/2141"
+   ]
   },
   {
    "a": "dourov2049",
    "b": "math2047",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/math2047/2148"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "w2047",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/math2047/2156",
+    "https://t.me/math2047/2037"
+   ]
+  },
+  {
+   "a": "l2049",
+   "b": "math2047",
+   "weight": 5,
+   "evidence": [
+    "https://t.me/math2047/2156",
+    "https://t.me/math2047/2092",
+    "https://t.me/math2047/2037"
+   ]
   },
   {
    "a": "i4095",
    "b": "math2047",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/2156"
+   ]
   },
   {
    "a": "math2047",
    "b": "t6190",
-   "weight": 1
-  },
-  {
-   "a": "math2047",
-   "b": "xykay",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/2122"
+   ]
   },
   {
    "a": "math2047",
    "b": "math239",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/2140"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "xykay",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/2140"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "math2047",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/math2047/2068",
+    "https://t.me/math2047/2053",
+    "https://t.me/dourovn/452"
+   ]
   },
   {
    "a": "math2047",
    "b": "x2047y",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/2037"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "math2047",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/math2047/2002",
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/123"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "some4rt",
+   "weight": 52,
+   "evidence": [
+    "https://t.me/math2047/1819",
+    "https://t.me/math2047/1663",
+    "https://t.me/math2047/1623",
+    "https://t.me/math2047/1608",
+    "https://t.me/math2047/1609",
+    "https://t.me/math2047/1610",
+    "https://t.me/math2047/1620",
+    "https://t.me/math2047/1504",
+    "https://t.me/math2047/1507",
+    "https://t.me/math2047/1480",
+    "https://t.me/math2047/1433",
+    "https://t.me/math2047/1422",
+    "https://t.me/math2047/1423",
+    "https://t.me/math2047/1424",
+    "https://t.me/math2047/1425",
+    "https://t.me/math2047/1400",
+    "https://t.me/math2047/1364",
+    "https://t.me/math2047/1371",
+    "https://t.me/math2047/1160",
+    "https://t.me/math2047/1120",
+    "https://t.me/math2047/1123",
+    "https://t.me/math2047/1107",
+    "https://t.me/math2047/1113",
+    "https://t.me/math2047/1022",
+    "https://t.me/math2047/1008",
+    "https://t.me/math2047/771",
+    "https://t.me/math2047/772",
+    "https://t.me/math2047/735",
+    "https://t.me/math2047/574",
+    "https://t.me/math2047/393"
+   ]
   },
   {
    "a": "math2047",
    "b": "n2048",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/1666"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2052",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/1570",
+    "https://t.me/math2047/983"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2051",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/1106",
+    "https://t.me/math2047/982"
+   ]
   },
   {
    "a": "math2047",
    "b": "mathin2047",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/math2047/1080"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2057",
+   "weight": 5,
+   "evidence": [
+    "https://t.me/math2047/1035",
+    "https://t.me/mathin2057/11",
+    "https://t.me/mathin2057/12",
+    "https://t.me/mathin2057/13",
+    "https://t.me/mathin2057/14"
+   ]
+  },
+  {
+   "a": "math2047",
+   "b": "mathin2050",
+   "weight": 36,
+   "evidence": [
+    "https://t.me/math2047/762",
+    "https://t.me/math2047/737",
+    "https://t.me/math2047/717",
+    "https://t.me/math2047/711",
+    "https://t.me/math2047/656",
+    "https://t.me/math2047/662",
+    "https://t.me/math2047/629",
+    "https://t.me/math2047/635",
+    "https://t.me/math2047/572",
+    "https://t.me/math2047/491",
+    "https://t.me/math2047/502",
+    "https://t.me/math2047/457",
+    "https://t.me/math2047/383",
+    "https://t.me/math2047/353",
+    "https://t.me/math2047/355",
+    "https://t.me/math2047/87"
+   ]
+  },
+  {
+   "a": "math2049",
+   "b": "mathin2049",
+   "weight": 38,
+   "evidence": [
+    "https://t.me/mathin2049/16",
+    "https://t.me/mathin2049/24",
+    "https://t.me/mathin2049/27",
+    "https://t.me/mathin2049/33",
+    "https://t.me/mathin2049/34",
+    "https://t.me/mathin2049/36",
+    "https://t.me/mathin2049/38",
+    "https://t.me/mathin2049/39",
+    "https://t.me/mathin2049/40",
+    "https://t.me/mathin2049/46",
+    "https://t.me/mathin2049/49",
+    "https://t.me/mathin2049/55",
+    "https://t.me/mathin2049/56",
+    "https://t.me/mathin2049/57",
+    "https://t.me/mathin2049/58",
+    "https://t.me/mathin2049/60"
+   ]
   },
   {
    "a": "e8192",
-   "b": "mathin2051",
-   "weight": 1
+   "b": "i2048",
+   "weight": 592,
+   "evidence": [
+    "https://t.me/E8192",
+    "https://t.me/E8192/7624",
+    "https://t.me/E8192/7467",
+    "https://t.me/E8192/7369",
+    "https://t.me/E8192/7332",
+    "https://t.me/E8192/7251",
+    "https://t.me/E8192/7213",
+    "https://t.me/E8192/7210",
+    "https://t.me/E8192/7114",
+    "https://t.me/E8192/7120",
+    "https://t.me/E8192/7129",
+    "https://t.me/E8192/7100",
+    "https://t.me/E8192/7072",
+    "https://t.me/E8192/7089",
+    "https://t.me/E8192/7069",
+    "https://t.me/E8192/7034",
+    "https://t.me/E8192/7035",
+    "https://t.me/E8192/6993",
+    "https://t.me/E8192/6977",
+    "https://t.me/E8192/6978",
+    "https://t.me/E8192/6928",
+    "https://t.me/E8192/6897",
+    "https://t.me/E8192/6888",
+    "https://t.me/E8192/6777",
+    "https://t.me/E8192/6730",
+    "https://t.me/E8192/6731",
+    "https://t.me/E8192/6732",
+    "https://t.me/E8192/6738",
+    "https://t.me/E8192/6720",
+    "https://t.me/E8192/6676"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "e8192",
+   "weight": 34,
+   "evidence": [
+    "https://t.me/E8192",
+    "https://t.me/E8192/6736",
+    "https://t.me/E8192/6741",
+    "https://t.me/E8192/3495",
+    "https://t.me/E8192/3496",
+    "https://t.me/E8192/3497",
+    "https://t.me/E8192/2731",
+    "https://t.me/E8192/1805",
+    "https://t.me/E8192/1790",
+    "https://t.me/E8192/1695",
+    "https://t.me/E8192/1650",
+    "https://t.me/E8192/972",
+    "https://t.me/E8192/831",
+    "https://t.me/E8192/297",
+    "https://t.me/E8192/298",
+    "https://t.me/E8192/155",
+    "https://t.me/dourovn/464",
+    "https://t.me/dourovn/474",
+    "https://t.me/dourovn/475",
+    "https://t.me/dourovn/482",
+    "https://t.me/dourovn/458",
+    "https://t.me/dourovn/459",
+    "https://t.me/dourovn/462",
+    "https://t.me/dourovn/434",
+    "https://t.me/dourovn/402",
+    "https://t.me/dourovn/384",
+    "https://t.me/dourovn/400",
+    "https://t.me/dourovn/374",
+    "https://t.me/dourovn/346",
+    "https://t.me/dourovn/326"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "urcasino",
+   "weight": 26,
+   "evidence": [
+    "https://t.me/E8192/7616",
+    "https://t.me/E8192/7541",
+    "https://t.me/E8192/6702",
+    "https://t.me/E8192/5836",
+    "https://t.me/E8192/5458",
+    "https://t.me/E8192/4867",
+    "https://t.me/E8192/3683",
+    "https://t.me/E8192/3686",
+    "https://t.me/E8192/3687",
+    "https://t.me/E8192/3579",
+    "https://t.me/E8192/3472",
+    "https://t.me/E8192/2268",
+    "https://t.me/E8192/808",
+    "https://t.me/urcasino/18"
+   ]
+  },
+  {
+   "a": "casinofair",
+   "b": "e8192",
+   "weight": 12,
+   "evidence": [
+    "https://t.me/E8192/7541",
+    "https://t.me/E8192/4900",
+    "https://t.me/E8192/2536",
+    "https://t.me/E8192/2268",
+    "https://t.me/E8192/2269",
+    "https://t.me/E8192/808"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "v2049",
+   "weight": 8,
+   "evidence": [
+    "https://t.me/E8192/7369",
+    "https://t.me/E8192/4862",
+    "https://t.me/E8192/4855",
+    "https://t.me/E8192/4857",
+    "https://t.me/E8192/4861"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "some4rt",
+   "weight": 44,
+   "evidence": [
+    "https://t.me/E8192/7308",
+    "https://t.me/E8192/7309",
+    "https://t.me/E8192/7310",
+    "https://t.me/E8192/6198",
+    "https://t.me/E8192/6200",
+    "https://t.me/E8192/6201",
+    "https://t.me/E8192/6202",
+    "https://t.me/E8192/4024",
+    "https://t.me/E8192/3545",
+    "https://t.me/E8192/3546",
+    "https://t.me/E8192/3553",
+    "https://t.me/E8192/3425",
+    "https://t.me/E8192/3426",
+    "https://t.me/E8192/3288",
+    "https://t.me/E8192/3126",
+    "https://t.me/E8192/3131",
+    "https://t.me/E8192/3132",
+    "https://t.me/E8192/2723",
+    "https://t.me/E8192/2660",
+    "https://t.me/E8192/2664",
+    "https://t.me/E8192/2630",
+    "https://t.me/E8192/2596",
+    "https://t.me/E8192/2597",
+    "https://t.me/E8192/2528",
+    "https://t.me/E8192/2530",
+    "https://t.me/E8192/2543",
+    "https://t.me/E8192/2514",
+    "https://t.me/E8192/1831",
+    "https://t.me/E8192/1833",
+    "https://t.me/E8192/1708"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "learnmyname",
+   "weight": 61,
+   "evidence": [
+    "https://t.me/E8192/7056",
+    "https://t.me/E8192/5874",
+    "https://t.me/E8192/5541",
+    "https://t.me/E8192/5246",
+    "https://t.me/E8192/5121",
+    "https://t.me/E8192/3516",
+    "https://t.me/E8192/3486",
+    "https://t.me/E8192/2389",
+    "https://t.me/E8192/2390",
+    "https://t.me/E8192/1805",
+    "https://t.me/E8192/1790",
+    "https://t.me/E8192/1210",
+    "https://t.me/E8192/803",
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/300",
+    "https://t.me/learnmyname/301",
+    "https://t.me/learnmyname/306",
+    "https://t.me/learnmyname/310",
+    "https://t.me/learnmyname/312",
+    "https://t.me/learnmyname/314",
+    "https://t.me/learnmyname/315",
+    "https://t.me/learnmyname/317",
+    "https://t.me/learnmyname/318",
+    "https://t.me/learnmyname/319",
+    "https://t.me/learnmyname/281",
+    "https://t.me/learnmyname/286",
+    "https://t.me/learnmyname/291",
+    "https://t.me/learnmyname/292",
+    "https://t.me/learnmyname/296",
+    "https://t.me/learnmyname/297"
+   ]
   },
   {
    "a": "e8192",
    "b": "mathin2052",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/7042"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "mathin2051",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/7042"
+   ]
   },
   {
    "a": "e8192",
    "b": "xpuctocnpoctut",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/6976"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 126,
+   "evidence": [
+    "https://t.me/E8192/6942",
+    "https://t.me/E8192/6783",
+    "https://t.me/E8192/6735",
+    "https://t.me/E8192/6740",
+    "https://t.me/E8192/6744",
+    "https://t.me/E8192/6722",
+    "https://t.me/E8192/6694",
+    "https://t.me/E8192/6668",
+    "https://t.me/E8192/6591",
+    "https://t.me/E8192/6594",
+    "https://t.me/E8192/6566",
+    "https://t.me/E8192/6584",
+    "https://t.me/E8192/6520",
+    "https://t.me/E8192/6469",
+    "https://t.me/E8192/6452",
+    "https://t.me/E8192/6436",
+    "https://t.me/E8192/6241",
+    "https://t.me/E8192/6242",
+    "https://t.me/E8192/6035",
+    "https://t.me/E8192/5962",
+    "https://t.me/E8192/5938",
+    "https://t.me/E8192/5940",
+    "https://t.me/E8192/5888",
+    "https://t.me/E8192/5864",
+    "https://t.me/E8192/5882",
+    "https://t.me/E8192/5863",
+    "https://t.me/E8192/5790",
+    "https://t.me/E8192/5744",
+    "https://t.me/E8192/5757",
+    "https://t.me/E8192/5735"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "g2049",
+   "weight": 39,
+   "evidence": [
+    "https://t.me/E8192/6730",
+    "https://t.me/E8192/6318",
+    "https://t.me/E8192/6319",
+    "https://t.me/E8192/6281",
+    "https://t.me/E8192/6284",
+    "https://t.me/E8192/6213",
+    "https://t.me/E8192/6164",
+    "https://t.me/E8192/6163",
+    "https://t.me/E8192/5967",
+    "https://t.me/E8192/5972",
+    "https://t.me/E8192/5957",
+    "https://t.me/E8192/5715",
+    "https://t.me/E8192/5445",
+    "https://t.me/E8192/5236",
+    "https://t.me/E8192/5223",
+    "https://t.me/E8192/5107",
+    "https://t.me/E8192/5082",
+    "https://t.me/E8192/5079",
+    "https://t.me/E8192/5059",
+    "https://t.me/E8192/4862",
+    "https://t.me/E8192/4855",
+    "https://t.me/E8192/4856",
+    "https://t.me/E8192/4857",
+    "https://t.me/E8192/1647"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "math2049",
+   "weight": 13,
+   "evidence": [
+    "https://t.me/E8192/6584",
+    "https://t.me/E8192/5847",
+    "https://t.me/E8192/5198",
+    "https://t.me/E8192/3200"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "w2047",
+   "weight": 17,
+   "evidence": [
+    "https://t.me/E8192/6466",
+    "https://t.me/E8192/4862",
+    "https://t.me/E8192/4855",
+    "https://t.me/E8192/3001",
+    "https://t.me/E8192/3005",
+    "https://t.me/E8192/2402",
+    "https://t.me/E8192/2297",
+    "https://t.me/E8192/2245",
+    "https://t.me/E8192/1894",
+    "https://t.me/E8192/1790",
+    "https://t.me/W2047/9"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "necessaryandsufficient",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/6474",
+    "https://t.me/necessaryandsufficient/3"
+   ]
   },
   {
    "a": "e8192",
    "b": "elitefuck",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/6370"
+   ]
   },
   {
    "a": "e8192",
    "b": "mathcasino",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/E8192/5875"
+   ]
   },
   {
    "a": "e8192",
    "b": "zombiecomputer",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/4919"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "l2049",
+   "weight": 74,
+   "evidence": [
+    "https://t.me/E8192/4862",
+    "https://t.me/E8192/4855",
+    "https://t.me/E8192/2297",
+    "https://t.me/E8192/2245",
+    "https://t.me/E8192/2102",
+    "https://t.me/E8192/1893",
+    "https://t.me/E8192/1790",
+    "https://t.me/E8192/828",
+    "https://t.me/L2049/59",
+    "https://t.me/L2049/60",
+    "https://t.me/L2049/61",
+    "https://t.me/L2049/62",
+    "https://t.me/L2049/63",
+    "https://t.me/L2049/64",
+    "https://t.me/L2049/65",
+    "https://t.me/L2049/66",
+    "https://t.me/L2049/67",
+    "https://t.me/L2049/68",
+    "https://t.me/L2049/69",
+    "https://t.me/L2049/39",
+    "https://t.me/L2049/40",
+    "https://t.me/L2049/41",
+    "https://t.me/L2049/42",
+    "https://t.me/L2049/43",
+    "https://t.me/L2049/44",
+    "https://t.me/L2049/45",
+    "https://t.me/L2049/46",
+    "https://t.me/L2049/47",
+    "https://t.me/L2049/48",
+    "https://t.me/L2049/49"
+   ]
   },
   {
    "a": "e8192",
    "b": "geniusofgenius",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/4839"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "geniusofgeniuses",
+   "weight": 10,
+   "evidence": [
+    "https://t.me/E8192/4136",
+    "https://t.me/E8192/2666",
+    "https://t.me/E8192/1805",
+    "https://t.me/geniusOFgeniuses/61",
+    "https://t.me/geniusOFgeniuses/63",
+    "https://t.me/geniusOFgeniuses/65",
+    "https://t.me/geniusOFgeniuses/78",
+    "https://t.me/geniusOFgeniuses/51",
+    "https://t.me/geniusOFgeniuses/57",
+    "https://t.me/geniusOFgeniuses/58"
+   ]
   },
   {
    "a": "e8192",
    "b": "web2049",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/3826"
+   ]
   },
   {
    "a": "catcauchy",
    "b": "e8192",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/3816"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "evaristeai",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/3746",
+    "https://t.me/E8192/891"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "morearty89",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/3746",
+    "https://t.me/E8192/2717"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "truthprince",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/3746",
+    "https://t.me/E8192/2536"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "n2048",
+   "weight": 8,
+   "evidence": [
+    "https://t.me/E8192/3561",
+    "https://t.me/E8192/1790",
+    "https://t.me/E8192/1647"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "w4097",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/3541",
+    "https://t.me/E8192/1895"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "r4096",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/3542",
+    "https://t.me/E8192/17"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "pisequaltonp",
+   "weight": 24,
+   "evidence": [
+    "https://t.me/E8192/3543",
+    "https://t.me/E8192/3111",
+    "https://t.me/E8192/2535",
+    "https://t.me/E8192/2389",
+    "https://t.me/E8192/1532",
+    "https://t.me/E8192/1467",
+    "https://t.me/E8192/1455",
+    "https://t.me/E8192/1458",
+    "https://t.me/E8192/1428",
+    "https://t.me/E8192/1256",
+    "https://t.me/E8192/1234"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "riemanntrue",
+   "weight": 5,
+   "evidence": [
+    "https://t.me/E8192/3525",
+    "https://t.me/E8192/3468",
+    "https://t.me/E8192/2430"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "riemannfalse",
+   "weight": 9,
+   "evidence": [
+    "https://t.me/E8192/3525",
+    "https://t.me/E8192/3515",
+    "https://t.me/E8192/2454",
+    "https://t.me/E8192/2455",
+    "https://t.me/E8192/2387"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "mathfuck",
+   "weight": 7,
+   "evidence": [
+    "https://t.me/E8192/3516",
+    "https://t.me/E8192/1326",
+    "https://t.me/E8192/1327",
+    "https://t.me/E8192/1307"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "mathrockstar",
+   "weight": 9,
+   "evidence": [
+    "https://t.me/E8192/3516",
+    "https://t.me/E8192/2536",
+    "https://t.me/E8192/1326",
+    "https://t.me/E8192/1327",
+    "https://t.me/E8192/697"
+   ]
   },
   {
    "a": "e8192",
    "b": "tonbankna",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/3463"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "pisnotnp",
+   "weight": 16,
+   "evidence": [
+    "https://t.me/E8192/3465",
+    "https://t.me/E8192/3468",
+    "https://t.me/E8192/3166",
+    "https://t.me/E8192/3111",
+    "https://t.me/E8192/1999",
+    "https://t.me/E8192/1455",
+    "https://t.me/E8192/617",
+    "https://t.me/E8192/382"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "i4095",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/3295",
+    "https://t.me/E8192/3253",
+    "https://t.me/E8192/2062"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "galoisevariste",
+   "weight": 11,
+   "evidence": [
+    "https://t.me/E8192/3239",
+    "https://t.me/E8192/2236",
+    "https://t.me/E8192/1545",
+    "https://t.me/E8192/1467",
+    "https://t.me/E8192/1454",
+    "https://t.me/E8192/969",
+    "https://t.me/GaloisEvariste/6",
+    "https://t.me/GaloisEvariste/12",
+    "https://t.me/GaloisEvariste/16"
+   ]
+  },
+  {
+   "a": "dourov2049",
+   "b": "e8192",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/3086",
+    "https://t.me/E8192/3088"
+   ]
   },
   {
    "a": "e8192",
    "b": "wp2049",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/3034"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "math239",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/2988",
+    "https://t.me/E8192/2412"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "xykay",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/E8192/2988",
+    "https://t.me/E8192/2971"
+   ]
   },
   {
    "a": "e8192",
    "b": "t6190",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/2687"
+   ]
   },
   {
    "a": "e8192",
    "b": "inveritywetrust",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/2536"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "mathin2048",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/E8192/2343",
+    "https://t.me/E8192/2015",
+    "https://t.me/mathin2048/125"
+   ]
   },
   {
    "a": "e8192",
    "b": "u2169",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/1910"
+   ]
   },
   {
    "a": "ai4097",
    "b": "e8192",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/E8192/1668"
+   ]
   },
   {
    "a": "e8192",
    "b": "geniuslyai",
-   "weight": 1
-  },
-  {
-   "a": "e8192",
-   "b": "gpusagi",
-   "weight": 1
-  },
-  {
-   "a": "brainandai",
-   "b": "e8192",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
   },
   {
    "a": "e8192",
    "b": "galoisai",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
   },
   {
-   "a": "brilliantagi",
+   "a": "brainandai",
    "b": "e8192",
-   "weight": 1
-  },
-  {
-   "a": "e8192",
-   "b": "galoisagi",
-   "weight": 1
-  },
-  {
-   "a": "brilliantasi",
-   "b": "e8192",
-   "weight": 1
-  },
-  {
-   "a": "e8192",
-   "b": "geniusasi",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
   },
   {
    "a": "bestbrainai",
    "b": "e8192",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
   },
   {
    "a": "e8192",
    "b": "gpuagi",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "gpusagi",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "galoisagi",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "geniusasi",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
+  },
+  {
+   "a": "brilliantagi",
+   "b": "e8192",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
+  },
+  {
+   "a": "brilliantasi",
+   "b": "e8192",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/E8192/891"
+   ]
+  },
+  {
+   "a": "i2048",
+   "b": "some4rt",
+   "weight": 8,
+   "evidence": [
+    "https://t.me/some4rt/13249",
+    "https://t.me/some4rt/12141",
+    "https://t.me/some4rt/12106",
+    "https://t.me/some4rt/12109",
+    "https://t.me/some4rt/11604"
+   ]
   },
   {
    "a": "math2049",
    "b": "some4rt",
-   "weight": 1
-  },
-  {
-   "a": "pisequaltonp",
-   "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/12654"
+   ]
   },
   {
    "a": "pisnotnp",
    "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/12655"
+   ]
+  },
+  {
+   "a": "pisequaltonp",
+   "b": "some4rt",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/12655"
+   ]
   },
   {
    "a": "casinofair",
    "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/12666"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "some4rt",
+   "weight": 5,
+   "evidence": [
+    "https://t.me/some4rt/12393",
+    "https://t.me/some4rt/12363",
+    "https://t.me/some4rt/12321",
+    "https://t.me/dourovn/416",
+    "https://t.me/dourovn/114"
+   ]
   },
   {
    "a": "mathfuck",
    "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/12247"
+   ]
   },
   {
    "a": "kindarthas",
    "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/12159"
+   ]
   },
   {
-   "a": "some4rt",
-   "b": "tonbankna",
-   "weight": 1
+   "a": "n2048",
+   "b": "some4rt",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/some4rt/12141",
+    "https://t.me/some4rt/11606",
+    "https://t.me/some4rt/11608"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "some4rt",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/some4rt/11395",
+    "https://t.me/learnmyname/77"
+   ]
   },
   {
    "a": "some4rt",
    "b": "tonbankeurope",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/11396"
+   ]
+  },
+  {
+   "a": "some4rt",
+   "b": "tonbankna",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/11396"
+   ]
   },
   {
    "a": "some4rt",
    "b": "tonbankrussia",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/11396"
+   ]
   },
   {
    "a": "some4rt",
    "b": "zombiecomputer",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/11329"
+   ]
   },
   {
    "a": "prikoluxi18",
    "b": "some4rt",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/some4rt/11344"
+   ]
+  },
+  {
+   "a": "math239",
+   "b": "some4rt",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/some4rt/11310",
+    "https://t.me/some4rt/11308"
+   ]
+  },
+  {
+   "a": "mathin2049",
+   "b": "some4rt",
+   "weight": 5,
+   "evidence": [
+    "https://t.me/some4rt/10516",
+    "https://t.me/some4rt/9708",
+    "https://t.me/some4rt/6510"
+   ]
   },
   {
    "a": "mathin2047",
    "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/10516"
+   ]
   },
   {
    "a": "mathin2056",
    "b": "some4rt",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/some4rt/10410"
+   ]
   },
   {
    "a": "mathin2048",
    "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/10346"
+   ]
+  },
+  {
+   "a": "mathin2052",
+   "b": "some4rt",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/some4rt/10349",
+    "https://t.me/some4rt/10335",
+    "https://t.me/some4rt/10336"
+   ]
   },
   {
    "a": "mathin2050",
    "b": "some4rt",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/some4rt/10336"
+   ]
+  },
+  {
+   "a": "mathin2051",
+   "b": "some4rt",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/some4rt/10336",
+    "https://t.me/some4rt/10195"
+   ]
+  },
+  {
+   "a": "mayorzov",
+   "b": "some4rt",
+   "weight": 5,
+   "evidence": [
+    "https://t.me/some4rt/10160",
+    "https://t.me/some4rt/9853"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "learnmyname",
+   "weight": 17,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/293",
+    "https://t.me/learnmyname/240",
+    "https://t.me/learnmyname/18",
+    "https://t.me/learnmyname/31",
+    "https://t.me/dourovn",
+    "https://t.me/dourovn/443",
+    "https://t.me/dourovn/435",
+    "https://t.me/dourovn/436",
+    "https://t.me/dourovn/172",
+    "https://t.me/dourovn/162",
+    "https://t.me/dourovn/108"
+   ]
+  },
+  {
+   "a": "i2048",
+   "b": "learnmyname",
+   "weight": 27,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/313",
+    "https://t.me/learnmyname/250",
+    "https://t.me/learnmyname/251",
+    "https://t.me/learnmyname/253",
+    "https://t.me/learnmyname/198",
+    "https://t.me/learnmyname/199",
+    "https://t.me/learnmyname/213",
+    "https://t.me/learnmyname/181",
+    "https://t.me/learnmyname/194",
+    "https://t.me/learnmyname/153",
+    "https://t.me/learnmyname/155",
+    "https://t.me/learnmyname/123",
+    "https://t.me/learnmyname/128",
+    "https://t.me/learnmyname/135",
+    "https://t.me/learnmyname/63",
+    "https://t.me/learnmyname/70",
+    "https://t.me/learnmyname/42"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "u2169",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "q2169",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "riemanntrue",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "riemannfalse",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/75",
+    "https://t.me/learnmyname/36"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "pisnotnp",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/250",
+    "https://t.me/learnmyname/62"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "pisequaltonp",
+   "weight": 8,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/250",
+    "https://t.me/learnmyname/75",
+    "https://t.me/learnmyname/38"
+   ]
+  },
+  {
+   "a": "inveritywetrust",
+   "b": "learnmyname",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/122"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "w2047",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "l2049",
+   "b": "learnmyname",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/L2049/76",
+    "https://t.me/L2049/77",
+    "https://t.me/L2049/50"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "mathcasino",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "casinofair",
+   "b": "learnmyname",
+   "weight": 8,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/58",
+    "https://t.me/learnmyname/70",
+    "https://t.me/learnmyname/55"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "r4096",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/279"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "u2089",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "math239",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/70"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "math289",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "learnmyname",
+   "b": "urcasino",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/learnmyname",
+    "https://t.me/learnmyname/58",
+    "https://t.me/learnmyname/55"
+   ]
+  },
+  {
+   "a": "f3025",
+   "b": "learnmyname",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "learnmyname",
+   "weight": 77,
+   "evidence": [
+    "https://t.me/learnmyname/307",
+    "https://t.me/learnmyname/280",
+    "https://t.me/learnmyname/282",
+    "https://t.me/learnmyname/283",
+    "https://t.me/learnmyname/284",
+    "https://t.me/learnmyname/285",
+    "https://t.me/learnmyname/287",
+    "https://t.me/learnmyname/288",
+    "https://t.me/learnmyname/289",
+    "https://t.me/learnmyname/290",
+    "https://t.me/learnmyname/294",
+    "https://t.me/learnmyname/295",
+    "https://t.me/learnmyname/298",
+    "https://t.me/learnmyname/252",
+    "https://t.me/learnmyname/232",
+    "https://t.me/learnmyname/144",
+    "https://t.me/learnmyname/103",
+    "https://t.me/learnmyname/105",
+    "https://t.me/learnmyname/106",
+    "https://t.me/learnmyname/107",
+    "https://t.me/learnmyname/111",
+    "https://t.me/learnmyname/76",
+    "https://t.me/learnmyname/78",
+    "https://t.me/learnmyname/79",
+    "https://t.me/learnmyname/80",
+    "https://t.me/learnmyname/81",
+    "https://t.me/learnmyname/82",
+    "https://t.me/learnmyname/83",
+    "https://t.me/learnmyname/84",
+    "https://t.me/learnmyname/85"
+   ]
   },
   {
    "a": "g2049",
    "b": "learnmyname",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/learnmyname/237"
+   ]
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "learnmyname",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/learnmyname/117",
+    "https://t.me/geniusOFgeniuses/42"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "i2048",
+   "weight": 173,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1827",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1820",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1801",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1776",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1745",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1708",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1654",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1514",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1476",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1479",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1427",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1198",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1208",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1175",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1113",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1041",
+    "https://t.me/geniusOFgeniusesOFgeniuses/996",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1002",
+    "https://t.me/geniusOFgeniusesOFgeniuses/891",
+    "https://t.me/geniusOFgeniusesOFgeniuses/892",
+    "https://t.me/geniusOFgeniusesOFgeniuses/910",
+    "https://t.me/geniusOFgeniusesOFgeniuses/843",
+    "https://t.me/geniusOFgeniusesOFgeniuses/822",
+    "https://t.me/geniusOFgeniusesOFgeniuses/825",
+    "https://t.me/geniusOFgeniusesOFgeniuses/792",
+    "https://t.me/geniusOFgeniusesOFgeniuses/744",
+    "https://t.me/geniusOFgeniusesOFgeniuses/749",
+    "https://t.me/geniusOFgeniusesOFgeniuses/761",
+    "https://t.me/geniusOFgeniusesOFgeniuses/732",
+    "https://t.me/geniusOFgeniusesOFgeniuses/737"
+   ]
   },
   {
    "a": "geniusofgeniusesofgeniuses",
    "b": "j2057",
-   "weight": 1
+   "weight": 4,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1776"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "urcasino",
+   "weight": 10,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1691",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1452",
+    "https://t.me/geniusOFgeniusesOFgeniuses/921",
+    "https://t.me/geniusOFgeniusesOFgeniuses/484",
+    "https://t.me/geniusOFgeniusesOFgeniuses/258"
+   ]
   },
   {
    "a": "g2049",
    "b": "geniusofgeniusesofgeniuses",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1426"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "w2047",
+   "weight": 7,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1399",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1401",
+    "https://t.me/geniusOFgeniusesOFgeniuses/1227",
+    "https://t.me/geniusOFgeniusesOFgeniuses/188"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "theorybuilder",
+   "weight": 12,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1319",
+    "https://t.me/theorybuilder/30",
+    "https://t.me/theorybuilder/31",
+    "https://t.me/theorybuilder/32",
+    "https://t.me/theorybuilder/33",
+    "https://t.me/theorybuilder/54",
+    "https://t.me/theorybuilder/25",
+    "https://t.me/theorybuilder/26",
+    "https://t.me/theorybuilder/27",
+    "https://t.me/theorybuilder/28",
+    "https://t.me/theorybuilder/29"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "l2049",
+   "weight": 7,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/1227",
+    "https://t.me/geniusOFgeniusesOFgeniuses/188",
+    "https://t.me/L2049/22",
+    "https://t.me/L2049/23",
+    "https://t.me/L2049/24"
+   ]
+  },
+  {
+   "a": "casinofair",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/816",
+    "https://t.me/geniusOFgeniusesOFgeniuses/430",
+    "https://t.me/geniusOFgeniusesOFgeniuses/258"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "pisnotnp",
+   "weight": 8,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/761",
+    "https://t.me/geniusOFgeniusesOFgeniuses/410",
+    "https://t.me/geniusOFgeniusesOFgeniuses/305",
+    "https://t.me/geniusOFgeniusesOFgeniuses/106"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "pisequaltonp",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/761",
+    "https://t.me/geniusOFgeniusesOFgeniuses/435",
+    "https://t.me/geniusOFgeniusesOFgeniuses/305"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "riemanntrue",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/701",
+    "https://t.me/geniusOFgeniusesOFgeniuses/270"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "riemannfalse",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/701",
+    "https://t.me/geniusOFgeniusesOFgeniuses/435",
+    "https://t.me/geniusOFgeniusesOFgeniuses/265"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 44,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/649",
+    "https://t.me/geniusOFgeniusesOFgeniuses/197",
+    "https://t.me/geniusOFgeniusesOFgeniuses/110",
+    "https://t.me/geniusOFgeniusesOFgeniuses/112",
+    "https://t.me/dourovn/471",
+    "https://t.me/dourovn/472",
+    "https://t.me/dourovn/476",
+    "https://t.me/dourovn/442",
+    "https://t.me/dourovn/453",
+    "https://t.me/dourovn/460",
+    "https://t.me/dourovn/461",
+    "https://t.me/dourovn/422",
+    "https://t.me/dourovn/423",
+    "https://t.me/dourovn/424",
+    "https://t.me/dourovn/425",
+    "https://t.me/dourovn/426",
+    "https://t.me/dourovn/427",
+    "https://t.me/dourovn/428",
+    "https://t.me/dourovn/429",
+    "https://t.me/dourovn/430",
+    "https://t.me/dourovn/431",
+    "https://t.me/dourovn/432",
+    "https://t.me/dourovn/433",
+    "https://t.me/dourovn/403",
+    "https://t.me/dourovn/404",
+    "https://t.me/dourovn/405",
+    "https://t.me/dourovn/406",
+    "https://t.me/dourovn/407",
+    "https://t.me/dourovn/408",
+    "https://t.me/dourovn/409"
+   ]
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 17,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/576",
+    "https://t.me/geniusOFgeniusesOFgeniuses/207",
+    "https://t.me/geniusOFgeniusesOFgeniuses/208",
+    "https://t.me/geniusOFgeniuses/59",
+    "https://t.me/geniusOFgeniuses/60",
+    "https://t.me/geniusOFgeniuses/74",
+    "https://t.me/geniusOFgeniuses/75",
+    "https://t.me/geniusOFgeniuses/77",
+    "https://t.me/geniusOFgeniuses/52",
+    "https://t.me/geniusOFgeniuses/31",
+    "https://t.me/geniusOFgeniuses/32",
+    "https://t.me/geniusOFgeniuses/33"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "some4rt",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/442",
+    "https://t.me/geniusOFgeniusesOFgeniuses/444",
+    "https://t.me/geniusOFgeniusesOFgeniuses/244",
+    "https://t.me/geniusOFgeniusesOFgeniuses/106"
+   ]
+  },
+  {
+   "a": "geniusofgeniusesofgeniuses",
+   "b": "math239",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/430",
+    "https://t.me/geniusOFgeniusesOFgeniuses/306"
+   ]
   },
   {
    "a": "dourov2049",
    "b": "geniusofgeniusesofgeniuses",
-   "weight": 1
+   "weight": 12,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/338"
+   ]
   },
   {
    "a": "geniusofgeniusesofgeniuses",
    "b": "xykay",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/306"
+   ]
   },
   {
    "a": "ai4097",
    "b": "geniusofgeniusesofgeniuses",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/geniusOFgeniusesOFgeniuses/182"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "geniusofgeniuses",
+   "weight": 5,
+   "evidence": [
+    "https://t.me/geniusOFgeniuses/62",
+    "https://t.me/geniusOFgeniuses/73",
+    "https://t.me/geniusOFgeniuses/76",
+    "https://t.me/dourovn"
+   ]
   },
   {
    "a": "geniusofgeniuses",
    "b": "l2049",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/geniusOFgeniuses/64"
+   ]
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "math2047",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/geniusOFgeniuses/71",
+    "https://t.me/geniusOFgeniuses/49"
+   ]
   },
   {
    "a": "geniusofgeniuses",
    "b": "i2048",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/geniusOFgeniuses/49"
+   ]
+  },
+  {
+   "a": "geniusofgeniuses",
+   "b": "theorybuilder",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/geniusOFgeniuses/31",
+    "https://t.me/geniusOFgeniuses/33"
+   ]
   },
   {
    "a": "dourovn",
-   "b": "math239",
-   "weight": 1
+   "b": "i2048",
+   "weight": 83,
+   "evidence": [
+    "https://t.me/dourovn/452",
+    "https://t.me/dourovn/438",
+    "https://t.me/dourovn/402",
+    "https://t.me/dourovn/409",
+    "https://t.me/dourovn/377",
+    "https://t.me/dourovn/379",
+    "https://t.me/dourovn/380",
+    "https://t.me/dourovn/347",
+    "https://t.me/dourovn/319",
+    "https://t.me/dourovn/328",
+    "https://t.me/dourovn/308",
+    "https://t.me/dourovn/284",
+    "https://t.me/dourovn/290",
+    "https://t.me/dourovn/264",
+    "https://t.me/dourovn/266",
+    "https://t.me/dourovn/229",
+    "https://t.me/dourovn/246",
+    "https://t.me/dourovn/247",
+    "https://t.me/dourovn/248",
+    "https://t.me/dourovn/225",
+    "https://t.me/dourovn/202",
+    "https://t.me/dourovn/206",
+    "https://t.me/dourovn/171",
+    "https://t.me/dourovn/172",
+    "https://t.me/dourovn/174",
+    "https://t.me/dourovn/175",
+    "https://t.me/dourovn/176",
+    "https://t.me/dourovn/178",
+    "https://t.me/dourovn/187",
+    "https://t.me/dourovn/122"
+   ]
   },
   {
    "a": "casinofair",
    "b": "dourovn",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/dourovn/409"
+   ]
   },
   {
    "a": "dourovn",
-   "b": "pisequaltonp",
-   "weight": 1
+   "b": "math239",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/dourovn/409"
+   ]
   },
   {
    "a": "dourovn",
    "b": "riemannfalse",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/dourovn/414"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "pisequaltonp",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/dourovn/414"
+   ]
   },
   {
    "a": "dourovn",
    "b": "pisnotnp",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/dourovn/401"
+   ]
+  },
+  {
+   "a": "dourovn",
+   "b": "l2049",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/dourovn/308",
+    "https://t.me/L2049/38"
+   ]
   },
   {
    "a": "dourovn",
    "b": "w2047",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/dourovn/308"
+   ]
+  },
+  {
+   "a": "i2048",
+   "b": "mathin2048",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/mathin2048/225",
+    "https://t.me/mathin2048/231",
+    "https://t.me/mathin2048/159",
+    "https://t.me/mathin2048/2"
+   ]
   },
   {
    "a": "mathin2049",
    "b": "mathin2051",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2051/2"
+   ]
   },
   {
    "a": "mathin2050",
    "b": "mathin2051",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2051/2"
+   ]
   },
   {
    "a": "mathin2049",
    "b": "mathin2052",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2052/3"
+   ]
   },
   {
    "a": "mathin2050",
    "b": "mathin2052",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2052/3"
+   ]
+  },
+  {
+   "a": "mathin2051",
+   "b": "mathin2052",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/mathin2052/3",
+    "https://t.me/mathin2052/8"
+   ]
   },
   {
    "a": "mathin2048",
    "b": "mathin2057",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2057/4"
+   ]
+  },
+  {
+   "a": "mathin2049",
+   "b": "mathin2057",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2057/8"
+   ]
+  },
+  {
+   "a": "mathin2050",
+   "b": "mathin2057",
+   "weight": 6,
+   "evidence": [
+    "https://t.me/mathin2057/8",
+    "https://t.me/mathin2057/11",
+    "https://t.me/mathin2057/14"
+   ]
+  },
+  {
+   "a": "mathin2051",
+   "b": "mathin2057",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2057/8"
+   ]
   },
   {
    "a": "mathin2057",
    "b": "mathin2069",
-   "weight": 1
-  },
-  {
-   "a": "mathin2049",
-   "b": "mathin2057",
-   "weight": 1
-  },
-  {
-   "a": "mathin2051",
-   "b": "mathin2057",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2057/8"
+   ]
   },
   {
    "a": "mathin2049",
    "b": "mathin2069",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2069/4"
+   ]
   },
   {
    "a": "mathin2050",
    "b": "mathin2069",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin2069/4"
+   ]
   },
   {
    "a": "mathin2051",
    "b": "mathin3090",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin3090/2"
+   ]
   },
   {
    "a": "mathin2051",
    "b": "mathin4090",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin4090/2"
+   ]
   },
   {
    "a": "mathin2051",
    "b": "mathin5090",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/mathin5090/2"
+   ]
+  },
+  {
+   "a": "i2048",
+   "b": "l2049",
+   "weight": 21,
+   "evidence": [
+    "https://t.me/L2049/64",
+    "https://t.me/L2049/65",
+    "https://t.me/L2049/70",
+    "https://t.me/L2049/71",
+    "https://t.me/L2049/76",
+    "https://t.me/L2049/77",
+    "https://t.me/L2049/43",
+    "https://t.me/L2049/50",
+    "https://t.me/L2049/5",
+    "https://t.me/L2049/6",
+    "https://t.me/L2049/7"
+   ]
   },
   {
    "a": "l2049",
    "b": "w4097",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/L2049/66"
+   ]
+  },
+  {
+   "a": "l2049",
+   "b": "r4096",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/L2049/67",
+    "https://t.me/R4096/3"
+   ]
   },
   {
    "a": "l2049",
    "b": "pisequaltonp",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/L2049/68"
+   ]
+  },
+  {
+   "a": "l2049",
+   "b": "mathfuck",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/L2049/76",
+    "https://t.me/L2049/77",
+    "https://t.me/L2049/50"
+   ]
+  },
+  {
+   "a": "l2049",
+   "b": "mathrockstar",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/L2049/76",
+    "https://t.me/L2049/77",
+    "https://t.me/L2049/50"
+   ]
   },
   {
    "a": "l2049",
    "b": "w2047",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/L2049/78"
+   ]
+  },
+  {
+   "a": "l2049",
+   "b": "riemannfalse",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/L2049/49",
+    "https://t.me/L2049/52"
+   ]
   },
   {
    "a": "l2049",
    "b": "riemanntrue",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/L2049/52"
+   ]
   },
   {
    "a": "l2049",
    "b": "pisnotnp",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/L2049/19"
+   ]
   },
   {
    "a": "l2049",
    "b": "urcasino",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/L2049/21"
+   ]
   },
   {
    "a": "l2049",
    "b": "t6190",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/L2049/8"
+   ]
   },
   {
    "a": "i2048",
    "b": "w2047",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/W2047/4"
+   ]
+  },
+  {
+   "a": "casinofair",
+   "b": "r4096",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/R4096/2"
+   ]
   },
   {
    "a": "mathcasino",
    "b": "r4096",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/R4096/2"
+   ]
   },
   {
-   "a": "casinofair",
+   "a": "n2041",
    "b": "r4096",
-   "weight": 1
+   "weight": 3,
+   "evidence": [
+    "https://t.me/R4096/4",
+    "https://t.me/R4096/5"
+   ]
   },
   {
    "a": "f3025",
    "b": "n2041",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/N2041/3"
+   ]
   },
   {
    "a": "n2041",
    "b": "u2169",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/N2041/5"
+   ]
+  },
+  {
+   "a": "u2089",
+   "b": "u2169",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/U2089/2",
+    "https://t.me/u2169/14"
+   ]
   },
   {
    "a": "r4096",
    "b": "u2169",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/u2169/3"
+   ]
   },
   {
    "a": "pisequaltonp",
    "b": "u2169",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/u2169/9"
+   ]
   },
   {
    "a": "f3025",
    "b": "u2089",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/f3025/3"
+   ]
   },
   {
    "a": "g2049",
    "b": "v2049",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/g2049/355"
+   ]
   },
   {
    "a": "casinofair",
    "b": "urcasino",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/urcasino/3"
+   ]
+  },
+  {
+   "a": "pisequaltonp",
+   "b": "pisnotnp",
+   "weight": 3,
+   "evidence": [
+    "https://t.me/pISNOTnp/8",
+    "https://t.me/pISNOTnp/9",
+    "https://t.me/pISNOTnp/10"
+   ]
   },
   {
    "a": "inveritywetrust",
    "b": "l2049",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/inveritywetrust/6"
+   ]
   },
   {
    "a": "learnmyname",
    "b": "theorybuilder",
-   "weight": 1
+   "weight": 1,
+   "evidence": [
+    "https://t.me/theorybuilder/2"
+   ]
   },
   {
    "a": "i2048",
    "b": "theorybuilder",
-   "weight": 1
-  },
-  {
-   "a": "pisequaltonp",
-   "b": "theorybuilder",
-   "weight": 1
-  },
-  {
-   "a": "riemannfalse",
-   "b": "theorybuilder",
-   "weight": 1
-  },
-  {
-   "a": "riemanntrue",
-   "b": "theorybuilder",
-   "weight": 1
+   "weight": 10,
+   "evidence": [
+    "https://t.me/theorybuilder/3"
+   ]
   },
   {
    "a": "pisnotnp",
    "b": "theorybuilder",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/theorybuilder/15"
+   ]
+  },
+  {
+   "a": "pisequaltonp",
+   "b": "theorybuilder",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/theorybuilder/15"
+   ]
+  },
+  {
+   "a": "riemanntrue",
+   "b": "theorybuilder",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/theorybuilder/15"
+   ]
+  },
+  {
+   "a": "riemannfalse",
+   "b": "theorybuilder",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/theorybuilder/15"
+   ]
+  },
+  {
+   "a": "e8192",
+   "b": "theorybuilder",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/theorybuilder/22",
+    "https://t.me/theorybuilder/23"
+   ]
   },
   {
    "a": "i2048",
    "b": "necessaryandsufficient",
-   "weight": 1
-  },
-  {
-   "a": "math474",
-   "b": "mathin2051",
-   "weight": 1
-  },
-  {
-   "a": "evaristeai",
-   "b": "i2048",
-   "weight": 1
-  },
-  {
-   "a": "geniuslyai",
-   "b": "i2048",
-   "weight": 1
-  },
-  {
-   "a": "galoisai",
-   "b": "geniusofgeniusesofgeniuses",
-   "weight": 1
-  },
-  {
-   "a": "brainandai",
-   "b": "w2047",
-   "weight": 1
-  },
-  {
-   "a": "bestbrainai",
-   "b": "i2048",
-   "weight": 1
-  },
-  {
-   "a": "gpuagi",
-   "b": "l2049",
-   "weight": 1
-  },
-  {
-   "a": "galoisagi",
-   "b": "i2048",
-   "weight": 1
-  },
-  {
-   "a": "geniusasi",
-   "b": "i2048",
-   "weight": 1
-  },
-  {
-   "a": "brilliantagi",
-   "b": "i2048",
-   "weight": 1
-  },
-  {
-   "a": "i2048",
-   "b": "truthprince",
-   "weight": 1
-  },
-  {
-   "a": "i2048",
-   "b": "morearty89",
-   "weight": 1
-  },
-  {
-   "a": "galoisevariste",
-   "b": "i2048",
-   "weight": 1
-  },
-  {
-   "a": "galoisevariste",
-   "b": "math2047",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/necessaryandsufficient/2"
+   ]
   },
   {
    "a": "ai4097",
    "b": "i2048",
-   "weight": 1
+   "weight": 2,
+   "evidence": [
+    "https://t.me/AI4097/2"
+   ]
+  },
+  {
+   "a": "math474",
+   "b": "mathin2051",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/Math474/3"
+   ]
+  },
+  {
+   "a": "evaristeai",
+   "b": "i2048",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/evaristeAI/2"
+   ]
+  },
+  {
+   "a": "geniuslyai",
+   "b": "i2048",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/geniuslyAI/2"
+   ]
+  },
+  {
+   "a": "galoisai",
+   "b": "geniusofgeniusesofgeniuses",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/galoisAI/2"
+   ]
+  },
+  {
+   "a": "brainandai",
+   "b": "w2047",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/brainandAI/2"
+   ]
+  },
+  {
+   "a": "bestbrainai",
+   "b": "i2048",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/bestbrainAI/2"
+   ]
+  },
+  {
+   "a": "gpuagi",
+   "b": "l2049",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/GPUAGI/2"
+   ]
+  },
+  {
+   "a": "galoisagi",
+   "b": "i2048",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/galoisAGI/2"
+   ]
+  },
+  {
+   "a": "geniusasi",
+   "b": "i2048",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/geniusASI/2"
+   ]
+  },
+  {
+   "a": "brilliantagi",
+   "b": "i2048",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/brilliantAGI/2"
+   ]
+  },
+  {
+   "a": "i2048",
+   "b": "truthprince",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/truthprince/2"
+   ]
+  },
+  {
+   "a": "i2048",
+   "b": "morearty89",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/morearty89/2"
+   ]
+  },
+  {
+   "a": "galoisevariste",
+   "b": "i2048",
+   "weight": 2,
+   "evidence": [
+    "https://t.me/GaloisEvariste/12"
+   ]
+  },
+  {
+   "a": "galoisevariste",
+   "b": "math2047",
+   "weight": 1,
+   "evidence": [
+    "https://t.me/GaloisEvariste/13"
+   ]
+  },
+  {
+   "a": "mathin2049",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin2050",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin2069",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin2047",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin2051",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin3090",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin5090",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin2052",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin2056",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  },
+  {
+   "a": "mathin4090",
+   "b": "x2047y",
+   "weight": 4,
+   "evidence": [
+    "https://t.me/X2047Y/3",
+    "https://t.me/X2047Y/6",
+    "https://t.me/X2047Y/7"
+   ]
+  }
+ ],
+ "clusters": [
+  {
+   "id": "c0",
+   "label": "аккаунты · 4",
+   "color": "#35c46f",
+   "nodes": [
+    "math2049",
+    "i2048",
+    "t6190",
+    "i4095"
+   ],
+   "center": [
+    217.0,
+    -308.0
+   ],
+   "radius": 78.0
+  },
+  {
+   "id": "c1",
+   "label": "основные · 5",
+   "color": "#ff5d6c",
+   "nodes": [
+    "math2047",
+    "mathin2049",
+    "e8192",
+    "some4rt",
+    "learnmyname"
+   ],
+   "center": [
+    -179.0,
+    231.0
+   ],
+   "radius": 82.0
+  },
+  {
+   "id": "c2",
+   "label": "персоны · 8",
+   "color": "#b07cff",
+   "nodes": [
+    "geniusofgeniusesofgeniuses",
+    "geniusofgeniuses",
+    "dourovn",
+    "dourov2049",
+    "inveritywetrust",
+    "riemanntrue",
+    "riemannfalse",
+    "theorybuilder"
+   ],
+   "center": [
+    -289.0,
+    -20.0
+   ],
+   "radius": 94.0
+  },
+  {
+   "id": "c3",
+   "label": "mathin* / Math474 · 5",
+   "color": "#4da3ff",
+   "nodes": [
+    "math474",
+    "mathin2051",
+    "mathin3090",
+    "mathin4090",
+    "mathin5090"
+   ],
+   "center": [
+    -76.0,
+    -266.0
+   ],
+   "radius": 82.0
+  },
+  {
+   "id": "c4",
+   "label": "mathin* / Math474 · 4",
+   "color": "#4da3ff",
+   "nodes": [
+    "mathin2048",
+    "mathin2050",
+    "mathin2057",
+    "mathin2069"
+   ],
+   "center": [
+    117.0,
+    342.0
+   ],
+   "radius": 78.0
+  },
+  {
+   "id": "c5",
+   "label": "mathin* / Math474 · прочее · 5",
+   "color": "#4da3ff",
+   "nodes": [
+    "mathin2052",
+    "mathin2058",
+    "mathin2047",
+    "mathin2059",
+    "mathin2056"
+   ],
+   "center": [
+    299.0,
+    160.0
+   ],
+   "radius": 82.0
+  },
+  {
+   "id": "c6",
+   "label": "матклуб · 4",
+   "color": "#2ec4b6",
+   "nodes": [
+    "l2049",
+    "pisequaltonp",
+    "pisnotnp",
+    "w2047"
+   ],
+   "center": [
+    -316.0,
+    -317.0
+   ],
+   "radius": 78.0
+  },
+  {
+   "id": "c7",
+   "label": "матклуб · 2",
+   "color": "#2ec4b6",
+   "nodes": [
+    "g2049",
+    "v2049"
+   ],
+   "center": [
+    -507.0,
+    -4.0
+   ],
+   "radius": 67.0
+  },
+  {
+   "id": "c8",
+   "label": "матклуб · 2",
+   "color": "#2ec4b6",
+   "nodes": [
+    "mathcasino",
+    "r4096"
+   ],
+   "center": [
+    -457.0,
+    215.0
+   ],
+   "radius": 67.0
+  },
+  {
+   "id": "c9",
+   "label": "матклуб · 2",
+   "color": "#2ec4b6",
+   "nodes": [
+    "f3025",
+    "n2041"
+   ],
+   "center": [
+    35.0,
+    -473.0
+   ],
+   "radius": 67.0
+  },
+  {
+   "id": "c10",
+   "label": "матклуб · 2",
+   "color": "#2ec4b6",
+   "nodes": [
+    "u2089",
+    "u2169"
+   ],
+   "center": [
+    401.0,
+    370.0
+   ],
+   "radius": 67.0
+  },
+  {
+   "id": "c11",
+   "label": "матклуб · 2",
+   "color": "#2ec4b6",
+   "nodes": [
+    "casinofair",
+    "urcasino"
+   ],
+   "center": [
+    534.0,
+    -275.0
+   ],
+   "radius": 67.0
+  },
+  {
+   "id": "c12",
+   "label": "матклуб · прочее · 4",
+   "color": "#2ec4b6",
+   "nodes": [
+    "j2057",
+    "math289",
+    "math239",
+    "q2169"
+   ],
+   "center": [
+    523.0,
+    74.0
+   ],
+   "radius": 78.0
+  },
+  {
+   "id": "c13",
+   "label": "алиасы · 8",
+   "color": "#ff9f43",
+   "nodes": [
+    "mathfuck",
+    "mathrockstar",
+    "w4097",
+    "xykay",
+    "necessaryandsufficient",
+    "ai4097",
+    "n2048",
+    "wp2049"
+   ],
+   "center": [
+    332.0,
+    -77.0
+   ],
+   "radius": 94.0
+  },
+  {
+   "id": "c14",
+   "label": "изолированный · 1",
+   "color": "#e8e8f0",
+   "nodes": [
+    "math271"
+   ],
+   "center": [
+    570.0,
+    -180.0
+   ],
+   "radius": 59.0
+  },
+  {
+   "id": "c15",
+   "label": "спорные · 27",
+   "color": "#8a919c",
+   "nodes": [
+    "bestbrainai",
+    "brainandai",
+    "brilliantagi",
+    "brilliantasi",
+    "catcauchy",
+    "elitefuck",
+    "evaristeai",
+    "galoisagi",
+    "galoisai",
+    "galoisevariste",
+    "geniusasi",
+    "geniuslyai",
+    "geniusofgenius",
+    "gpuagi",
+    "gpusagi",
+    "kindarthas",
+    "mayorzov",
+    "morearty89",
+    "prikoluxi18",
+    "tonbankeurope",
+    "tonbankna",
+    "tonbankrussia",
+    "truthprince",
+    "web2049",
+    "x2047y",
+    "xpuctocnpoctut",
+    "zombiecomputer"
+   ],
+   "center": [
+    49.0,
+    0.0
+   ],
+   "radius": 139.0
   }
  ]
 }
