@@ -68,7 +68,7 @@
     if (!didInit) { didInit = true; fitView(false); }
   }
   function fitView(animate = true) {
-    zoom0 = Math.min(W / 1120, H / 970) * 0.98;
+    zoom0 = Math.min(W / 1300, H / 1070) * 0.98;
     if (animate) animateView(zoom0, 0, 0);
     else { zoom = zoom0; panX = 0; panY = 0; }
   }
@@ -99,7 +99,7 @@
   function stepPhysics() {
     const a = simAlpha;
     if (a < 0.0015) { simAlpha = 0; return; }
-    const REP = 2800, K = 0.0068, GRAV = 0.00055, DAMP = 0.88, BX = 500, BY = 390;
+    const REP = 3000, K = 0.0065, GRAV = 0.0005, DAMP = 0.88, BX_R = 350, BX_L = 520, BY = 405;
     for (let i = 0; i < nodes.length; i++) {
       const A = nodes[i];
       for (let j = i + 1; j < nodes.length; j++) {
@@ -118,7 +118,7 @@
       const A = e.s, B = e.t;
       const dx = B.wx - A.wx, dy = B.wy - A.wy;
       const d = Math.max(1, Math.hypot(dx, dy));
-      const rest = 175 - Math.min(55, e.weight * 4.5);
+      const rest = 240 - Math.min(155, (e.weight - 1) * 9);
       const f = K * a * (d - rest);
       const ux = dx / d, uy = dy / d;
       A.vx += ux * f; A.vy += uy * f; B.vx -= ux * f; B.vy -= uy * f;
@@ -127,9 +127,11 @@
       if (n.fixed) { n.vx = 0; n.vy = 0; continue; }
       // очень слабое притяжение к центру
       n.vx -= n.wx * GRAV * a; n.vy -= n.wy * GRAV * a;
-      // мягкие границы, чтобы облако не улетало за экран
-      if (Math.abs(n.wx) > BX) n.vx -= Math.sign(n.wx) * (Math.abs(n.wx) - BX) * 0.11 * a;
-      if (Math.abs(n.wy) > BY) n.vy -= Math.sign(n.wy) * (Math.abs(n.wy) - BY) * 0.11 * a;
+      // мягкие границы: справа оставляем колонку под изолированные компоненты
+      if (n.wx > BX_R) n.vx -= (n.wx - BX_R) * 0.11 * a;
+      if (n.wx < -BX_L) n.vx -= (n.wx + BX_L) * 0.11 * a;
+      if (n.wy > BY) n.vy -= (n.wy - BY) * 0.11 * a;
+      if (n.wy < -BY) n.vy -= (n.wy + BY) * 0.11 * a;
       n.vx *= DAMP; n.vy *= DAMP;
       const sp = Math.hypot(n.vx, n.vy);
       if (sp > 22) { n.vx = (n.vx / sp) * 22; n.vy = (n.vy / sp) * 22; }
@@ -261,11 +263,33 @@
     }
   }
 
+  function drawComponents() {
+    const iso = (DATA.meta.isolated || []);
+    if (!iso.length) return;
+    const [dx] = toScreen(440, 0);
+    const [, y1] = toScreen(0, -425), [, y2] = toScreen(0, 425);
+    ctx.save();
+    ctx.setLineDash([4, 8]); ctx.strokeStyle = 'rgba(255,255,255,0.075)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(dx, y1); ctx.lineTo(dx, y2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+    ctx.fillStyle = 'rgba(160,166,180,0.78)';
+    iso.forEach((id, idx) => {
+      const n = byId.get(id); if (!n) return;
+      const [sx, sy] = toScreen(n.wx, n.wy);
+      const r = screenRadius(n);
+      ctx.fillText(`компонента ${idx + 2} · 1 узел`, sx, sy + r + 15);
+    });
+    ctx.restore();
+  }
+
   function spin(now) {
     requestAnimationFrame(spin);
     if (simAlpha > 0.0015) stepPhysics();
     stepViewAnim(now || performance.now());
     draw();
+    drawComponents();
   }
 
   function findNodeAt(mx, my) {
@@ -426,7 +450,7 @@
     const rows = [
       `<div class="lg-row" data-cat="account"><span class="lg-dot" style="background:#35c46f"></span>Личные аккаунты<span class="lg-cnt">4</span></div>`,
       `<div class="lg-row" data-cat="premium"><span class="lg-diamond"></span>@i2048 — Premium (предп.)<span class="lg-cnt">1</span></div>`,
-      `<div class="lg-sep"></div><div class="lg-title">Каналы (уверенные · 50)</div>`,
+      `<div class="lg-sep"></div><div class="lg-title">Каналы (уверенные · ${nodes.filter((n) => n.status === 'sure').length})</div>`,
       `<div class="lg-row" data-cat="main"><span class="lg-dot" style="background:${CAT_COLORS.main}"></span>Основные<span class="lg-cnt">${cnt.main}</span></div>`,
       `<div class="lg-row" data-cat="persona"><span class="lg-dot" style="background:${CAT_COLORS.persona}"></span>Персоны<span class="lg-cnt">${cnt.persona}</span></div>`,
       `<div class="lg-row" data-cat="mathin-family"><span class="lg-dot" style="background:${CAT_COLORS['mathin-family']}"></span>mathin* / Math474<span class="lg-cnt">${cnt['mathin-family']}</span></div>`,
@@ -522,7 +546,7 @@
   $('#btnReheat').onclick = () => {
     for (const n of nodes) {
       if (n.fixed) continue;
-      n.wx = n.wx * 0.55 + (Math.random() - 0.5) * 560; n.wy = n.wy * 0.55 + (Math.random() - 0.5) * 430;
+      n.wx = -100 + (Math.random() - 0.5) * 720; n.wy = (Math.random() - 0.5) * 560;
     }
     simAlpha = 1;
   };
@@ -536,7 +560,7 @@
   function initUI() {
     const m = DATA.meta;
     $('#statsLine').textContent = `${m.counts.nodes} узлов · ${m.counts.edges} связей · ${m.counts.accounts} аккаунта · ${m.counts.sure} уверенных · ${m.counts.uncertain} спорных`;
-    $('#viewStats').textContent = `${m.counts.nodes} узлов · ${m.counts.edges} рёбер · 4 компоненты связности`;
+    $('#viewStats').textContent = `${m.counts.nodes} узлов · ${m.counts.edges} рёбер · ${m.components ? m.components.length : 4} компоненты связности (${m.components ? m.components.join(' + ') : '82 + 1 + 1 + 1'})`;
     if (m.github) { const g = $('#btnGithub'); g.hidden = false; g.href = m.github; }
     renderChips(); renderList(); renderLegend();
   }

@@ -1,16 +1,22 @@
 {
  "meta": {
   "title": "Граф каналов @mathin2049",
-  "subtitle": "54 уверенных канала + 4 личных аккаунта + 31 спорный канал с утверждениями",
+  "subtitle": "54 уверенных канала + 4 личных аккаунта + 27 спорных каналов с утверждениями",
   "generated": "2026-12-24",
   "github": "https://github.com/sadovnek/mathin2049-graph",
   "counts": {
    "nodes": 85,
    "accounts": 4,
-   "sure": 50,
-   "uncertain": 31,
+   "sure": 54,
+   "uncertain": 27,
    "edges": 238
   },
+  "components": [
+   82,
+   1,
+   1,
+   1
+  ],
   "isolated": [
    "math271",
    "mathin2058",
@@ -34,8 +40,8 @@
    "posts": 0,
    "bio": "",
    "url": "https://t.me/math2049",
-   "x": 0.0529,
-   "y": -0.3641
+   "x": -0.2802,
+   "y": -0.166
   },
   {
    "id": "i2048",
@@ -53,8 +59,8 @@
    "posts": 0,
    "bio": "",
    "url": "https://t.me/i2048",
-   "x": 0.3782,
-   "y": 0.0265
+   "x": -0.4924,
+   "y": 0.2239
   },
   {
    "id": "t6190",
@@ -72,8 +78,8 @@
    "posts": 0,
    "bio": "",
    "url": "https://t.me/T6190",
-   "x": 0.2984,
-   "y": -0.0336
+   "x": -0.4515,
+   "y": 0.1614
   },
   {
    "id": "i4095",
@@ -91,8 +97,8 @@
    "posts": 0,
    "bio": "",
    "url": "https://t.me/i4095",
-   "x": -0.2858,
-   "y": 0.0658
+   "x": -0.1636,
+   "y": -0.0808
   },
   {
    "id": "math2047",
@@ -109,8 +115,8 @@
     "https://t.me/math2047"
    ],
    "url": "https://t.me/math2047",
-   "x": -0.0478,
-   "y": -0.1207
+   "x": -0.2978,
+   "y": -0.0286
   },
   {
    "id": "mathin2049",
@@ -127,8 +133,8 @@
     "https://t.me/mathin2049"
    ],
    "url": "https://t.me/mathin2049",
-   "x": -0.2507,
-   "y": -0.529
+   "x": -0.3609,
+   "y": -0.3767
   },
   {
    "id": "e8192",
@@ -147,8 +153,8 @@
     "https://t.me/E8192"
    ],
    "url": "https://t.me/E8192",
-   "x": 0.32,
-   "y": 0.1629
+   "x": -0.3441,
+   "y": 0.2933
   },
   {
    "id": "some4rt",
@@ -165,8 +171,8 @@
     "https://t.me/math2047/1819"
    ],
    "url": "https://t.me/some4rt",
-   "x": -0.0565,
-   "y": -0.3183
+   "x": -0.0895,
+   "y": -0.1544
   },
   {
    "id": "learnmyname",
@@ -184,8 +190,8 @@
     "https://t.me/learnmyname"
    ],
    "url": "https://t.me/learnmyname",
-   "x": -0.1125,
-   "y": 0.3623
+   "x": 0.0142,
+   "y": 0.3562
   },
   {
    "id": "geniusofgeniusesofgeniuses",
@@ -203,8 +209,8 @@
     "https://t.me/geniusOFgeniusesOFgeniuses"
    ],
    "url": "https://t.me/geniusOFgeniusesOFgeniuses",
-   "x": 0.0652,
-   "y": 0.2631
+   "x": -0.2329,
+   "y": 0.3024
   },
   {
    "id": "geniusofgeniuses",
@@ -221,8 +227,8 @@
     "https://t.me/geniusOFgeniuses"
    ],
    "url": "https://t.me/geniusOFgeniuses",
-   "x": 0.1324,
-   "y": 0.1683
+   "x": -0.2896,
+   "y": 0.2249
   },
   {
    "id": "dourovn",
@@ -240,8 +246,8 @@
     "https://t.me/dourovn"
    ],
    "url": "https://t.me/dourovn",
-   "x": 0.0523,
-   "y": 0.1074
+   "x": -0.1882,
+   "y": 0.1661
   },
   {
    "id": "dourov2049",
@@ -259,15 +265,15 @@
     "https://t.me/dourov2049"
    ],
    "url": "https://t.me/dourov2049",
-   "x": 0.1745,
-   "y": -0.0136
+   "x": -0.453,
+   "y": 0.065
   },
   {
    "id": "mathin2047",
    "handle": "mathin2047",
    "title": "67",
-   "category": "uncertain",
-   "status": "uncertain",
+   "category": "mathin-family",
+   "status": "sure",
    "premium": false,
    "subs": "1",
    "created": "2026-08-25T20:21:57+00:00",
@@ -278,9 +284,8 @@
     "https://t.me/mathin2047/1"
    ],
    "url": "https://t.me/mathin2047",
-   "base_category": "mathin-family",
-   "x": -0.4553,
-   "y": -0.3289
+   "x": -0.1523,
+   "y": -0.4136
   },
   {
    "id": "mathin2048",
@@ -298,8 +303,8 @@
     "https://t.me/mathin2048/230"
    ],
    "url": "https://t.me/mathin2048",
-   "x": 0.1805,
-   "y": -0.3456
+   "x": -0.4899,
+   "y": -0.0979
   },
   {
    "id": "mathin2050",
@@ -318,8 +323,8 @@
     "https://t.me/math2047/87"
    ],
    "url": "https://t.me/mathin2050",
-   "x": -0.3332,
-   "y": -0.5432
+   "x": -0.3257,
+   "y": -0.4285
   },
   {
    "id": "mathin2051",
@@ -338,8 +343,8 @@
     "https://t.me/mathin3090/2"
    ],
    "url": "https://t.me/mathin2051",
-   "x": -0.4168,
-   "y": -0.446
+   "x": -0.457,
+   "y": -0.4222
   },
   {
    "id": "mathin2052",
@@ -357,8 +362,8 @@
     "https://t.me/math2047/1570"
    ],
    "url": "https://t.me/mathin2052",
-   "x": -0.1999,
-   "y": -0.3296
+   "x": -0.3537,
+   "y": -0.2468
   },
   {
    "id": "mathin2056",
@@ -375,8 +380,8 @@
     "https://t.me/mathin2056/1"
    ],
    "url": "https://t.me/mathin2056",
-   "x": -0.3398,
-   "y": -0.8091
+   "x": -0.0946,
+   "y": -0.6106
   },
   {
    "id": "mathin2057",
@@ -394,8 +399,8 @@
     "https://t.me/mathin2057/8"
    ],
    "url": "https://t.me/mathin2057",
-   "x": -0.1789,
-   "y": -0.6029
+   "x": -0.5446,
+   "y": -0.3827
   },
   {
    "id": "mathin2058",
@@ -412,8 +417,8 @@
     "https://t.me/mathin2058/1"
    ],
    "url": "https://t.me/mathin2058",
-   "x": 0.92,
-   "y": -0.31
+   "x": 0.96,
+   "y": 0.0
   },
   {
    "id": "mathin2059",
@@ -430,8 +435,8 @@
     "https://t.me/mathin2059/1"
    ],
    "url": "https://t.me/mathin2059",
-   "x": 0.92,
-   "y": -0.07
+   "x": 0.96,
+   "y": 0.42
   },
   {
    "id": "mathin2069",
@@ -450,8 +455,8 @@
     "https://t.me/mathin2057/8"
    ],
    "url": "https://t.me/mathin2069",
-   "x": -0.4635,
-   "y": -0.8247
+   "x": -0.5134,
+   "y": -0.6281
   },
   {
    "id": "mathin3090",
@@ -468,8 +473,8 @@
     "https://t.me/mathin3090/2"
    ],
    "url": "https://t.me/mathin3090",
-   "x": -0.7103,
-   "y": -0.8672
+   "x": -0.5155,
+   "y": -0.8145
   },
   {
    "id": "mathin4090",
@@ -486,8 +491,8 @@
     "https://t.me/mathin4090/2"
    ],
    "url": "https://t.me/mathin4090",
-   "x": -0.7957,
-   "y": -0.78
+   "x": -0.6156,
+   "y": -0.7649
   },
   {
    "id": "mathin5090",
@@ -504,8 +509,8 @@
     "https://t.me/mathin5090/2"
    ],
    "url": "https://t.me/mathin5090",
-   "x": -0.837,
-   "y": -0.6615
+   "x": -0.4025,
+   "y": -0.82
   },
   {
    "id": "l2049",
@@ -523,8 +528,8 @@
     "https://t.me/L2049/50"
    ],
    "url": "https://t.me/L2049",
-   "x": 0.1756,
-   "y": 0.2989
+   "x": -0.2545,
+   "y": 0.3707
   },
   {
    "id": "w2047",
@@ -542,8 +547,8 @@
     "https://t.me/math2047/2156"
    ],
    "url": "https://t.me/W2047",
-   "x": 0.2509,
-   "y": 0.2382
+   "x": -0.1783,
+   "y": 0.2385
   },
   {
    "id": "r4096",
@@ -561,8 +566,8 @@
     "https://t.me/R4096/5"
    ],
    "url": "https://t.me/R4096",
-   "x": -0.1742,
-   "y": 0.512
+   "x": 0.0695,
+   "y": 0.4957
   },
   {
    "id": "n2041",
@@ -580,8 +585,8 @@
     "https://t.me/N2041/5"
    ],
    "url": "https://t.me/N2041",
-   "x": -0.5885,
-   "y": 0.7941
+   "x": 0.441,
+   "y": 0.7243
   },
   {
    "id": "u2089",
@@ -600,8 +605,8 @@
     "https://t.me/U2089/2"
    ],
    "url": "https://t.me/U2089",
-   "x": -0.5265,
-   "y": 0.6611
+   "x": 0.4313,
+   "y": 0.5644
   },
   {
    "id": "u2169",
@@ -619,8 +624,8 @@
     "https://t.me/N2041/5"
    ],
    "url": "https://t.me/u2169",
-   "x": -0.2867,
-   "y": 0.5035
+   "x": 0.1571,
+   "y": 0.5164
   },
   {
    "id": "q2169",
@@ -638,8 +643,8 @@
     "https://t.me/q2169/1"
    ],
    "url": "https://t.me/q2169",
-   "x": -0.3761,
-   "y": 0.9357
+   "x": 0.58,
+   "y": 0.3995
   },
   {
    "id": "f3025",
@@ -657,8 +662,8 @@
     "https://t.me/f3025/3"
    ],
    "url": "https://t.me/f3025",
-   "x": -0.4947,
-   "y": 0.8221
+   "x": 0.5297,
+   "y": 0.6009
   },
   {
    "id": "math239",
@@ -676,8 +681,8 @@
     "https://t.me/math239/1"
    ],
    "url": "https://t.me/math239",
-   "x": -0.1103,
-   "y": 0.0283
+   "x": -0.0719,
+   "y": 0.0738
   },
   {
    "id": "math289",
@@ -695,8 +700,8 @@
     "https://t.me/math289/1"
    ],
    "url": "https://t.me/math289",
-   "x": -0.6948,
-   "y": 0.5602
+   "x": 0.3305,
+   "y": 0.7799
   },
   {
    "id": "g2049",
@@ -715,8 +720,8 @@
     "https://t.me/g2049/355"
    ],
    "url": "https://t.me/g2049",
-   "x": 0.1259,
-   "y": 0.6487
+   "x": -0.1982,
+   "y": 0.6111
   },
   {
    "id": "v2049",
@@ -734,8 +739,8 @@
     "https://t.me/g2049/355"
    ],
    "url": "https://t.me/v2049",
-   "x": 0.3558,
-   "y": 0.8154
+   "x": -0.3081,
+   "y": 0.8037
   },
   {
    "id": "j2057",
@@ -752,8 +757,8 @@
     "https://t.me/geniusOFgeniusesOFgeniuses/1776"
    ],
    "url": "https://t.me/J2057",
-   "x": -0.0936,
-   "y": 0.8952
+   "x": -0.0725,
+   "y": 0.82
   },
   {
    "id": "mathcasino",
@@ -771,8 +776,8 @@
     "https://t.me/learnmyname"
    ],
    "url": "https://t.me/mathcasino",
-   "x": -0.041,
-   "y": 0.6498
+   "x": 0.015,
+   "y": 0.6288
   },
   {
    "id": "casinofair",
@@ -791,8 +796,8 @@
     "https://t.me/R4096/2"
    ],
    "url": "https://t.me/casinofair",
-   "x": -0.1566,
-   "y": 0.1352
+   "x": -0.0122,
+   "y": 0.1608
   },
   {
    "id": "urcasino",
@@ -811,8 +816,8 @@
     "https://t.me/E8192/7616"
    ],
    "url": "https://t.me/urcasino",
-   "x": -0.1176,
-   "y": 0.2565
+   "x": -0.0885,
+   "y": 0.2671
   },
   {
    "id": "pisnotnp",
@@ -830,8 +835,8 @@
     "https://t.me/E8192/3465"
    ],
    "url": "https://t.me/pISNOTnp",
-   "x": -0.0217,
-   "y": 0.0927
+   "x": -0.12,
+   "y": 0.1469
   },
   {
    "id": "pisequaltonp",
@@ -849,8 +854,8 @@
     "https://t.me/E8192/2535"
    ],
    "url": "https://t.me/pISEQUALTOnp",
-   "x": -0.0737,
-   "y": 0.1725
+   "x": -0.0509,
+   "y": 0.2144
   },
   {
    "id": "inveritywetrust",
@@ -868,8 +873,8 @@
     "https://t.me/inveritywetrust/6"
    ],
    "url": "https://t.me/inveritywetrust",
-   "x": 0.1868,
-   "y": 0.5648
+   "x": -0.0959,
+   "y": 0.593
   },
   {
    "id": "riemanntrue",
@@ -887,8 +892,8 @@
     "https://t.me/E8192/3525"
    ],
    "url": "https://t.me/riemanntrue",
-   "x": 0.081,
-   "y": 0.5165
+   "x": -0.1845,
+   "y": 0.5121
   },
   {
    "id": "riemannfalse",
@@ -906,8 +911,8 @@
     "https://t.me/E8192/3525"
    ],
    "url": "https://t.me/riemannfalse",
-   "x": 0.0225,
-   "y": 0.4289
+   "x": -0.102,
+   "y": 0.432
   },
   {
    "id": "theorybuilder",
@@ -926,8 +931,8 @@
     "https://t.me/theorybuilder/2"
    ],
    "url": "https://t.me/theorybuilder",
-   "x": 0.106,
-   "y": 0.3384
+   "x": -0.1779,
+   "y": 0.3659
   },
   {
    "id": "mathfuck",
@@ -945,8 +950,8 @@
     "https://t.me/L2049/50"
    ],
    "url": "https://t.me/mathfuck",
-   "x": 0.2063,
-   "y": -0.1399
+   "x": -0.2159,
+   "y": 0.0495
   },
   {
    "id": "mathrockstar",
@@ -964,15 +969,15 @@
     "https://t.me/L2049/50"
    ],
    "url": "https://t.me/mathrockstar",
-   "x": 0.4745,
-   "y": 0.5893
+   "x": -0.5259,
+   "y": 0.6064
   },
   {
    "id": "w4097",
    "handle": "W4097",
    "title": "dc",
-   "category": "uncertain",
-   "status": "uncertain",
+   "category": "alias",
+   "status": "sure",
    "premium": false,
    "subs": "1",
    "created": "2025-09-07T09:26:21+00:00",
@@ -983,9 +988,8 @@
     "https://t.me/L2049/66"
    ],
    "url": "https://t.me/W4097",
-   "base_category": "alias",
-   "x": 0.4018,
-   "y": 0.6546
+   "x": -0.4233,
+   "y": 0.6708
   },
   {
    "id": "xykay",
@@ -1002,8 +1006,8 @@
     "https://t.me/E8192/2971"
    ],
    "url": "https://t.me/XYKAY",
-   "x": 0.0701,
-   "y": -0.0614
+   "x": -0.5452,
+   "y": 0.1338
   },
   {
    "id": "necessaryandsufficient",
@@ -1021,15 +1025,15 @@
     "https://t.me/necessaryandsufficient/2"
    ],
    "url": "https://t.me/necessaryandsufficient",
-   "x": 0.333,
-   "y": -0.2388
+   "x": -0.6184,
+   "y": -0.0026
   },
   {
    "id": "ai4097",
    "handle": "AI4097",
    "title": "Ai2047",
-   "category": "uncertain",
-   "status": "uncertain",
+   "category": "alias",
+   "status": "sure",
    "premium": false,
    "subs": "1",
    "created": "2026-10-12T01:44:46+00:00",
@@ -1041,9 +1045,8 @@
     "https://t.me/AI4097/2"
    ],
    "url": "https://t.me/AI4097",
-   "base_category": "alias",
-   "x": 0.4648,
-   "y": 0.3065
+   "x": -0.5353,
+   "y": 0.4253
   },
   {
    "id": "n2048",
@@ -1061,15 +1064,15 @@
     "https://t.me/learnmyname"
    ],
    "url": "https://t.me/n2048",
-   "x": -0.1517,
-   "y": -0.1501
+   "x": -0.3773,
+   "y": -0.1077
   },
   {
    "id": "wp2049",
    "handle": "wp2049",
    "title": "dsse",
-   "category": "uncertain",
-   "status": "uncertain",
+   "category": "alias",
+   "status": "sure",
    "premium": false,
    "subs": "1",
    "created": "2025-09-12T16:34:38+00:00",
@@ -1079,9 +1082,8 @@
     "https://t.me/E8192/3034"
    ],
    "url": "https://t.me/wp2049",
-   "base_category": "alias",
-   "x": 0.9741,
-   "y": -0.0565
+   "x": -0.6464,
+   "y": 0.7598
   },
   {
    "id": "math271",
@@ -1098,8 +1100,8 @@
     "https://t.me/Math271"
    ],
    "url": "https://t.me/Math271",
-   "x": 0.92,
-   "y": -0.55
+   "x": 0.96,
+   "y": -0.42
   },
   {
    "id": "math474",
@@ -1116,8 +1118,8 @@
     "https://t.me/Math474/3"
    ],
    "url": "https://t.me/Math474",
-   "x": -1.0,
-   "y": -0.6225
+   "x": -0.7986,
+   "y": -0.7854
   },
   {
    "id": "evaristeai",
@@ -1132,8 +1134,8 @@
    "evidence": "канал создан 2026-10-01 05:55, за 7 минут ДО анонса E8192/891 (06:02) — возможен alt Mathin; но пост «wait for revolution @i2048».",
    "evidence_links": [],
    "url": "https://t.me/evaristeAI",
-   "x": 0.6468,
-   "y": -0.1444
+   "x": -0.8522,
+   "y": 0.1892
   },
   {
    "id": "geniuslyai",
@@ -1148,8 +1150,8 @@
    "evidence": "создан 2026-10-01 05:49 за 13 мин до E8192/891; title «Ооро» — возможный массовый alt.",
    "evidence_links": [],
    "url": "https://t.me/geniuslyAI",
-   "x": 0.6851,
-   "y": 0.059
+   "x": -0.8308,
+   "y": 0.3704
   },
   {
    "id": "galoisai",
@@ -1164,8 +1166,8 @@
    "evidence": "создан 2026-10-01 05:49; title «Yyyy».",
    "evidence_links": [],
    "url": "https://t.me/galoisAI",
-   "x": 0.2808,
-   "y": 0.6374
+   "x": -0.4149,
+   "y": 0.5645
   },
   {
    "id": "brainandai",
@@ -1180,8 +1182,8 @@
    "evidence": "создан 2026-10-01 05:49; title «Hhhh».",
    "evidence_links": [],
    "url": "https://t.me/brainandAI",
-   "x": 0.6304,
-   "y": 0.4139
+   "x": 0.1224,
+   "y": 0.2786
   },
   {
    "id": "bestbrainai",
@@ -1196,8 +1198,8 @@
    "evidence": "создан 2026-10-01 05:50; title «Bbb».",
    "evidence_links": [],
    "url": "https://t.me/bestbrainAI",
-   "x": 0.7429,
-   "y": -0.0718
+   "x": -0.8011,
+   "y": 0.1131
   },
   {
    "id": "gpuagi",
@@ -1212,8 +1214,8 @@
    "evidence": "создан 2026-10-01 05:51; title «Njio».",
    "evidence_links": [],
    "url": "https://t.me/GPUAGI",
-   "x": 0.5306,
-   "y": 0.508
+   "x": -0.3123,
+   "y": 0.6838
   },
   {
    "id": "gpusagi",
@@ -1228,8 +1230,8 @@
    "evidence": "создан 2026-10-01 05:51; title «Noppo».",
    "evidence_links": [],
    "url": "https://t.me/GPUsAGI",
-   "x": 0.8847,
-   "y": 0.4733
+   "x": 0.2298,
+   "y": 0.3785
   },
   {
    "id": "galoisagi",
@@ -1244,8 +1246,8 @@
    "evidence": "создан 2026-10-01 05:53; title «Mmmmm».",
    "evidence_links": [],
    "url": "https://t.me/galoisAGI",
-   "x": 0.7695,
-   "y": 0.1475
+   "x": -0.7542,
+   "y": 0.4389
   },
   {
    "id": "geniusasi",
@@ -1260,8 +1262,8 @@
    "evidence": "создан 2026-10-01 05:57; title «geniuASI».",
    "evidence_links": [],
    "url": "https://t.me/geniusASI",
-   "x": 0.7522,
-   "y": -0.182
+   "x": -0.7336,
+   "y": 0.3431
   },
   {
    "id": "brilliantagi",
@@ -1276,8 +1278,8 @@
    "evidence": "создан 2026-10-01 05:58; title «brilliantAGI».",
    "evidence_links": [],
    "url": "https://t.me/brilliantAGI",
-   "x": 0.7084,
-   "y": 0.2411
+   "x": -0.7671,
+   "y": 0.2349
   },
   {
    "id": "brilliantasi",
@@ -1292,8 +1294,8 @@
    "evidence": "создан 2026-10-01 05:59; title «brilliantASI».",
    "evidence_links": [],
    "url": "https://t.me/brilliantASI",
-   "x": 0.7535,
-   "y": 0.6668
+   "x": -0.7429,
+   "y": 0.6948
   },
   {
    "id": "truthprince",
@@ -1308,8 +1310,8 @@
    "evidence": "создан 2026-09-23 20:42; пост «@truthprince by @geniusBTW — someone new or the @i2048 again?» — вероятно фанат.",
    "evidence_links": [],
    "url": "https://t.me/truthprince",
-   "x": 0.6443,
-   "y": -0.2631
+   "x": -0.679,
+   "y": 0.4938
   },
   {
    "id": "morearty89",
@@ -1324,8 +1326,8 @@
    "evidence": "создан 2026-09-23 20:50; пост «не только моргенштерн? @i2048» — возможно alt ChatGPT-канала.",
    "evidence_links": [],
    "url": "https://t.me/morearty89",
-   "x": 0.796,
-   "y": 0.0194
+   "x": -0.8572,
+   "y": 0.2851
   },
   {
    "id": "galoisevariste",
@@ -1340,8 +1342,8 @@
    "evidence": "создан 2026-09-05; 15 постов, форварды E8192/math2047; вероятно фанат/клон.",
    "evidence_links": [],
    "url": "https://t.me/GaloisEvariste",
-   "x": 0.4144,
-   "y": -0.191
+   "x": -0.6544,
+   "y": 0.0636
   },
   {
    "id": "catcauchy",
@@ -1356,8 +1358,8 @@
    "evidence": "создан 2026-10-24; пустой; упомянут E8192/3816 — неясно.",
    "evidence_links": [],
    "url": "https://t.me/catcauchy",
-   "x": 0.9807,
-   "y": 0.2614
+   "x": -0.5226,
+   "y": 0.8142
   },
   {
    "id": "zombiecomputer",
@@ -1372,8 +1374,8 @@
    "evidence": "создан 2026-11-21; пустой; упомянут some4rt/11329 (2025-08-31) — неясно.",
    "evidence_links": [],
    "url": "https://t.me/zombiecomputer",
-   "x": 0.2991,
-   "y": -0.4363
+   "x": 0.0454,
+   "y": -0.0612
   },
   {
    "id": "xpuctocnpoctut",
@@ -1388,8 +1390,8 @@
    "evidence": "создан 2026-08-12; пост «@insanenametags» — вероятно посторонний.",
    "evidence_links": [],
    "url": "https://t.me/xpuctocnpoctut",
-   "x": 1.0,
-   "y": 0.1225
+   "x": 0.2486,
+   "y": 0.2134
   },
   {
    "id": "prikoluxi18",
@@ -1404,8 +1406,8 @@
    "evidence": "создан 2026-10-02; ссылка some4rt/11344 «Приколюхи.Подписаться» — вероятно сторонний.",
    "evidence_links": [],
    "url": "https://t.me/prikoluxi18",
-   "x": 0.0569,
-   "y": -0.9199
+   "x": 0.2005,
+   "y": -0.5301
   },
   {
    "id": "kindarthas",
@@ -1420,8 +1422,8 @@
    "evidence": "создан 2025-09-07 19:09; some4rt/12159 «TODAY PAPICH OFFICIALNO STAL @kindArthas & @failRake».",
    "evidence_links": [],
    "url": "https://t.me/kindArthas",
-   "x": -0.0634,
-   "y": -0.9357
+   "x": 0.1199,
+   "y": -0.602
   },
   {
    "id": "tonbankrussia",
@@ -1436,8 +1438,8 @@
    "evidence": "создан 2025-08-18 09:26:59; some4rt/11396 спрашивает «кому нужны ники @tonbank*».",
    "evidence_links": [],
    "url": "https://t.me/tonbankrussia",
-   "x": -0.1907,
-   "y": -0.9296
+   "x": 0.3063,
+   "y": -0.5099
   },
   {
    "id": "tonbankeurope",
@@ -1452,8 +1454,8 @@
    "evidence": "создан 2025-08-18 09:27:15; та же серия tonbank*.",
    "evidence_links": [],
    "url": "https://t.me/tonbankeurope",
-   "x": 0.1824,
-   "y": -0.8802
+   "x": 0.3388,
+   "y": -0.4166
   },
   {
    "id": "tonbankna",
@@ -1468,8 +1470,8 @@
    "evidence": "создан 2025-08-25 16:06; та же серия tonbank*.",
    "evidence_links": [],
    "url": "https://t.me/tonbankna",
-   "x": 0.3937,
-   "y": -0.4029
+   "x": 0.1174,
+   "y": 0.0065
   },
   {
    "id": "mayorzov",
@@ -1484,8 +1486,8 @@
    "evidence": "создан 2024-06-26; «продам юзернейм за 5000 звезд» — сквоттер.",
    "evidence_links": [],
    "url": "https://t.me/mayorZOV",
-   "x": -0.6441,
-   "y": -0.4642
+   "x": 0.4089,
+   "y": -0.3331
   },
   {
    "id": "elitefuck",
@@ -1500,8 +1502,8 @@
    "evidence": "создан 2021-01-22; 114 постов; E8192/6370 «моя база @elitefuck» — возможно старый канал.",
    "evidence_links": [],
    "url": "https://t.me/elitefuck",
-   "x": 0.6427,
-   "y": 0.7582
+   "x": -0.8322,
+   "y": 0.6198
   },
   {
    "id": "geniusofgenius",
@@ -1516,8 +1518,8 @@
    "evidence": "создан 2024-05-02; китайский канал «推荐的片» — совпадение имени, исключить.",
    "evidence_links": [],
    "url": "https://t.me/geniusOfgenius",
-   "x": 0.9559,
-   "y": 0.3823
+   "x": -0.92,
+   "y": 0.5121
   },
   {
    "id": "x2047y",
@@ -1532,8 +1534,8 @@
    "evidence": "создан 2026-08-25 20:53; хендл — пример из math2047/2037; публикует список «мафинов»; вероятнее фанат/сквоттер, исключён из 54.",
    "evidence_links": [],
    "url": "https://t.me/X2047Y",
-   "x": -0.4979,
-   "y": -0.5915
+   "x": -0.3743,
+   "y": -0.5534
   },
   {
    "id": "web2049",
@@ -1548,8 +1550,8 @@
    "evidence": "создан 2026-11-04 00:40:39 — через 81 с после шуточного поста E8192/3826 «Кому-нибудь нужен адрес @web2049?»; пустой; исключён из 54.",
    "evidence_links": [],
    "url": "https://t.me/web2049",
-   "x": 0.8446,
-   "y": 0.5825
+   "x": 0.2154,
+   "y": 0.5106
   }
  ],
  "edges": [
