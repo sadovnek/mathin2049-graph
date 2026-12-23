@@ -239,3 +239,9 @@ button { font-family: inherit; }
   #sidebar { transition: margin-left .22s ease; }
   #app.sidebar-collapsed #sidebar { margin-left: -360px; }
 }
+
+/* loader */
+#loader { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(900px 600px at 55% 45%, #23232e 0%, #17171c 70%); color: var(--text-2); font-size: 14px; transition: opacity .25s ease; }
+#loader.hidden { opacity: 0; pointer-events: none; }
+.loader-ring { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(167,139,250,.25); border-top-color: #a78bfa; animation: lspin .8s linear infinite; }
+@keyframes lspin { to { transform: rotate(360deg); } }

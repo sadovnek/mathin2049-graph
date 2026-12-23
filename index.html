@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Граф каналов @mathin2049</title>
   <meta name="description" content="Интерактивная карта Telegram-каналов и аккаунтов @mathin2049: 85 узлов, 238 связей, доказательства." />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
+<div id="loader"><div class="loader-ring"></div><div class="loader-text" id="loaderText">Загрузка графа…</div></div>
 <div id="app">
   <aside id="sidebar">
     <div class="brand">
@@ -62,7 +63,13 @@
     <div class="mobile-backdrop" id="backdrop"></div>
   </main>
 </div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+  window.addEventListener("error", function () {
+    var l = document.getElementById("loader"), t = document.getElementById("loaderText");
+    if (l && !l.classList.contains("hidden")) { l.classList.remove("hidden"); if (t) t.textContent = "Ошибка загрузки. Обновите страницу (Ctrl+F5 / Cmd+Shift+R)."; }
+  });
+</script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

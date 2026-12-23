@@ -515,6 +515,7 @@
   initUI();
   resize();
   requestAnimationFrame(spin);
+  const _ld = document.getElementById('loader'); if (_ld) { _ld.classList.add('hidden'); setTimeout(() => _ld.remove(), 350); }
   window.__graph = { byId, clusters, edges, nodes, toScreen, toWorld, selectNode, selectCluster, findClusterAt, findEdgeAt, showEdgeTooltip };
 
 })();
