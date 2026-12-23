@@ -99,7 +99,7 @@
   function stepPhysics() {
     const a = simAlpha;
     if (a < 0.0015) { simAlpha = 0; return; }
-    const REP = 1050, K = 0.016, GRAV = 0.0042, DAMP = 0.86;
+    const REP = 2800, K = 0.0068, GRAV = 0.00055, DAMP = 0.88, BX = 500, BY = 390;
     for (let i = 0; i < nodes.length; i++) {
       const A = nodes[i];
       for (let j = i + 1; j < nodes.length; j++) {
@@ -109,7 +109,7 @@
         if (d2 > 420 * 420) continue;
         if (d2 < 4) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 4; }
         const d = Math.sqrt(d2);
-        const f = (REP * a) / Math.max(d2, 700);
+        const f = (REP * a) / Math.max(d2, 1100);
         const fx = (dx / d) * f, fy = (dy / d) * f;
         A.vx -= fx; A.vy -= fy; B.vx += fx; B.vy += fy;
       }
@@ -118,20 +118,24 @@
       const A = e.s, B = e.t;
       const dx = B.wx - A.wx, dy = B.wy - A.wy;
       const d = Math.max(1, Math.hypot(dx, dy));
-      const rest = 135 - Math.min(55, e.weight * 5.5);
+      const rest = 175 - Math.min(55, e.weight * 4.5);
       const f = K * a * (d - rest);
       const ux = dx / d, uy = dy / d;
       A.vx += ux * f; A.vy += uy * f; B.vx -= ux * f; B.vy -= uy * f;
     }
     for (const n of nodes) {
       if (n.fixed) { n.vx = 0; n.vy = 0; continue; }
+      // очень слабое притяжение к центру
       n.vx -= n.wx * GRAV * a; n.vy -= n.wy * GRAV * a;
+      // мягкие границы, чтобы облако не улетало за экран
+      if (Math.abs(n.wx) > BX) n.vx -= Math.sign(n.wx) * (Math.abs(n.wx) - BX) * 0.11 * a;
+      if (Math.abs(n.wy) > BY) n.vy -= Math.sign(n.wy) * (Math.abs(n.wy) - BY) * 0.11 * a;
       n.vx *= DAMP; n.vy *= DAMP;
       const sp = Math.hypot(n.vx, n.vy);
-      if (sp > 26) { n.vx = (n.vx / sp) * 26; n.vy = (n.vy / sp) * 26; }
+      if (sp > 22) { n.vx = (n.vx / sp) * 22; n.vy = (n.vy / sp) * 22; }
       n.wx += n.vx; n.wy += n.vy;
     }
-    simAlpha *= 0.986;
+    simAlpha *= 0.991;
   }
 
   // ---------- отрисовка ----------
@@ -518,7 +522,7 @@
   $('#btnReheat').onclick = () => {
     for (const n of nodes) {
       if (n.fixed) continue;
-      n.wx += (Math.random() - 0.5) * 260; n.wy += (Math.random() - 0.5) * 260;
+      n.wx = n.wx * 0.55 + (Math.random() - 0.5) * 560; n.wy = n.wy * 0.55 + (Math.random() - 0.5) * 430;
     }
     simAlpha = 1;
   };
