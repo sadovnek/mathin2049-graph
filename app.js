@@ -25,6 +25,96 @@
   const clusterById = new Map(clusters.map((c) => [c.id, c]));
   nodes.forEach((n) => { const c = clusterById.get(n.cluster); if (c) { n.ccx = c.center[0]; n.ccy = c.center[1]; n.cr = c.radius; } });
 
+  function layoutClustersAndNodes() {
+    const MIN_NODE_GAP = 54;
+    for (const c of clusters) {
+      const members = nodes.filter((n) => n.cluster === c.id);
+      if (!members.length) continue;
+      // Sort by importance: accounts/main first, then higher degree, then handle
+      members.sort((a, b) => {
+        const ra = a.category === 'account' ? 3 : a.category === 'main' ? 2 : isUncertain(a) ? 0 : 1;
+        const rb = b.category === 'account' ? 3 : b.category === 'main' ? 2 : isUncertain(b) ? 0 : 1;
+        return rb - ra || b.degree - a.degree || a.handle.localeCompare(b.handle);
+      });
+
+      if (members.length === 1) {
+        c.radius = Math.max(c.radius || 52, 52);
+        members[0].wx = c.center[0];
+        members[0].wy = c.center[1];
+        continue;
+      }
+
+      // Concentric ring layout with guaranteed spacing
+      const rings = [];
+      let idx = 0;
+      if (members.length >= 6) {
+        rings.push({ r: 0, items: [members[idx++]] });
+      }
+      let ringIdx = 1;
+      while (idx < members.length) {
+        const r = ringIdx * MIN_NODE_GAP;
+        const cap = Math.max(4, Math.floor((2 * Math.PI * r) / MIN_NODE_GAP));
+        const items = members.slice(idx, idx + cap);
+        rings.push({ r, items });
+        idx += items.length;
+        ringIdx++;
+      }
+      const maxR = rings[rings.length - 1].r;
+      c.radius = Math.max(c.radius || 60, maxR + 38);
+
+      for (let ri = 0; ri < rings.length; ri++) {
+        const ring = rings[ri];
+        if (ring.r === 0) {
+          ring.items[0].wx = c.center[0];
+          ring.items[0].wy = c.center[1];
+        } else {
+          const offset = (ri % 2) * (Math.PI / ring.items.length);
+          for (let k = 0; k < ring.items.length; k++) {
+            const ang = offset + (k / ring.items.length) * Math.PI * 2 - Math.PI / 2;
+            ring.items[k].wx = c.center[0] + Math.cos(ang) * ring.r;
+            ring.items[k].wy = c.center[1] + Math.sin(ang) * ring.r;
+          }
+        }
+      }
+    }
+
+    // Separate overlapping cluster islands
+    for (let iter = 0; iter < 60; iter++) {
+      let moved = false;
+      for (let i = 0; i < clusters.length; i++) {
+        for (let j = i + 1; j < clusters.length; j++) {
+          const A = clusters[i], B = clusters[j];
+          let dx = B.center[0] - A.center[0], dy = B.center[1] - A.center[1];
+          let d = Math.hypot(dx, dy);
+          const minD = A.radius + B.radius + 46;
+          if (d < minD) {
+            if (d < 1) { dx = 1; dy = 0; d = 1; }
+            const push = (minD - d) * 0.5;
+            const ux = dx / d, uy = dy / d;
+            A.center[0] -= ux * push; A.center[1] -= uy * push;
+            B.center[0] += ux * push; B.center[1] += uy * push;
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+
+    // Sync node cluster centers & positions after island separation
+    for (const c of clusters) {
+      const members = nodes.filter((n) => n.cluster === c.id);
+      if (!members.length) continue;
+      const oldCx = members.reduce((s, n) => s + n.wx, 0) / members.length;
+      const oldCy = members.reduce((s, n) => s + n.wy, 0) / members.length;
+      const shiftX = c.center[0] - oldCx, shiftY = c.center[1] - oldCy;
+      for (const n of members) {
+        n.ccx = c.center[0]; n.ccy = c.center[1]; n.cr = c.radius;
+        n.wx += shiftX; n.wy += shiftY;
+        n.vx = 0; n.vy = 0;
+      }
+    }
+  }
+
   const drawOrder = [...nodes].sort((a, b) => { const rank = (n) => (n.category === 'account' ? 3 : n.status === 'uncertain' ? 0 : n.category === 'isolated' ? 1 : 2); return rank(a) - rank(b) || baseRadius(a) - baseRadius(b); });
   function baseRadius(n) {
     if (n.category === 'account') return n.premium ? 13 : 10;
@@ -41,6 +131,17 @@
   let labelsOn = true, simAlpha = 0, viewAnim = null;
   let filter = 'all', query = '';
   const bounds = DATA.meta.bounds || [-520, 520, -520, 520];
+  layoutClustersAndNodes();
+  if (clusters.length) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const c of clusters) {
+      minX = Math.min(minX, c.center[0] - c.radius);
+      maxX = Math.max(maxX, c.center[0] + c.radius);
+      minY = Math.min(minY, c.center[1] - c.radius);
+      maxY = Math.max(maxY, c.center[1] + c.radius);
+    }
+    bounds[0] = minX; bounds[1] = maxX; bounds[2] = minY; bounds[3] = maxY;
+  }
 
   // ---------- canvas ----------
   const canvas = $('#graph');
@@ -109,12 +210,32 @@
       if (n.fixed) { n.vx = 0; n.vy = 0; continue; }
       n.vx += (n.ccx - n.wx) * CGRAV * a; n.vy += (n.ccy - n.wy) * CGRAV * a;
       n.vx -= n.wx * GRAV * a; n.vy -= n.wy * GRAV * a;
-      if (n.wx > 640) n.vx -= (n.wx - 640) * 0.1 * a; if (n.wx < -640) n.vx -= (n.wx + 640) * 0.1 * a;
-      if (n.wy > 560) n.vy -= (n.wy - 560) * 0.1 * a; if (n.wy < -560) n.vy -= (n.wy + 560) * 0.1 * a;
       n.vx *= DAMP; n.vy *= DAMP;
       const sp = Math.hypot(n.vx, n.vy);
       if (sp > 20) { n.vx = (n.vx / sp) * 20; n.vy = (n.vy / sp) * 20; }
       n.wx += n.vx; n.wy += n.vy;
+      // Keep inside cluster island
+      const dc = Math.hypot(n.wx - n.ccx, n.wy - n.ccy);
+      const maxR = Math.max(16, (n.cr || 60) - 22);
+      if (dc > maxR) {
+        n.wx = n.ccx + ((n.wx - n.ccx) / dc) * maxR;
+        n.wy = n.ccy + ((n.wy - n.ccy) / dc) * maxR;
+      }
+    }
+    // Enforce minimum node-to-node spacing
+    const MIN_DIST = 42;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const A = nodes[i], B = nodes[j];
+        const dx = B.wx - A.wx, dy = B.wy - A.wy;
+        const d = Math.hypot(dx, dy);
+        if (d > 0 && d < MIN_DIST) {
+          const push = (MIN_DIST - d) * 0.35;
+          const ux = dx / d, uy = dy / d;
+          if (!A.fixed) { A.wx -= ux * push; A.wy -= uy * push; }
+          if (!B.fixed) { B.wx += ux * push; B.wy += uy * push; }
+        }
+      }
     }
     simAlpha *= 0.99;
   }
@@ -123,6 +244,19 @@
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
+    // Subtle background dot grid
+    const gridStep = 44 * zoom;
+    if (gridStep >= 14) {
+      const ox = ((W / 2 + panX) % gridStep + gridStep) % gridStep;
+      const oy = ((H / 2 + panY) % gridStep + gridStep) % gridStep;
+      ctx.fillStyle = 'rgba(255,255,255,0.045)';
+      for (let gx = ox; gx < W; gx += gridStep) {
+        for (let gy = oy; gy < H; gy += gridStep) {
+          ctx.fillRect(gx - 0.75, gy - 0.75, 1.5, 1.5);
+        }
+      }
+    }
+
     // фон кластеров (острова)
     for (const c of clusters) {
       const [cx, cy] = toScreen(c.center[0], c.center[1]);
@@ -130,12 +264,15 @@
       if (cx < -cr - 40 || cx > W + cr + 40 || cy < -cr - 40 || cy > H + cr + 40) continue;
       const sel = selectedCluster === c;
       const focus = selectedCluster || hovered || selected;
-      let alpha = focus ? (sel ? 0.20 : 0.04) : 0.10;
+      let alpha = focus ? (sel ? 0.22 : 0.04) : 0.11;
       ctx.save();
+      const grad = ctx.createRadialGradient(cx, cy, cr * 0.1, cx, cy, cr);
+      grad.addColorStop(0, hexA(c.color, alpha * 1.35));
+      grad.addColorStop(1, hexA(c.color, alpha * 0.45));
       ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-      ctx.fillStyle = hexA(c.color, alpha); ctx.fill();
-      ctx.lineWidth = sel ? 2.2 : 1;
-      ctx.strokeStyle = sel ? hexA(c.color, 0.9) : hexA(c.color, 0.28);
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.lineWidth = sel ? 2.2 : 1.1;
+      ctx.strokeStyle = sel ? hexA(c.color, 0.92) : hexA(c.color, 0.30);
       ctx.setLineDash(sel ? [] : [5, 5]);
       ctx.stroke(); ctx.setLineDash([]);
       ctx.restore();
@@ -166,7 +303,11 @@
       else { color = '#b9b9cf'; alpha = (isUncertain(e.s) || isUncertain(e.t)) ? 0.07 : 0.14 + Math.min(0.14, (e.weight || 1) * 0.015); lw = 0.8 + Math.min(1.0, Math.log2((e.weight || 1) + 1) * 0.25); }
       ctx.strokeStyle = hexA(color, alpha);
       ctx.lineWidth = lw;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.beginPath();
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const dx = x2 - x1, dy = y2 - y1;
+      const cpx = mx - dy * 0.08, cpy = my + dx * 0.08;
+      ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cpx, cpy, x2, y2); ctx.stroke();
     }
 
     // узлы
@@ -214,17 +355,29 @@
         const sel = selectedCluster === c;
         ctx.save();
         ctx.globalAlpha = (selectedCluster || focusNode) ? (sel ? 1 : 0.25) : 0.95;
-        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-        const y = cy - c.radius * zoom - 6;
-        ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(17,17,23,0.86)';
-        ctx.strokeText(c.label, cx, y);
+        ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+        const y = cy - c.radius * zoom - 10;
+        const tw = ctx.measureText(c.label).width;
+        const pw = tw + 16, ph = 20, px = cx - pw / 2, py = y - ph + 4;
+        ctx.fillStyle = sel ? hexA(c.color, 0.32) : 'rgba(17,17,24,0.88)';
+        ctx.strokeStyle = sel ? hexA(c.color, 0.95) : hexA(c.color, 0.45);
+        ctx.lineWidth = sel ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.roundRect(px, py, pw, ph, 10);
+        ctx.fill(); ctx.stroke();
         ctx.fillStyle = sel ? '#ffffff' : hexA(c.color, 1);
         ctx.fillText(c.label, cx, y);
         ctx.restore();
       }
-      // подписи узлов (LOD)
-      const showAll = zoom >= zoom0 * 0.66;
-      for (const n of nodes) {
+      // подписи узлов (LOD + collision avoidance)
+      const showAll = zoom >= zoom0 * 0.62;
+      const placedBoxes = [];
+      const prioritized = [...nodes].sort((a, b) => {
+        const pa = (a === focusNode || a === selected || a === hovered) ? 4 : a.category === 'account' ? 3 : a.category === 'main' ? 2 : isUncertain(a) ? 0 : 1;
+        const pb = (b === focusNode || b === selected || b === hovered) ? 4 : b.category === 'account' ? 3 : b.category === 'main' ? 2 : isUncertain(b) ? 0 : 1;
+        return pb - pa || b.degree - a.degree;
+      });
+      for (const n of prioritized) {
         const p = sp.get(n.id);
         if (!p || p.x < -80 || p.x > W + 80 || p.y < -30 || p.y > H + 30) continue;
         const isFocus = n === focusNode || (focusSet && focusSet.has(n));
@@ -233,13 +386,18 @@
         const fs = account ? 12 : isUncertain(n) ? 9.8 : 10.8;
         const weight = account || n === focusNode || n === selected || isFocus ? 700 : 600;
         const label = '@' + n.handle + (n.premium ? ' ★' : '');
+        ctx.font = `${weight} ${fs}px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif`;
+        const tw = ctx.measureText(label).width;
+        const y = p.y - p.r - (account ? 6 : 5);
+        const box = { x1: p.x - tw / 2 - 4, y1: y - fs - 2, x2: p.x + tw / 2 + 4, y2: y + 2 };
+        const mustShow = n === focusNode || n === selected || n === hovered || isFocus || account;
+        if (!mustShow && placedBoxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) continue;
+        placedBoxes.push(box);
         let color = account ? (n.premium ? '#ffe89a' : '#c9ffe0') : isUncertain(n) ? '#aab0bc' : '#e7e8f1';
         if (n === focusNode || n === selected) color = '#ffffff';
         ctx.save();
         ctx.globalAlpha = dimOf(n) * 1;
-        ctx.font = `${weight} ${fs}px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif`;
-        const y = p.y - p.r - (account ? 6 : 5);
-        ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(17,17,23,0.86)';
+        ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(17,17,23,0.88)';
         ctx.strokeText(label, p.x, y);
         ctx.fillStyle = color; ctx.fillText(label, p.x, y);
         ctx.restore();
@@ -340,7 +498,7 @@
     if (pointer.mode === 'node' && pointer.node) {
       const n = pointer.node;
       if (!pointer.moved) { n.fixed = n.degree === 0; selectNode(n); }
-      else { n.fixed = n.degree === 0; simAlpha = Math.max(simAlpha, 0.2); }
+      else { n.fixed = true; }
     } else if (pointer.mode === 'edge') {
       if (!pointer.moved && hoveredEdge && hoveredEdge.evidence.length) window.open(hoveredEdge.evidence[0], '_blank');
     } else if (pointer.mode === 'pan' && !pointer.moved) {
