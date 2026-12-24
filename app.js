@@ -41,14 +41,14 @@
   const clusterById = new Map(clusters.map((c) => [c.id, c]));
 
   const ZONE_META = {
-    main:            { title: 'Основные',          color: CAT_COLORS.main,            anchor: [0, 30] },
-    account:         { title: 'Личные аккаунты',   color: '#35c46f',                  anchor: [0, -210] },
-    persona:         { title: 'Персоны',           color: CAT_COLORS.persona,         anchor: [-340, -220] },
-    club:            { title: '«Матклуб»',         color: CAT_COLORS.club,            anchor: [-580, 120] },
-    'mathin-family': { title: 'mathin* / Math474', color: CAT_COLORS['mathin-family'], anchor: [-160, 410] },
-    alias:           { title: 'Алиасы',            color: CAT_COLORS.alias,           anchor: [310, 350] },
-    uncertain:       { title: 'Спорные',           color: CAT_COLORS.uncertain,       anchor: [520, -30] },
-    isolated:        { title: 'Изолированные',     color: CAT_COLORS.isolated,        anchor: [420, -350] }
+    main:            { title: 'Основные',          color: CAT_COLORS.main,            anchor: [0, 40] },
+    account:         { title: 'Личные аккаунты',   color: '#35c46f',                  anchor: [0, -280] },
+    persona:         { title: 'Персоны',           color: CAT_COLORS.persona,         anchor: [-440, -290] },
+    club:            { title: '«Матклуб»',         color: CAT_COLORS.club,            anchor: [-760, 150] },
+    'mathin-family': { title: 'mathin* / Math474', color: CAT_COLORS['mathin-family'], anchor: [-210, 540] },
+    alias:           { title: 'Алиасы',            color: CAT_COLORS.alias,           anchor: [410, 450] },
+    uncertain:       { title: 'Спорные',           color: CAT_COLORS.uncertain,       anchor: [690, -40] },
+    isolated:        { title: 'Изолированные',     color: CAT_COLORS.isolated,        anchor: [550, -450] }
   };
 
   let macroZones = [];
@@ -64,19 +64,19 @@
 
     const cx = c.center[0], cy = c.center[1];
     if (members.length === 1) {
-      c.radius = 56;
+      c.radius = 66;
       members[0].wx = cx; members[0].wy = cy;
       return;
     }
     if (members.length === 2) {
-      c.radius = 84;
-      members[0].wx = cx - 46; members[0].wy = cy;
-      members[1].wx = cx + 46; members[1].wy = cy;
+      c.radius = 104;
+      members[0].wx = cx - 60; members[0].wy = cy;
+      members[1].wx = cx + 60; members[1].wy = cy;
       return;
     }
     if (members.length <= 4) {
-      const r = 78;
-      c.radius = 116;
+      const r = 96;
+      c.radius = 136;
       const off = -Math.PI / 2;
       for (let k = 0; k < members.length; k++) {
         const ang = off + (k / members.length) * Math.PI * 2;
@@ -86,8 +86,8 @@
       return;
     }
     if (members.length === 5) {
-      const r = 66;
-      c.radius = 106;
+      const r = 86;
+      c.radius = 128;
       members[0].wx = cx; members[0].wy = cy;
       const off = Math.PI / 4;
       for (let k = 1; k < 5; k++) {
@@ -98,9 +98,9 @@
       return;
     }
 
-    // 6+ nodes: center + evenly balanced concentric rings
-    const RING_STEP = 72;
-    const MIN_ARC_GAP = 68;
+    // 6+ nodes: center + spacious evenly balanced concentric rings
+    const RING_STEP = 94;
+    const MIN_ARC_GAP = 88;
     const rings = [{ r: 0, items: [members[0]] }];
     let rem = members.length - 1;
     const capacities = [];
@@ -121,7 +121,7 @@
       idx += count;
     }
     const maxR = rings[rings.length - 1].r;
-    c.radius = maxR + 44;
+    c.radius = maxR + 54;
 
     for (let ri = 0; ri < rings.length; ri++) {
       const ring = rings[ri];
@@ -133,6 +133,63 @@
           const ang = off + (k / ring.items.length) * Math.PI * 2;
           ring.items[k].wx = cx + Math.cos(ang) * ring.r;
           ring.items[k].wy = cy + Math.sin(ang) * ring.r;
+        }
+      }
+    }
+  }
+
+  function refineIntraGroupAttraction() {
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i]._rx = nodes[i].wx;
+      nodes[i]._ry = nodes[i].wy;
+    }
+    const intraEdges = edges.filter((e) => e.s.cluster === e.t.cluster);
+    for (let iter = 0; iter < 28; iter++) {
+      // Keep nodes anchored to their spacious ring distribution (no inward collapse)
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.wx += (n._rx - n.wx) * 0.12;
+        n.wy += (n._ry - n.wy) * 0.12;
+      }
+      // Subtle organic pull between connected nodes within the same group
+      for (let i = 0; i < intraEdges.length; i++) {
+        const e = intraEdges[i];
+        const A = e.s, B = e.t;
+        const dx = B.wx - A.wx, dy = B.wy - A.wy;
+        const d = Math.max(1, Math.hypot(dx, dy));
+        const rest = Math.max(96, (A.cr || 100) * 0.65 - Math.min(18, e.weight * 3));
+        if (d > rest) {
+          const f = 0.025 * (d - rest) / d;
+          A.wx += dx * f; A.wy += dy * f;
+          B.wx -= dx * f; B.wy -= dy * f;
+        }
+      }
+      // Enforce generous minimum node-to-node spacing and keep inside island
+      for (const c of clusters) {
+        const members = c.nodes.map((id) => byId.get(id)).filter(Boolean);
+        const minGap = members.length <= 8 ? 104 : 88;
+        for (let i = 0; i < members.length; i++) {
+          for (let j = i + 1; j < members.length; j++) {
+            const A = members[i], B = members[j];
+            let dx = B.wx - A.wx, dy = B.wy - A.wy;
+            let d = Math.hypot(dx, dy);
+            if (d < minGap) {
+              if (d < 0.5) { dx = 1; dy = 0; d = 1; }
+              const push = (minGap - d) * 0.48;
+              const ux = dx / d, uy = dy / d;
+              A.wx -= ux * push; A.wy -= uy * push;
+              B.wx += ux * push; B.wy += uy * push;
+            }
+          }
+        }
+        const maxR = Math.max(24, c.radius - 34);
+        for (const n of members) {
+          const dx = n.wx - c.center[0], dy = n.wy - c.center[1];
+          const dc = Math.hypot(dx, dy);
+          if (dc > maxR) {
+            n.wx = c.center[0] + (dx / dc) * maxR;
+            n.wy = c.center[1] + (dy / dc) * maxR;
+          }
         }
       }
     }
@@ -171,7 +228,7 @@
 
       // Pack multiple sub-clusters cleanly around (0, 0)
       if (list.length <= 3) {
-        const ringR = 115;
+        const ringR = 165;
         for (let i = 0; i < list.length; i++) {
           const ang = (i / list.length) * Math.PI * 2 - Math.PI / 2;
           list[i].center[0] = Math.cos(ang) * ringR;
@@ -180,7 +237,7 @@
       } else {
         list[0].center[0] = 0; list[0].center[1] = 0;
         const outer = list.slice(1);
-        const ringR = 175;
+        const ringR = 245;
         for (let i = 0; i < outer.length; i++) {
           const ang = (i / outer.length) * Math.PI * 2 - Math.PI / 2;
           outer[i].center[0] = Math.cos(ang) * ringR;
@@ -196,7 +253,7 @@
             const A = list[i], B = list[j];
             let dx = B.center[0] - A.center[0], dy = B.center[1] - A.center[1];
             let d = Math.hypot(dx, dy);
-            const minD = A.radius + B.radius + 54;
+            const minD = A.radius + B.radius + 76;
             if (d < minD) {
               if (d < 1) { dx = 1; dy = 0; d = 1; }
               const push = (minD - d) * 0.5;
@@ -223,20 +280,20 @@
       for (const c of list) for (const id of c.nodes) memberIds.add(id);
       macroZones.push({
         category: cat, title: `${meta.title} · ${memberIds.size}`,
-        color: meta.color, cx: ax, cy: ay, radius: maxDist + 34,
+        color: meta.color, cx: ax, cy: ay, radius: maxDist + 48,
         clusters: list, multi: true, members: memberIds
       });
     }
 
     // 3. Separate macro-zones rigidly so no two groups ever touch or overlap
-    for (let iter = 0; iter < 80; iter++) {
+    for (let iter = 0; iter < 90; iter++) {
       let moved = false;
       for (let i = 0; i < macroZones.length; i++) {
         for (let j = i + 1; j < macroZones.length; j++) {
           const A = macroZones[i], B = macroZones[j];
           let dx = B.cx - A.cx, dy = B.cy - A.cy;
           let d = Math.hypot(dx, dy);
-          const minD = A.radius + B.radius + 70;
+          const minD = A.radius + B.radius + 115;
           if (d < minD) {
             if (d < 1) { dx = 1; dy = 0; d = 1; }
             const push = (minD - d) * 0.5;
@@ -252,7 +309,7 @@
       if (!moved) break;
     }
 
-    // 4. Position all nodes relative to their final cluster centers
+    // 4. Position nodes, refine intra-group attraction, and record home anchors
     for (const c of clusters) {
       layoutClusterNodes(c);
       for (const id of c.nodes) {
@@ -263,6 +320,8 @@
         n.fixed = n.degree === 0;
       }
     }
+    refineIntraGroupAttraction();
+    for (const n of nodes) { n.hx = n.wx; n.hy = n.wy; }
     simAlpha = 0;
     syncAllEdges();
   }
@@ -397,12 +456,12 @@
     if (!didInit) { didInit = true; fitView(false); }
     requestDraw();
   }
-  function worldW() { return (bounds[1] - bounds[0]) + 360; }
-  function worldH() { return (bounds[3] - bounds[2]) + 280; }
+  function worldW() { return (bounds[1] - bounds[0]) + 440; }
+  function worldH() { return (bounds[3] - bounds[2]) + 320; }
   function fitView(animate = true) {
     camTarget = null;
     zoom0 = clamp(Math.min(W / worldW(), H / worldH()), 0.25, 1.6);
-    const cx = (bounds[0] + bounds[1]) / 2 - (W > 960 ? 55 : 0), cy = (bounds[2] + bounds[3]) / 2 + 10;
+    const cx = (bounds[0] + bounds[1]) / 2 - (W > 1100 ? 18 : 0), cy = (bounds[2] + bounds[3]) / 2 + 8;
     const z = zoom0;
     if (animate) animateView(z, -cx * z, -cy * z);
     else { zoom = z; panX = -cx * z; panY = -cy * z; requestDraw(); }
@@ -440,65 +499,62 @@
     ctx.closePath();
   }
 
-  // ---------- физика (острова сохраняются) ----------
+  // ---------- физика (бережное притяжение внутри каждой группы) ----------
   function stepPhysics() {
     const a = simAlpha;
     if (a < 0.0015) { simAlpha = 0; return; }
-    const REP = 1500, K = 0.006, GRAV = 0.00012, CGRAV = 0.02, DAMP = 0.87;
-    for (let i = 0; i < nodes.length; i++) {
-      const A = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++) {
-        const B = nodes[j];
-        let dx = B.wx - A.wx, dy = B.wy - A.wy, d2 = dx * dx + dy * dy;
-        if (d2 > 480 * 480) continue;
-        if (d2 < 4) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 4; }
-        const d = Math.sqrt(d2);
-        const f = (REP * a) / Math.max(d2, 900);
-        const fx = (dx / d) * f, fy = (dy / d) * f;
-        A.vx -= fx; A.vy -= fy; B.vx += fx; B.vy += fy;
-      }
-    }
-    for (const e of edges) {
+    const HOME_K = 0.14, INTRA_K = 0.032, CGRAV = 0.014, DAMP = 0.80, MIN_DIST = 90;
+    for (let i = 0; i < edges.length; i++) {
+      const e = edges[i];
+      if (e.s.cluster !== e.t.cluster) continue;
       const A = e.s, B = e.t;
       const dx = B.wx - A.wx, dy = B.wy - A.wy;
       const d = Math.max(1, Math.hypot(dx, dy));
-      const rest = 130 - Math.min(62, e.weight * 5);
-      const f = K * a * (d - rest);
-      const ux = dx / d, uy = dy / d;
-      A.vx += ux * f; A.vy += uy * f; B.vx -= ux * f; B.vy -= uy * f;
+      const rest = Math.max(MIN_DIST, (A.cr || 90) * 0.55);
+      const f = INTRA_K * a * (d - rest) / d;
+      const fx = dx * f, fy = dy * f;
+      if (!A.fixed) { A.vx += fx; A.vy += fy; }
+      if (!B.fixed) { B.vx -= fx; B.vy -= fy; }
     }
-    for (const n of nodes) {
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
       if (n.fixed) { n.vx = 0; n.vy = 0; continue; }
-      n.vx += (n.ccx - n.wx) * CGRAV * a; n.vy += (n.ccy - n.wy) * CGRAV * a;
-      n.vx -= n.wx * GRAV * a; n.vy -= n.wy * GRAV * a;
+      n.vx += ((n.hx ?? n.ccx) - n.wx) * HOME_K;
+      n.vy += ((n.hy ?? n.ccy) - n.wy) * HOME_K;
+      n.vx += (n.ccx - n.wx) * CGRAV * a;
+      n.vy += (n.ccy - n.wy) * CGRAV * a;
       n.vx *= DAMP; n.vy *= DAMP;
       const sp = Math.hypot(n.vx, n.vy);
-      if (sp > 20) { n.vx = (n.vx / sp) * 20; n.vy = (n.vy / sp) * 20; }
+      if (sp > 14) { n.vx = (n.vx / sp) * 14; n.vy = (n.vy / sp) * 14; }
       n.wx += n.vx; n.wy += n.vy;
-      // Keep inside cluster island
       const dc = Math.hypot(n.wx - n.ccx, n.wy - n.ccy);
-      const maxR = Math.max(16, (n.cr || 60) - 22);
+      const maxR = Math.max(18, (n.cr || 60) - 30);
       if (dc > maxR) {
         n.wx = n.ccx + ((n.wx - n.ccx) / dc) * maxR;
         n.wy = n.ccy + ((n.wy - n.ccy) / dc) * maxR;
       }
     }
-    // Enforce minimum node-to-node spacing
-    const MIN_DIST = 42;
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const A = nodes[i], B = nodes[j];
-        const dx = B.wx - A.wx, dy = B.wy - A.wy;
-        const d = Math.hypot(dx, dy);
-        if (d > 0 && d < MIN_DIST) {
-          const push = (MIN_DIST - d) * 0.35;
-          const ux = dx / d, uy = dy / d;
-          if (!A.fixed) { A.wx -= ux * push; A.wy -= uy * push; }
-          if (!B.fixed) { B.wx += ux * push; B.wy += uy * push; }
+    // Enforce minimum intra-group spacing
+    for (const c of clusters) {
+      const members = c.nodes;
+      for (let i = 0; i < members.length; i++) {
+        const A = byId.get(members[i]);
+        if (!A) continue;
+        for (let j = i + 1; j < members.length; j++) {
+          const B = byId.get(members[j]);
+          if (!B) continue;
+          const dx = B.wx - A.wx, dy = B.wy - A.wy;
+          const d = Math.hypot(dx, dy);
+          if (d > 0 && d < MIN_DIST) {
+            const push = (MIN_DIST - d) * 0.32;
+            const ux = dx / d, uy = dy / d;
+            if (!A.fixed) { A.wx -= ux * push; A.wy -= uy * push; }
+            if (!B.fixed) { B.wx += ux * push; B.wy += uy * push; }
+          }
         }
       }
     }
-    simAlpha *= 0.99;
+    simAlpha *= 0.94;
   }
 
   // ---------- отрисовка ----------
@@ -940,8 +996,12 @@
     if (pointer.mode === 'node' && pointer.node) {
       const [wx, wy] = toWorld(mx, my);
       pointer.node.wx = wx + pointer.offX; pointer.node.wy = wy + pointer.offY;
+      pointer.node.hx = pointer.node.wx; pointer.node.hy = pointer.node.wy;
       for (let i = 0; i < pointer.node.edges.length; i++) syncEdgeGeometry(pointer.node.edges[i]);
-      if (Math.hypot(mx - pointer.startX, my - pointer.startY) > 3) pointer.moved = true;
+      if (Math.hypot(mx - pointer.startX, my - pointer.startY) > 3) {
+        pointer.moved = true;
+        simAlpha = Math.max(simAlpha, 0.28);
+      }
       requestDraw();
     } else if (pointer.mode === 'pan') {
       panX = pointer.panX0 + (mx - pointer.startX); panY = pointer.panY0 + (my - pointer.startY);
