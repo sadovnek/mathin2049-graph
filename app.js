@@ -21,78 +21,218 @@
   edges.forEach((e) => { e.s.neighbors.add(e.t); e.t.neighbors.add(e.s); e.s.edges.push(e); e.t.edges.push(e); });
   nodes.forEach((n) => { n.degree = n.neighbors.size; if (n.degree === 0) n.fixed = true; });
 
-  const clusters = (DATA.clusters || []).map((c) => ({ ...c, members: new Set(c.nodes) }));
+  const clusters = (DATA.clusters || []).map((c) => {
+    const first = byId.get(c.nodes[0]);
+    const category = first ? first.category : 'uncertain';
+    return { ...c, category, members: new Set(c.nodes) };
+  });
   const clusterById = new Map(clusters.map((c) => [c.id, c]));
-  nodes.forEach((n) => { const c = clusterById.get(n.cluster); if (c) { n.ccx = c.center[0]; n.ccy = c.center[1]; n.cr = c.radius; } });
 
-  function layoutClustersAndNodes() {
-    const MIN_NODE_GAP = 54;
-    for (const c of clusters) {
-      const members = nodes.filter((n) => n.cluster === c.id);
-      if (!members.length) continue;
-      // Sort by importance: accounts/main first, then higher degree, then handle
-      members.sort((a, b) => {
-        const ra = a.category === 'account' ? 3 : a.category === 'main' ? 2 : isUncertain(a) ? 0 : 1;
-        const rb = b.category === 'account' ? 3 : b.category === 'main' ? 2 : isUncertain(b) ? 0 : 1;
-        return rb - ra || b.degree - a.degree || a.handle.localeCompare(b.handle);
-      });
+  const ZONE_META = {
+    main:            { title: 'Основные',          color: CAT_COLORS.main,            anchor: [0, 30] },
+    account:         { title: 'Личные аккаунты',   color: '#35c46f',                  anchor: [0, -210] },
+    persona:         { title: 'Персоны',           color: CAT_COLORS.persona,         anchor: [-340, -220] },
+    club:            { title: '«Матклуб»',         color: CAT_COLORS.club,            anchor: [-580, 120] },
+    'mathin-family': { title: 'mathin* / Math474', color: CAT_COLORS['mathin-family'], anchor: [-160, 410] },
+    alias:           { title: 'Алиасы',            color: CAT_COLORS.alias,           anchor: [310, 350] },
+    uncertain:       { title: 'Спорные',           color: CAT_COLORS.uncertain,       anchor: [520, -30] },
+    isolated:        { title: 'Изолированные',     color: CAT_COLORS.isolated,        anchor: [420, -350] }
+  };
 
-      if (members.length === 1) {
-        c.radius = Math.max(c.radius || 52, 52);
-        members[0].wx = c.center[0];
-        members[0].wy = c.center[1];
-        continue;
+  let macroZones = [];
+
+  function layoutClusterNodes(c) {
+    const members = nodes.filter((n) => n.cluster === c.id);
+    if (!members.length) return;
+    members.sort((a, b) => {
+      const ra = a.category === 'account' ? (a.premium ? 4 : 3) : a.category === 'main' ? 2 : isUncertain(a) ? 0 : 1;
+      const rb = b.category === 'account' ? (b.premium ? 4 : 3) : b.category === 'main' ? 2 : isUncertain(b) ? 0 : 1;
+      return rb - ra || b.degree - a.degree || a.handle.localeCompare(b.handle);
+    });
+
+    const cx = c.center[0], cy = c.center[1];
+    if (members.length === 1) {
+      c.radius = 56;
+      members[0].wx = cx; members[0].wy = cy;
+      return;
+    }
+    if (members.length === 2) {
+      c.radius = 84;
+      members[0].wx = cx - 46; members[0].wy = cy;
+      members[1].wx = cx + 46; members[1].wy = cy;
+      return;
+    }
+    if (members.length <= 4) {
+      const r = 78;
+      c.radius = 116;
+      const off = -Math.PI / 2;
+      for (let k = 0; k < members.length; k++) {
+        const ang = off + (k / members.length) * Math.PI * 2;
+        members[k].wx = cx + Math.cos(ang) * r;
+        members[k].wy = cy + Math.sin(ang) * r;
       }
-
-      // Concentric ring layout with guaranteed spacing
-      const rings = [];
-      let idx = 0;
-      if (members.length >= 6) {
-        rings.push({ r: 0, items: [members[idx++]] });
+      return;
+    }
+    if (members.length === 5) {
+      const r = 66;
+      c.radius = 106;
+      members[0].wx = cx; members[0].wy = cy;
+      const off = Math.PI / 4;
+      for (let k = 1; k < 5; k++) {
+        const ang = off + ((k - 1) / 4) * Math.PI * 2;
+        members[k].wx = cx + Math.cos(ang) * r;
+        members[k].wy = cy + Math.sin(ang) * r;
       }
-      let ringIdx = 1;
-      while (idx < members.length) {
-        const r = ringIdx * MIN_NODE_GAP;
-        const cap = Math.max(4, Math.floor((2 * Math.PI * r) / MIN_NODE_GAP));
-        const items = members.slice(idx, idx + cap);
-        rings.push({ r, items });
-        idx += items.length;
-        ringIdx++;
-      }
-      const maxR = rings[rings.length - 1].r;
-      c.radius = Math.max(c.radius || 60, maxR + 38);
+      return;
+    }
 
-      for (let ri = 0; ri < rings.length; ri++) {
-        const ring = rings[ri];
-        if (ring.r === 0) {
-          ring.items[0].wx = c.center[0];
-          ring.items[0].wy = c.center[1];
-        } else {
-          const offset = (ri % 2) * (Math.PI / ring.items.length);
-          for (let k = 0; k < ring.items.length; k++) {
-            const ang = offset + (k / ring.items.length) * Math.PI * 2 - Math.PI / 2;
-            ring.items[k].wx = c.center[0] + Math.cos(ang) * ring.r;
-            ring.items[k].wy = c.center[1] + Math.sin(ang) * ring.r;
-          }
+    // 6+ nodes: center + evenly balanced concentric rings
+    const RING_STEP = 72;
+    const MIN_ARC_GAP = 68;
+    const rings = [{ r: 0, items: [members[0]] }];
+    let rem = members.length - 1;
+    const capacities = [];
+    let ringIdx = 1;
+    let totalCap = 0;
+    while (totalCap < rem) {
+      const r = ringIdx * RING_STEP;
+      const cap = Math.max(6, Math.floor((2 * Math.PI * r) / MIN_ARC_GAP));
+      capacities.push({ r, cap });
+      totalCap += cap;
+      ringIdx++;
+    }
+    let idx = 1;
+    for (let i = 0; i < capacities.length; i++) {
+      const ringsLeft = capacities.length - i;
+      const count = Math.min(capacities[i].cap, Math.ceil((members.length - idx) / ringsLeft));
+      rings.push({ r: capacities[i].r, items: members.slice(idx, idx + count) });
+      idx += count;
+    }
+    const maxR = rings[rings.length - 1].r;
+    c.radius = maxR + 44;
+
+    for (let ri = 0; ri < rings.length; ri++) {
+      const ring = rings[ri];
+      if (ring.r === 0) {
+        ring.items[0].wx = cx; ring.items[0].wy = cy;
+      } else {
+        const off = (ri % 2) * (Math.PI / ring.items.length) - Math.PI / 2;
+        for (let k = 0; k < ring.items.length; k++) {
+          const ang = off + (k / ring.items.length) * Math.PI * 2;
+          ring.items[k].wx = cx + Math.cos(ang) * ring.r;
+          ring.items[k].wy = cy + Math.sin(ang) * ring.r;
         }
       }
     }
+  }
 
-    // Separate overlapping cluster islands
-    for (let iter = 0; iter < 60; iter++) {
+  function layoutGraph() {
+    // 1. Lay out members inside each cluster around origin first
+    for (const c of clusters) {
+      c.center[0] = 0; c.center[1] = 0;
+      layoutClusterNodes(c);
+    }
+
+    // 2. Group clusters by semantic category into Macro-Zones
+    const byCat = new Map();
+    for (const c of clusters) {
+      if (!byCat.has(c.category)) byCat.set(c.category, []);
+      byCat.get(c.category).push(c);
+    }
+
+    macroZones = [];
+    for (const [cat, list] of byCat.entries()) {
+      const meta = ZONE_META[cat] || { title: cat, color: '#999', anchor: [0, 0] };
+      const ax = meta.anchor[0], ay = meta.anchor[1];
+      list.sort((a, b) => b.nodes.length - a.nodes.length || a.id.localeCompare(b.id));
+
+      if (list.length === 1) {
+        const c = list[0];
+        c.center[0] = ax; c.center[1] = ay;
+        macroZones.push({
+          category: cat, title: `${meta.title} · ${c.nodes.length}`,
+          color: meta.color, cx: ax, cy: ay, radius: c.radius,
+          clusters: list, multi: false, members: new Set(c.nodes)
+        });
+        continue;
+      }
+
+      // Pack multiple sub-clusters cleanly around (0, 0)
+      if (list.length <= 3) {
+        const ringR = 115;
+        for (let i = 0; i < list.length; i++) {
+          const ang = (i / list.length) * Math.PI * 2 - Math.PI / 2;
+          list[i].center[0] = Math.cos(ang) * ringR;
+          list[i].center[1] = Math.sin(ang) * ringR;
+        }
+      } else {
+        list[0].center[0] = 0; list[0].center[1] = 0;
+        const outer = list.slice(1);
+        const ringR = 175;
+        for (let i = 0; i < outer.length; i++) {
+          const ang = (i / outer.length) * Math.PI * 2 - Math.PI / 2;
+          outer[i].center[0] = Math.cos(ang) * ringR;
+          outer[i].center[1] = Math.sin(ang) * ringR;
+        }
+      }
+
+      // Separate sub-clusters inside the macro-zone cleanly
+      for (let iter = 0; iter < 50; iter++) {
+        let moved = false;
+        for (let i = 0; i < list.length; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            const A = list[i], B = list[j];
+            let dx = B.center[0] - A.center[0], dy = B.center[1] - A.center[1];
+            let d = Math.hypot(dx, dy);
+            const minD = A.radius + B.radius + 54;
+            if (d < minD) {
+              if (d < 1) { dx = 1; dy = 0; d = 1; }
+              const push = (minD - d) * 0.5;
+              const ux = dx / d, uy = dy / d;
+              A.center[0] -= ux * push; A.center[1] -= uy * push;
+              B.center[0] += ux * push; B.center[1] += uy * push;
+              moved = true;
+            }
+          }
+        }
+        if (!moved) break;
+      }
+
+      // Center sub-clusters around macro-zone anchor and compute enclosing circle
+      const mcx = list.reduce((s, c) => s + c.center[0], 0) / list.length;
+      const mcy = list.reduce((s, c) => s + c.center[1], 0) / list.length;
+      let maxDist = 0;
+      for (const c of list) {
+        c.center[0] = c.center[0] - mcx + ax;
+        c.center[1] = c.center[1] - mcy + ay;
+        maxDist = Math.max(maxDist, Math.hypot(c.center[0] - ax, c.center[1] - ay) + c.radius);
+      }
+      const memberIds = new Set();
+      for (const c of list) for (const id of c.nodes) memberIds.add(id);
+      macroZones.push({
+        category: cat, title: `${meta.title} · ${memberIds.size}`,
+        color: meta.color, cx: ax, cy: ay, radius: maxDist + 34,
+        clusters: list, multi: true, members: memberIds
+      });
+    }
+
+    // 3. Separate macro-zones rigidly so no two groups ever touch or overlap
+    for (let iter = 0; iter < 80; iter++) {
       let moved = false;
-      for (let i = 0; i < clusters.length; i++) {
-        for (let j = i + 1; j < clusters.length; j++) {
-          const A = clusters[i], B = clusters[j];
-          let dx = B.center[0] - A.center[0], dy = B.center[1] - A.center[1];
+      for (let i = 0; i < macroZones.length; i++) {
+        for (let j = i + 1; j < macroZones.length; j++) {
+          const A = macroZones[i], B = macroZones[j];
+          let dx = B.cx - A.cx, dy = B.cy - A.cy;
           let d = Math.hypot(dx, dy);
-          const minD = A.radius + B.radius + 46;
+          const minD = A.radius + B.radius + 70;
           if (d < minD) {
             if (d < 1) { dx = 1; dy = 0; d = 1; }
             const push = (minD - d) * 0.5;
             const ux = dx / d, uy = dy / d;
-            A.center[0] -= ux * push; A.center[1] -= uy * push;
-            B.center[0] += ux * push; B.center[1] += uy * push;
+            A.cx -= ux * push; A.cy -= uy * push;
+            for (const c of A.clusters) { c.center[0] -= ux * push; c.center[1] -= uy * push; }
+            B.cx += ux * push; B.cy += uy * push;
+            for (const c of B.clusters) { c.center[0] += ux * push; c.center[1] += uy * push; }
             moved = true;
           }
         }
@@ -100,19 +240,18 @@
       if (!moved) break;
     }
 
-    // Sync node cluster centers & positions after island separation
+    // 4. Position all nodes relative to their final cluster centers
     for (const c of clusters) {
-      const members = nodes.filter((n) => n.cluster === c.id);
-      if (!members.length) continue;
-      const oldCx = members.reduce((s, n) => s + n.wx, 0) / members.length;
-      const oldCy = members.reduce((s, n) => s + n.wy, 0) / members.length;
-      const shiftX = c.center[0] - oldCx, shiftY = c.center[1] - oldCy;
-      for (const n of members) {
+      layoutClusterNodes(c);
+      for (const id of c.nodes) {
+        const n = byId.get(id);
+        if (!n) continue;
         n.ccx = c.center[0]; n.ccy = c.center[1]; n.cr = c.radius;
-        n.wx += shiftX; n.wy += shiftY;
         n.vx = 0; n.vy = 0;
+        n.fixed = n.degree === 0;
       }
     }
+    simAlpha = 0;
   }
 
   const drawOrder = [...nodes].sort((a, b) => { const rank = (n) => (n.category === 'account' ? 3 : n.status === 'uncertain' ? 0 : n.category === 'isolated' ? 1 : 2); return rank(a) - rank(b) || baseRadius(a) - baseRadius(b); });
@@ -127,21 +266,25 @@
   // ---------- состояние ----------
   let W = 0, H = 0, DPR = 1;
   let zoom = 1, panX = 0, panY = 0, zoom0 = 1, didInit = false;
-  let hovered = null, selected = null, selectedCluster = null, hoveredEdge = null;
+  let hovered = null, selected = null, selectedCluster = null, selectedCategory = null, hoveredEdge = null;
   let labelsOn = true, simAlpha = 0, viewAnim = null;
+  let handMode = false, spaceDown = false, spaceDragged = false;
+  const isHandActive = () => handMode || spaceDown;
   let filter = 'all', query = '';
-  const bounds = DATA.meta.bounds || [-520, 520, -520, 520];
-  layoutClustersAndNodes();
-  if (clusters.length) {
+  const bounds = DATA.meta.bounds ? [...DATA.meta.bounds] : [-520, 520, -520, 520];
+  function recomputeBounds() {
+    if (!macroZones.length) return;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const c of clusters) {
-      minX = Math.min(minX, c.center[0] - c.radius);
-      maxX = Math.max(maxX, c.center[0] + c.radius);
-      minY = Math.min(minY, c.center[1] - c.radius);
-      maxY = Math.max(maxY, c.center[1] + c.radius);
+    for (const z of macroZones) {
+      minX = Math.min(minX, z.cx - z.radius);
+      maxX = Math.max(maxX, z.cx + z.radius);
+      minY = Math.min(minY, z.cy - z.radius);
+      maxY = Math.max(maxY, z.cy + z.radius);
     }
     bounds[0] = minX; bounds[1] = maxX; bounds[2] = minY; bounds[3] = maxY;
   }
+  layoutGraph();
+  recomputeBounds();
 
   // ---------- canvas ----------
   const canvas = $('#graph');
@@ -156,11 +299,11 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (!didInit) { didInit = true; fitView(false); }
   }
-  function worldW() { return (bounds[1] - bounds[0]) + 260; }
-  function worldH() { return (bounds[3] - bounds[2]) + 220; }
+  function worldW() { return (bounds[1] - bounds[0]) + 360; }
+  function worldH() { return (bounds[3] - bounds[2]) + 280; }
   function fitView(animate = true) {
     zoom0 = clamp(Math.min(W / worldW(), H / worldH()), 0.25, 1.6);
-    const cx = (bounds[0] + bounds[1]) / 2, cy = (bounds[2] + bounds[3]) / 2;
+    const cx = (bounds[0] + bounds[1]) / 2 - (W > 960 ? 55 : 0), cy = (bounds[2] + bounds[3]) / 2 + 10;
     const z = zoom0;
     if (animate) animateView(z, -cx * z, -cy * z);
     else { zoom = z; panX = -cx * z; panY = -cy * z; }
@@ -178,6 +321,20 @@
     if (k >= 1) viewAnim = null;
   }
   function hexA(hex, a) { const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; }
+  function edgeControlPoint(x1, y1, x2, y2) {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    return [mx - (y2 - y1) * 0.08, my + (x2 - x1) * 0.08];
+  }
+  function roundRectPath(x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
 
   // ---------- физика (острова сохраняются) ----------
   function stepPhysics() {
@@ -257,14 +414,36 @@
       }
     }
 
+    // макро-зоны (крупные группы, объединяющие подкластеры)
+    for (const z of macroZones) {
+      if (!z.multi) continue;
+      const [zx, zy] = toScreen(z.cx, z.cy);
+      const zr = z.radius * zoom;
+      if (zx < -zr - 40 || zx > W + zr + 40 || zy < -zr - 40 || zy > H + zr + 40) continue;
+      const sel = selectedCategory === z.category;
+      const hasFocus = Boolean(selectedCategory || selectedCluster || hovered || selected);
+      const alpha = hasFocus ? (sel ? 0.14 : 0.025) : 0.07;
+      ctx.save();
+      const grad = ctx.createRadialGradient(zx, zy, zr * 0.15, zx, zy, zr);
+      grad.addColorStop(0, hexA(z.color, alpha * 1.1));
+      grad.addColorStop(1, hexA(z.color, alpha * 0.35));
+      ctx.beginPath(); ctx.arc(zx, zy, zr, 0, Math.PI * 2);
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.lineWidth = sel ? 2.4 : 1.4;
+      ctx.strokeStyle = sel ? hexA(z.color, 0.92) : hexA(z.color, 0.34);
+      ctx.setLineDash(sel ? [] : [8, 6]);
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+    }
+
     // фон кластеров (острова)
     for (const c of clusters) {
       const [cx, cy] = toScreen(c.center[0], c.center[1]);
       const cr = c.radius * zoom;
       if (cx < -cr - 40 || cx > W + cr + 40 || cy < -cr - 40 || cy > H + cr + 40) continue;
-      const sel = selectedCluster === c;
-      const focus = selectedCluster || hovered || selected;
-      let alpha = focus ? (sel ? 0.22 : 0.04) : 0.11;
+      const sel = selectedCluster === c || selectedCategory === c.category;
+      const focus = Boolean(selectedCategory || selectedCluster || hovered || selected);
+      const alpha = focus ? (sel ? 0.24 : 0.035) : 0.12;
       ctx.save();
       const grad = ctx.createRadialGradient(cx, cy, cr * 0.1, cx, cy, cr);
       grad.addColorStop(0, hexA(c.color, alpha * 1.35));
@@ -272,7 +451,7 @@
       ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2);
       ctx.fillStyle = grad; ctx.fill();
       ctx.lineWidth = sel ? 2.2 : 1.1;
-      ctx.strokeStyle = sel ? hexA(c.color, 0.92) : hexA(c.color, 0.30);
+      ctx.strokeStyle = sel ? hexA(c.color, 0.92) : hexA(c.color, 0.32);
       ctx.setLineDash(sel ? [] : [5, 5]);
       ctx.stroke(); ctx.setLineDash([]);
       ctx.restore();
@@ -283,6 +462,7 @@
     const clusterSelSet = selectedCluster ? selectedCluster.members : null;
 
     function dimOf(n) {
+      if (selectedCategory) return n.category === selectedCategory ? 1 : 0.09;
       if (selectedCluster) return clusterSelSet.has(n) ? 1 : 0.10;
       if (focusNode) return (n === focusNode || focusSet.has(n)) ? 1 : 0.13;
       return 1;
@@ -295,18 +475,23 @@
       if ((x1 < -40 && x2 < -40) || (x1 > W + 40 && x2 > W + 40) || (y1 < -40 && y2 < -40) || (y1 > H + 40 && y2 > H + 40)) continue;
       const isHover = e === hoveredEdge;
       const active = focusNode && (e.s === focusNode || e.t === focusNode);
+      const inCat = selectedCategory && (e.s.category === selectedCategory || e.t.category === selectedCategory);
+      const bothInCat = selectedCategory && e.s.category === selectedCategory && e.t.category === selectedCategory;
       const inCluster = clusterSelSet && clusterSelSet.has(e.s) && clusterSelSet.has(e.t);
       let alpha, lw, color;
-      if (isHover) { alpha = 0.95; lw = 2.0; color = '#ffd24a'; }
-      else if (selectedCluster) { if (inCluster) { alpha = 0.5; lw = 1.1; color = '#b9b9cf'; } else { alpha = 0.02; lw = 0.7; color = '#b9b9cf'; } }
-      else if (focusNode) { if (active) { alpha = 0.8; lw = 1.4; color = '#b8a6ff'; } else { alpha = 0.03; lw = 0.7; color = '#b8a6ff'; } }
-      else { color = '#b9b9cf'; alpha = (isUncertain(e.s) || isUncertain(e.t)) ? 0.07 : 0.14 + Math.min(0.14, (e.weight || 1) * 0.015); lw = 0.8 + Math.min(1.0, Math.log2((e.weight || 1) + 1) * 0.25); }
+      if (isHover) { alpha = 0.95; lw = 2.2; color = '#ffd24a'; }
+      else if (selectedCategory) {
+        if (bothInCat) { alpha = 0.65; lw = 1.3; color = CAT_COLORS[selectedCategory] || '#b9b9cf'; }
+        else if (inCat) { alpha = 0.34; lw = 0.95; color = '#b9b9cf'; }
+        else { alpha = 0.02; lw = 0.6; color = '#b9b9cf'; }
+      }
+      else if (selectedCluster) { if (inCluster) { alpha = 0.55; lw = 1.15; color = '#b9b9cf'; } else { alpha = 0.02; lw = 0.7; color = '#b9b9cf'; } }
+      else if (focusNode) { if (active) { alpha = 0.85; lw = 1.45; color = '#b8a6ff'; } else { alpha = 0.03; lw = 0.7; color = '#b8a6ff'; } }
+      else { color = '#b9b9cf'; alpha = (isUncertain(e.s) || isUncertain(e.t)) ? 0.06 : 0.13 + Math.min(0.14, (e.weight || 1) * 0.015); lw = 0.8 + Math.min(1.0, Math.log2((e.weight || 1) + 1) * 0.25); }
       ctx.strokeStyle = hexA(color, alpha);
       ctx.lineWidth = lw;
+      const [cpx, cpy] = edgeControlPoint(x1, y1, x2, y2);
       ctx.beginPath();
-      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      const dx = x2 - x1, dy = y2 - y1;
-      const cpx = mx - dy * 0.08, cpy = my + dx * 0.08;
       ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cpx, cpy, x2, y2); ctx.stroke();
     }
 
@@ -346,32 +531,64 @@
       }
     }
 
-    // подписи кластеров
+    // подписи макро-зон и кластеров
     if (labelsOn) {
-      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.lineJoin = 'round';
+      const placedBoxes = [];
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      for (const z of macroZones) {
+        if (!z.multi) continue;
+        const [zx, zy] = toScreen(z.cx, z.cy);
+        const zr = z.radius * zoom;
+        if (zx < -140 || zx > W + 140 || zy - zr < -40 || zy - zr > H + 40) continue;
+        const sel = selectedCategory === z.category;
+        ctx.save();
+        ctx.globalAlpha = (selectedCategory || selectedCluster || focusNode) ? (sel ? 1 : 0.28) : 0.98;
+        ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+        const title = z.title.toUpperCase();
+        const tw = ctx.measureText(title).width;
+        const pw = tw + 20, ph = 24, px = zx - pw / 2, py = zy - zr - 28;
+        ctx.fillStyle = sel ? hexA(z.color, 0.36) : 'rgba(15,15,22,0.94)';
+        ctx.strokeStyle = sel ? hexA(z.color, 1) : hexA(z.color, 0.65);
+        ctx.lineWidth = sel ? 1.8 : 1.2;
+        roundRectPath(px, py, pw, ph, 12);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = sel ? '#ffffff' : hexA(z.color, 1);
+        ctx.fillText(title, zx, py + ph / 2 + 0.5);
+        placedBoxes.push({ x1: px - 2, y1: py - 2, x2: px + pw + 2, y2: py + ph + 2 });
+        ctx.restore();
+      }
+
       for (const c of clusters) {
         const [cx, cy] = toScreen(c.center[0], c.center[1]);
-        if (cx < -80 || cx > W + 80 || cy < -40 || cy > H + 40) continue;
-        const sel = selectedCluster === c;
+        if (cx < -100 || cx > W + 100 || cy < -40 || cy > H + 40) continue;
+        const z = macroZones.find((mz) => mz.category === c.category);
+        const isSub = z && z.multi;
+        if (isSub && zoom < zoom0 * 0.72 && selectedCategory !== c.category && selectedCluster !== c) continue;
+        const sel = selectedCluster === c || selectedCategory === c.category;
         ctx.save();
-        ctx.globalAlpha = (selectedCluster || focusNode) ? (sel ? 1 : 0.25) : 0.95;
-        ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-        const y = cy - c.radius * zoom - 10;
+        ctx.globalAlpha = (selectedCategory || selectedCluster || focusNode) ? (sel ? 1 : 0.25) : (isSub ? 0.85 : 0.98);
+        ctx.font = isSub ? '600 10.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif' : '700 11.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+        const py = cy - c.radius * zoom - (isSub ? 20 : 24);
         const tw = ctx.measureText(c.label).width;
-        const pw = tw + 16, ph = 20, px = cx - pw / 2, py = y - ph + 4;
-        ctx.fillStyle = sel ? hexA(c.color, 0.32) : 'rgba(17,17,24,0.88)';
+        const ph = isSub ? 18 : 21, pw = tw + (isSub ? 12 : 16), px = cx - pw / 2;
+        const box = { x1: px - 2, y1: py - 2, x2: px + pw + 2, y2: py + ph + 2 };
+        if (!sel && placedBoxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) {
+          ctx.restore();
+          continue;
+        }
+        placedBoxes.push(box);
+        ctx.fillStyle = sel ? hexA(c.color, 0.34) : 'rgba(17,17,24,0.88)';
         ctx.strokeStyle = sel ? hexA(c.color, 0.95) : hexA(c.color, 0.45);
         ctx.lineWidth = sel ? 1.5 : 1;
-        ctx.beginPath();
-        ctx.roundRect(px, py, pw, ph, 10);
+        roundRectPath(px, py, pw, ph, ph / 2);
         ctx.fill(); ctx.stroke();
         ctx.fillStyle = sel ? '#ffffff' : hexA(c.color, 1);
-        ctx.fillText(c.label, cx, y);
+        ctx.fillText(c.label, cx, py + ph / 2 + 0.5);
         ctx.restore();
       }
       // подписи узлов (LOD + collision avoidance)
-      const showAll = zoom >= zoom0 * 0.62;
-      const placedBoxes = [];
+      ctx.textBaseline = 'bottom';
+      const showAll = zoom >= zoom0 * 0.58;
       const prioritized = [...nodes].sort((a, b) => {
         const pa = (a === focusNode || a === selected || a === hovered) ? 4 : a.category === 'account' ? 3 : a.category === 'main' ? 2 : isUncertain(a) ? 0 : 1;
         const pb = (b === focusNode || b === selected || b === hovered) ? 4 : b.category === 'account' ? 3 : b.category === 'main' ? 2 : isUncertain(b) ? 0 : 1;
@@ -381,17 +598,25 @@
         const p = sp.get(n.id);
         if (!p || p.x < -80 || p.x > W + 80 || p.y < -30 || p.y > H + 30) continue;
         const isFocus = n === focusNode || (focusSet && focusSet.has(n));
-        if (!showAll && !isFocus && n !== selected && n !== hovered && n.category !== 'account') continue;
+        if (!showAll && !isFocus && n !== selected && n !== hovered && n.category !== 'account' && n.category !== selectedCategory) continue;
         const account = n.category === 'account';
         const fs = account ? 12 : isUncertain(n) ? 9.8 : 10.8;
         const weight = account || n === focusNode || n === selected || isFocus ? 700 : 600;
         const label = '@' + n.handle + (n.premium ? ' ★' : '');
         ctx.font = `${weight} ${fs}px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif`;
         const tw = ctx.measureText(label).width;
-        const y = p.y - p.r - (account ? 6 : 5);
-        const box = { x1: p.x - tw / 2 - 4, y1: y - fs - 2, x2: p.x + tw / 2 + 4, y2: y + 2 };
-        const mustShow = n === focusNode || n === selected || n === hovered || isFocus || account;
-        if (!mustShow && placedBoxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) continue;
+        const pad = account ? 6 : 5;
+        const topY = p.y - p.r - pad;
+        const botY = p.y + p.r + fs + pad;
+        const makeBox = (yy) => ({ x1: p.x - tw / 2 - 4, y1: yy - fs - 2, x2: p.x + tw / 2 + 4, y2: yy + 2 });
+        const overlaps = (bx) => placedBoxes.some((b) => !(bx.x2 < b.x1 || bx.x1 > b.x2 || bx.y2 < b.y1 || bx.y1 > b.y2));
+        const mustShow = n === focusNode || n === selected || n === hovered || isFocus || account || n.category === selectedCategory;
+        let y = topY, box = makeBox(topY);
+        if (overlaps(box)) {
+          const botBox = makeBox(botY);
+          if (!overlaps(botBox)) { y = botY; box = botBox; }
+          else if (!mustShow) continue;
+        }
         placedBoxes.push(box);
         let color = account ? (n.premium ? '#ffe89a' : '#c9ffe0') : isUncertain(n) ? '#aab0bc' : '#e7e8f1';
         if (n === focusNode || n === selected) color = '#ffffff';
@@ -423,46 +648,89 @@
     return best;
   }
   function findEdgeAt(mx, my) {
-    let best = null, bestD = 7;
+    let best = null, bestD = 8;
     for (const e of edges) {
       const [x1, y1] = toScreen(e.s.wx, e.s.wy), [x2, y2] = toScreen(e.t.wx, e.t.wy);
-      const L2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
-      let t = L2 ? ((mx - x1) * (x2 - x1) + (my - y1) * (y2 - y1)) / L2 : 0;
-      t = clamp(t, 0, 1);
-      const d = Math.hypot(mx - (x1 + t * (x2 - x1)), my - (y1 + t * (y2 - y1)));
-      if (d < bestD) { best = e; bestD = d; }
+      const [cpx, cpy] = edgeControlPoint(x1, y1, x2, y2);
+      const steps = 10;
+      let px = x1, py = y1;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps, mt = 1 - t;
+        const qx = mt * mt * x1 + 2 * mt * t * cpx + t * t * x2;
+        const qy = mt * mt * y1 + 2 * mt * t * cpy + t * t * y2;
+        const L2 = (qx - px) ** 2 + (qy - py) ** 2;
+        const u = L2 ? clamp(((mx - px) * (qx - px) + (my - py) * (qy - py)) / L2, 0, 1) : 0;
+        const d = Math.hypot(mx - (px + u * (qx - px)), my - (py + u * (qy - py)));
+        if (d < bestD) { best = e; bestD = d; }
+        px = qx; py = qy;
+      }
     }
     return best;
   }
   function findClusterAt(mx, my) {
     const [wx, wy] = toWorld(mx, my);
     for (const c of clusters) {
-      if (c.nodes.length <= 1) continue;
       const d = Math.hypot(wx - c.center[0], wy - c.center[1]);
-      if (d <= c.radius * 1.0) return c;
+      if (d <= c.radius) return c;
+    }
+    return null;
+  }
+  function findMacroZoneAt(mx, my) {
+    const [wx, wy] = toWorld(mx, my);
+    for (const z of macroZones) {
+      if (!z.multi) continue;
+      if (Math.hypot(wx - z.cx, wy - z.cy) <= z.radius) return z;
     }
     return null;
   }
 
   // ---------- tooltip ----------
+  let tooltipHover = false, tooltipHideTimer = null;
+  tooltip.addEventListener('mouseenter', () => { tooltipHover = true; if (tooltipHideTimer) { clearTimeout(tooltipHideTimer); tooltipHideTimer = null; } });
+  tooltip.addEventListener('mouseleave', () => { tooltipHover = false; if (!hoveredEdge) tooltip.hidden = true; });
   function showEdgeTooltip(e, mx, my) {
-    if (!e || !e.evidence.length) { tooltip.hidden = true; return; }
+    if (!e || !e.evidence.length) {
+      if (!tooltipHover && !tooltipHideTimer) {
+        tooltipHideTimer = setTimeout(() => { tooltipHideTimer = null; if (!tooltipHover && !hoveredEdge) tooltip.hidden = true; }, 160);
+      }
+      return;
+    }
+    if (tooltipHideTimer) { clearTimeout(tooltipHideTimer); tooltipHideTimer = null; }
     const links = e.evidence.slice(0, 4).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace('https://t.me/', 't.me/'))}</a>`).join('');
     tooltip.innerHTML = `<div class="tt-title">@${esc(e.s.handle)} ↔ @${esc(e.t.handle)} — доказательства</div>${links}${e.evidence.length > 4 ? `<div class="tt-more">и ещё ${e.evidence.length - 4}…</div>` : ''}`;
     tooltip.hidden = false;
     const r = canvas.parentElement.getBoundingClientRect();
-    tooltip.style.left = clamp(mx + 16, 4, r.width - 240) + 'px';
-    tooltip.style.top = clamp(my + 12, 4, r.height - 120) + 'px';
+    const tw = tooltip.offsetWidth || 240, th = tooltip.offsetHeight || 110;
+    tooltip.style.left = clamp(mx + 16, 6, Math.max(6, r.width - tw - 8)) + 'px';
+    tooltip.style.top = clamp(my + 12, 6, Math.max(6, r.height - th - 8)) + 'px';
   }
 
   // ---------- взаимодействие ----------
   const pointer = { mode: null, node: null, startX: 0, startY: 0, panX0: 0, panY0: 0, offX: 0, offY: 0, moved: false };
+  const activePointers = new Map();
+  let pinchStartDist = 0, pinchStartZoom = 1, pinchWorld = [0, 0];
   function localXY(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   canvas.addEventListener('pointerdown', (e) => {
     const [mx, my] = localXY(e);
+    activePointers.set(e.pointerId, [mx, my]);
     viewAnim = null;
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    if (activePointers.size === 2) {
+      const pts = [...activePointers.values()];
+      pinchStartDist = Math.max(10, Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]));
+      pinchStartZoom = zoom;
+      const midX = (pts[0][0] + pts[1][0]) / 2, midY = (pts[0][1] + pts[1][1]) / 2;
+      pinchWorld = toWorld(midX, midY);
+      pointer.mode = 'pinch'; pointer.node = null; pointer.moved = true;
+      return;
+    }
     pointer.moved = false; pointer.startX = mx; pointer.startY = my;
+    if (isHandActive()) {
+      if (spaceDown) spaceDragged = true;
+      pointer.mode = 'pan'; pointer.panX0 = panX; pointer.panY0 = panY;
+      canvas.classList.add('dragging');
+      return;
+    }
     const hit = findNodeAt(mx, my);
     if (hit) {
       pointer.mode = 'node'; pointer.node = hit;
@@ -478,6 +746,17 @@
   });
   canvas.addEventListener('pointermove', (e) => {
     const [mx, my] = localXY(e);
+    if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, [mx, my]);
+    if (pointer.mode === 'pinch' && activePointers.size >= 2) {
+      const pts = [...activePointers.values()];
+      const dist = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]);
+      const midX = (pts[0][0] + pts[1][0]) / 2, midY = (pts[0][1] + pts[1][1]) / 2;
+      const nz = clamp(pinchStartZoom * (dist / pinchStartDist), zoom0 * 0.3, zoom0 * 7);
+      panX = midX - W / 2 - pinchWorld[0] * nz;
+      panY = midY - H / 2 - pinchWorld[1] * nz;
+      zoom = nz;
+      return;
+    }
     if (pointer.mode === 'node' && pointer.node) {
       const [wx, wy] = toWorld(mx, my);
       pointer.node.wx = wx + pointer.offX; pointer.node.wy = wy + pointer.offY;
@@ -485,32 +764,46 @@
     } else if (pointer.mode === 'pan') {
       panX = pointer.panX0 + (mx - pointer.startX); panY = pointer.panY0 + (my - pointer.startY);
       if (Math.hypot(mx - pointer.startX, my - pointer.startY) > 3) pointer.moved = true;
+    } else if (isHandActive()) {
+      hovered = null; hoveredEdge = null;
+      canvas.style.cursor = 'grab';
+      tooltip.hidden = true;
     } else {
       hovered = findNodeAt(mx, my);
       hoveredEdge = hovered ? null : findEdgeAt(mx, my);
       canvas.style.cursor = hovered ? 'pointer' : (hoveredEdge ? 'pointer' : 'grab');
       showEdgeTooltip(hoveredEdge, mx, my);
-      if (!hoveredEdge) tooltip.hidden = true;
     }
   });
   function endPointer(e) {
+    activePointers.delete(e.pointerId);
+    if (pointer.mode === 'pinch') {
+      if (activePointers.size === 0) pointer.mode = null;
+      canvas.classList.remove('dragging');
+      return;
+    }
     const [mx, my] = localXY(e);
     if (pointer.mode === 'node' && pointer.node) {
       const n = pointer.node;
-      if (!pointer.moved) { n.fixed = n.degree === 0; selectNode(n); }
+      if (!pointer.moved) { selectNode(n); }
       else { n.fixed = true; }
     } else if (pointer.mode === 'edge') {
       if (!pointer.moved && hoveredEdge && hoveredEdge.evidence.length) window.open(hoveredEdge.evidence[0], '_blank');
-    } else if (pointer.mode === 'pan' && !pointer.moved) {
+    } else if (pointer.mode === 'pan' && !pointer.moved && !isHandActive()) {
       const c = findClusterAt(mx, my);
-      if (c) selectCluster(c); else { selectNode(null); selectCluster(null); }
+      if (c) selectCluster(c);
+      else {
+        const z = findMacroZoneAt(mx, my);
+        if (z) selectCategory(z.category, { focus: false });
+        else clearSelection();
+      }
     }
     pointer.mode = null; pointer.node = null;
     canvas.classList.remove('dragging');
   }
   canvas.addEventListener('pointerup', endPointer);
-  canvas.addEventListener('pointercancel', () => { pointer.mode = null; pointer.node = null; canvas.classList.remove('dragging'); tooltip.hidden = true; });
-  canvas.addEventListener('pointerleave', () => { hovered = null; hoveredEdge = null; tooltip.hidden = true; canvas.style.cursor = 'grab'; });
+  canvas.addEventListener('pointercancel', (e) => { activePointers.delete(e.pointerId); pointer.mode = null; pointer.node = null; canvas.classList.remove('dragging'); tooltip.hidden = true; });
+  canvas.addEventListener('pointerleave', () => { hovered = null; hoveredEdge = null; if (!tooltipHover) showEdgeTooltip(null, 0, 0); canvas.style.cursor = 'grab'; });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     const [mx, my] = localXY(e);
@@ -523,16 +816,25 @@
   function zoomCenter(factor) {
     const nz = clamp(zoom * factor, zoom0 * 0.3, zoom0 * 7);
     const k = nz / zoom;
-    panX = (W / 2 + panX - W / 2) * k; panY = (H / 2 + panY - H / 2) * k;
+    panX *= k; panY *= k;
     zoom = nz; viewAnim = null;
   }
+  function detailsOffsetX() { return isMobile() ? 0 : -150; }
   function focusNode(n) {
-    const z = Math.max(zoom, zoom0 * 1.1);
-    animateView(z, W / 2 - 150 - W / 2 - n.wx * z, H / 2 + 10 - H / 2 - n.wy * z, 460);
+    const z = Math.max(zoom, zoom0 * 1.15);
+    animateView(z, detailsOffsetX() - n.wx * z, 10 - n.wy * z, 440);
   }
   function focusCluster(c) {
-    const z = Math.max(zoom, zoom0 * 1.05);
-    animateView(z, W / 2 - 150 - W / 2 - c.center[0] * z, H / 2 - H / 2 - c.center[1] * z, 460);
+    const pad = c.radius * 2 + 120;
+    const z = clamp(Math.min((W - (isMobile() ? 40 : 380)) / pad, H / pad), zoom0 * 0.85, zoom0 * 2.2);
+    animateView(z, detailsOffsetX() - c.center[0] * z, -c.center[1] * z, 440);
+  }
+  function focusCategory(cat) {
+    const zObj = macroZones.find((mz) => mz.category === cat);
+    if (!zObj) return;
+    const pad = zObj.radius * 2 + 140;
+    const z = clamp(Math.min((W - (isMobile() ? 40 : 380)) / pad, H / pad), zoom0 * 0.75, zoom0 * 2.0);
+    animateView(z, detailsOffsetX() - zObj.cx * z, -zObj.cy * z, 460);
   }
 
   // ---------- UI ----------
@@ -577,18 +879,19 @@
   function renderLegend() {
     const cnt = { main: 0, persona: 0, 'mathin-family': 0, club: 0, alias: 0, isolated: 0, uncertain: 0 };
     nodes.forEach((n) => { if (cnt[n.category] !== undefined) cnt[n.category]++; });
+    const rowCls = (cat) => selectedCategory ? (selectedCategory === cat ? 'lg-row active' : 'lg-row dim') : 'lg-row';
     $('#legend').innerHTML = [
-      `<div class="lg-row" data-cat="account"><span class="lg-dot" style="background:#35c46f"></span>Личные аккаунты<span class="lg-cnt">4</span></div>`,
+      `<div class="${rowCls('account')}" data-cat="account"><span class="lg-dot" style="background:#35c46f"></span>Личные аккаунты<span class="lg-cnt">4</span></div>`,
       `<div class="lg-row" data-cat="premium"><span class="lg-diamond"></span>@i2048 — Premium (предп.)<span class="lg-cnt">1</span></div>`,
       `<div class="lg-sep"></div><div class="lg-title">Каналы (уверенные · ${counts.sure})</div>`,
-      `<div class="lg-row" data-cat="main"><span class="lg-dot" style="background:${CAT_COLORS.main}"></span>Основные<span class="lg-cnt">${cnt.main}</span></div>`,
-      `<div class="lg-row" data-cat="persona"><span class="lg-dot" style="background:${CAT_COLORS.persona}"></span>Персоны<span class="lg-cnt">${cnt.persona}</span></div>`,
-      `<div class="lg-row" data-cat="mathin-family"><span class="lg-dot" style="background:${CAT_COLORS['mathin-family']}"></span>mathin* / Math474<span class="lg-cnt">${cnt['mathin-family']}</span></div>`,
-      `<div class="lg-row" data-cat="club"><span class="lg-dot" style="background:${CAT_COLORS.club}"></span>«Матклуб»<span class="lg-cnt">${cnt.club}</span></div>`,
-      `<div class="lg-row" data-cat="alias"><span class="lg-dot" style="background:${CAT_COLORS.alias}"></span>Алиасы<span class="lg-cnt">${cnt.alias}</span></div>`,
-      `<div class="lg-row" data-cat="isolated"><span class="lg-dot" style="background:${CAT_COLORS.isolated}"></span>Изолированные<span class="lg-cnt">${cnt.isolated}</span></div>`,
-      `<div class="lg-row" data-cat="uncertain"><span class="lg-hollow"></span>Спорные / с утверждениями<span class="lg-cnt">${cnt.uncertain}</span></div>`,
-      `<div class="lg-sep"></div><div class="lg-title" style="color:#8a919c">клик по острову — выделить группу · наведи на ребро — доказательства</div>`,
+      `<div class="${rowCls('main')}" data-cat="main"><span class="lg-dot" style="background:${CAT_COLORS.main}"></span>Основные<span class="lg-cnt">${cnt.main}</span></div>`,
+      `<div class="${rowCls('persona')}" data-cat="persona"><span class="lg-dot" style="background:${CAT_COLORS.persona}"></span>Персоны<span class="lg-cnt">${cnt.persona}</span></div>`,
+      `<div class="${rowCls('mathin-family')}" data-cat="mathin-family"><span class="lg-dot" style="background:${CAT_COLORS['mathin-family']}"></span>mathin* / Math474<span class="lg-cnt">${cnt['mathin-family']}</span></div>`,
+      `<div class="${rowCls('club')}" data-cat="club"><span class="lg-dot" style="background:${CAT_COLORS.club}"></span>«Матклуб»<span class="lg-cnt">${cnt.club}</span></div>`,
+      `<div class="${rowCls('alias')}" data-cat="alias"><span class="lg-dot" style="background:${CAT_COLORS.alias}"></span>Алиасы<span class="lg-cnt">${cnt.alias}</span></div>`,
+      `<div class="${rowCls('isolated')}" data-cat="isolated"><span class="lg-dot" style="background:${CAT_COLORS.isolated}"></span>Изолированные<span class="lg-cnt">${cnt.isolated}</span></div>`,
+      `<div class="${rowCls('uncertain')}" data-cat="uncertain"><span class="lg-hollow"></span>Спорные / с утверждениями<span class="lg-cnt">${cnt.uncertain}</span></div>`,
+      `<div class="lg-sep"></div><div class="lg-title" style="color:#8a919c">клик по группе или легенде — выделить · Esc — сброс</div>`,
     ].join('');
   }
 
@@ -610,36 +913,113 @@
     if (!c) { detailsEl.hidden = true; detailsEl.innerHTML = ''; return; }
     detailsEl.hidden = false;
     const members = c.nodes.map((id) => byId.get(id)).filter(Boolean);
-    const list = members.map((n) => `<a class="d-link" href="${esc(n.url)}" target="_blank" rel="noopener"><span style="width:10px;height:10px;border-radius:50%;background:${nodeColor(n)};display:inline-block;flex:none"></span><span>@${esc(n.handle)}</span><span class="arrow">↗</span></a>`).join('');
-    detailsEl.innerHTML = `<div class="d-head"><div class="d-orb" style="background:${c.color}">▣</div><div class="d-title-wrap"><div class="d-handle">${esc(c.label)}</div><div class="d-title">группа из ${members.length} ${members.length === 1 ? 'узла' : 'узлов'} · клик по узлу — его доказательства</div></div><button class="d-close">✕</button></div><div class="d-body"><div class="d-links">${list}</div><div class="d-actions"><button class="d-btn ghost" id="dClusterFocus">Показать группу</button></div></div>`;
-    detailsEl.querySelector('.d-close').onclick = () => { selectCluster(null); };
+    const list = members.map((n) => `<a class="d-link" href="#" data-node-id="${esc(n.id)}"><span style="width:10px;height:10px;border-radius:50%;background:${nodeColor(n)};display:inline-block;flex:none"></span><span>@${esc(n.handle)}</span><span class="arrow">→</span></a>`).join('');
+    detailsEl.innerHTML = `<div class="d-head"><div class="d-orb" style="background:${c.color}">▣</div><div class="d-title-wrap"><div class="d-handle">${esc(c.label)}</div><div class="d-title">остров из ${members.length} ${members.length === 1 ? 'узла' : 'узлов'} · клик — карточка узла</div></div><button class="d-close">✕</button></div><div class="d-body"><div class="d-links">${list}</div><div class="d-actions"><button class="d-btn ghost" id="dClusterFocus">Приблизить остров</button></div></div>`;
+    detailsEl.querySelector('.d-close').onclick = () => clearSelection();
     detailsEl.querySelector('#dClusterFocus').onclick = () => focusCluster(c);
+    detailsEl.querySelectorAll('[data-node-id]').forEach((el) => {
+      el.onclick = (ev) => { ev.preventDefault(); const n = byId.get(el.dataset.nodeId); if (n) selectNode(n, { focus: true }); };
+    });
+  }
+  function renderCategoryDetails(cat) {
+    if (!cat) { detailsEl.hidden = true; detailsEl.innerHTML = ''; return; }
+    detailsEl.hidden = false;
+    const zObj = macroZones.find((mz) => mz.category === cat);
+    const color = zObj ? zObj.color : (CAT_COLORS[cat] || '#a78bfa');
+    const title = zObj ? zObj.title : (CAT_RU[cat] || cat);
+    const members = nodes.filter((n) => n.category === cat).sort((a, b) => b.degree - a.degree || a.handle.localeCompare(b.handle));
+    const list = members.map((n) => `<a class="d-link" href="#" data-node-id="${esc(n.id)}"><span style="width:10px;height:10px;border-radius:50%;background:${nodeColor(n)};display:inline-block;flex:none"></span><span>@${esc(n.handle)}${n.premium ? ' ★' : ''}</span><span class="arrow">→</span></a>`).join('');
+    detailsEl.innerHTML = `<div class="d-head"><div class="d-orb" style="background:${color}">◈</div><div class="d-title-wrap"><div class="d-handle">${esc(title)}</div><div class="d-title">группа · ${members.length} ${members.length === 1 ? 'узел' : 'узлов'} · клик — карточка узла</div></div><button class="d-close">✕</button></div><div class="d-body"><div class="d-links">${list}</div><div class="d-actions"><button class="d-btn ghost" id="dCatFocus">Показать всю группу</button></div></div>`;
+    detailsEl.querySelector('.d-close').onclick = () => clearSelection();
+    detailsEl.querySelector('#dCatFocus').onclick = () => focusCategory(cat);
+    detailsEl.querySelectorAll('[data-node-id]').forEach((el) => {
+      el.onclick = (ev) => { ev.preventDefault(); const n = byId.get(el.dataset.nodeId); if (n) selectNode(n, { focus: true }); };
+    });
   }
 
-  function selectNode(n, opts = {}) { selected = n; if (n) selectedCluster = null; renderDetails(n); renderList(); if (n && opts.focus) focusNode(n); }
-  function selectCluster(c, opts = {}) { selectedCluster = c; if (c) selected = null; renderClusterDetails(c); renderList(); if (c && opts.focus) focusCluster(c); }
+  function clearSelection() {
+    selected = null; selectedCluster = null; selectedCategory = null;
+    renderDetails(null); renderList(); renderLegend();
+  }
+  function selectNode(n, opts = {}) {
+    selected = n;
+    if (n) { selectedCluster = null; selectedCategory = null; }
+    renderDetails(n); renderList(); renderLegend();
+    if (n && opts.focus) focusNode(n);
+  }
+  function selectCluster(c, opts = {}) {
+    selectedCluster = c;
+    if (c) { selected = null; selectedCategory = null; }
+    renderClusterDetails(c); renderList(); renderLegend();
+    if (c && opts.focus) focusCluster(c);
+  }
+  function selectCategory(cat, opts = {}) {
+    if (!cat || selectedCategory === cat) { clearSelection(); return; }
+    selectedCategory = cat; selected = null; selectedCluster = null;
+    renderCategoryDetails(cat); renderList(); renderLegend();
+    if (opts.focus !== false) focusCategory(cat);
+  }
 
   chipsEl.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; filter = b.dataset.filter; renderChips(); renderList(); });
   listEl.addEventListener('click', (e) => { const it = e.target.closest('.item'); if (!it) return; const n = byId.get(it.dataset.id); if (n) selectNode(n, { focus: true }); });
   $('#legend').addEventListener('click', (e) => {
     const row = e.target.closest('.lg-row'); if (!row) return;
     const cat = row.dataset.cat;
-    if (cat === 'account') filter = 'account';
-    else if (cat === 'uncertain') filter = 'uncertain';
-    else if (cat === 'premium') { filter = 'all'; query = 'i2048'; $('#search').value = 'i2048'; }
-    else { filter = 'all'; }
-    renderChips(); renderList();
+    if (cat === 'premium') {
+      const i2048 = byId.get('i2048');
+      if (i2048) selectNode(i2048, { focus: true });
+      return;
+    }
+    selectCategory(cat, { focus: true });
   });
   $('#search').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); renderList(); });
+  function updateHandUI() {
+    const active = isHandActive();
+    const btn = $('#btnHand');
+    if (btn) btn.classList.toggle('on', active);
+    canvas.classList.toggle('hand-mode', active);
+    if (active) {
+      hovered = null; hoveredEdge = null;
+      tooltip.hidden = true;
+      canvas.style.cursor = pointer.mode === 'pan' ? 'grabbing' : 'grab';
+    }
+  }
+  $('#btnHand').onclick = (e) => { handMode = !handMode; e.currentTarget.blur(); updateHandUI(); };
   $('#btnZoomIn').onclick = () => zoomCenter(1.28);
   $('#btnZoomOut').onclick = () => zoomCenter(1 / 1.28);
   $('#btnFit').onclick = () => fitView(true);
   $('#btnLabels').onclick = (e) => { labelsOn = !labelsOn; e.currentTarget.classList.toggle('on', labelsOn); };
   $('#btnReheat').onclick = () => {
-    for (const n of nodes) { if (n.fixed) continue; n.wx = n.ccx + (Math.random() - 0.5) * n.cr * 1.6; n.wy = n.ccy + (Math.random() - 0.5) * n.cr * 1.6; }
-    simAlpha = 1;
+    layoutGraph();
+    recomputeBounds();
+    fitView(true);
   };
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { selectNode(null); selectCluster(null); } });
+  function isTextInputFocused() {
+    const el = document.activeElement;
+    return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && !isTextInputFocused()) {
+      e.preventDefault();
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+      if (!spaceDown) { spaceDown = true; spaceDragged = false; updateHandUI(); }
+    } else if (e.key === 'Escape') {
+      handMode = false; spaceDown = false; spaceDragged = false; updateHandUI();
+      clearSelection();
+    } else if ((e.key === 'f' || e.key === 'F') && !isTextInputFocused()) fitView(true);
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space' && spaceDown) {
+      e.preventDefault();
+      spaceDown = false;
+      if (!spaceDragged) handMode = !handMode;
+      spaceDragged = false;
+      updateHandUI();
+    }
+  });
+  window.addEventListener('blur', () => {
+    if (spaceDown) { spaceDown = false; spaceDragged = false; updateHandUI(); }
+  });
   window.addEventListener('resize', () => resize());
   function isMobile() { return window.innerWidth <= 920; }
   function closeMobileSidebar() { $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
